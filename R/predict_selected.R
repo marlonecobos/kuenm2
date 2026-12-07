@@ -10,6 +10,7 @@
 #' predict_selected(models, new_variables, mask = NULL, write_files = FALSE,
 #'                  write_replicates = FALSE, out_dir = NULL,
 #'                  consensus_per_model = TRUE, consensus_general = TRUE,
+#'                  consensus_general_across = "replicates",
 #'                  consensus = c("median", "range", "mean", "stdev"),
 #'                  extrapolation_type = "E", var_to_restrict = NULL,
 #'                  type = "cloglog", overwrite = FALSE, progress_bar = TRUE,
@@ -34,6 +35,9 @@
 #' median, etc.) for each model across its replicates. Default is TRUE.
 #' @param consensus_general (logical) whether to compute a general consensus
 #' across all models. Default is TRUE.
+#' @param consensus_general_across (character) whether to compute the general
+#' consensus across all replicates (`"replicates"`) or across model consensus
+#' summaries (`"models"`). Default is `"replicates"`.
 #' @param consensus (character) vector specifying the types of consensus to
 #' calculate across replicates and models. Available options are `"median"`,
 #' `"range"`, `"mean"`, and `"stdev"` (standard deviation). Default is
@@ -110,6 +114,7 @@ predict_selected <- function(models,
                              out_dir = NULL,
                              consensus_per_model = TRUE,
                              consensus_general = TRUE,
+                             consensus_general_across = "replicates",
                              consensus = c("median", "range", "mean", "stdev"),
                              extrapolation_type = "E",
                              var_to_restrict = NULL,
@@ -146,6 +151,15 @@ predict_selected <- function(models,
   if (!inherits(consensus, "character")) {
     stop("Argument 'consensus' must be a 'character'.")
   }
+
+  if (length(consensus_general_across) > 1L) {
+    consensus_general_across <- consensus_general_across[1L]
+  }
+  if (!consensus_general_across %in% c("replicates", "models")) {
+    stop("Invalid 'consensus_general_across' provided.",
+         "\nAvailable options are: 'replicates' or 'models'.")
+  }
+
   consensus_out <- setdiff(consensus, c("median", "range", "mean", "stdev"))
   if (length(consensus_out) > 0) {
     stop("Invalid 'consensus' provided.",
@@ -378,7 +392,8 @@ predict_selected <- function(models,
       } else {
         res$General_consensus <- res[[1L]]$Model_consensus
       }
-    } else {
+    } else if (consensus_general_across == "replicates") {
+      # General consensus across replicates
       all_mat <- do.call(cbind, unlist(p_vecs, recursive = FALSE))
       gen_list <- calc_mat_consensus(all_mat, consensus)
       gen_out <- list_to_container(
@@ -394,8 +409,62 @@ predict_selected <- function(models,
       } else {
         res$General_consensus <- gen_out
       }
+    } else if (consensus_general_across == "models") {
+      # General consensus across models
+      gen_list <- lapply(consensus, function(metric) {
+        model_metric_cols <- lapply(seq_along(nm), function(idx) {
+          mod_reps <- p_vecs[[idx]]
+          names(mod_reps) <- names(models[[idx]])
+          mat_mod <- do.call(cbind, mod_reps)
+          # Calcula apenas a métrica atual para este modelo
+          calc_mat_consensus(mat_mod, metric)[[1L]]
+        })
+        mat_across_models <- do.call(cbind, model_metric_cols)
+        calc_mat_consensus(mat_across_models, metric)[[1L]]
+      })
+      names(gen_list) <- consensus
+
+      gen_out <- list_to_container(
+        v_list = gen_list,
+        is_raster = is_raster,
+        valid_cells = valid_cells,
+        template_rast = template_rast,
+        n_cells = n_cells,
+        n_rows = n_rows
+      )
+      if (is_raster) {
+        res <- c(res, General_consensus = gen_out)
+      } else {
+        res$General_consensus <- gen_out
+      }
     }
   }
+
+  # if (consensus_general) {
+  #   if (nrep == 1L && length(nm) == 1L) {
+  #     if (is_raster) {
+  #       res <- c(res, General_consensus = res[[1L]]$Model_consensus)
+  #     } else {
+  #       res$General_consensus <- res[[1L]]$Model_consensus
+  #     }
+  #   } else {
+  #     all_mat <- do.call(cbind, unlist(p_vecs, recursive = FALSE))
+  #     gen_list <- calc_mat_consensus(all_mat, consensus)
+  #     gen_out <- list_to_container(
+  #       v_list = gen_list,
+  #       is_raster = is_raster,
+  #       valid_cells = valid_cells,
+  #       template_rast = template_rast,
+  #       n_cells = n_cells,
+  #       n_rows = n_rows
+  #     )
+  #     if (is_raster) {
+  #       res <- c(res, General_consensus = gen_out)
+  #     } else {
+  #       res$General_consensus <- gen_out
+  #     }
+  #   }
+  # }
 
   # Write results to disk if required
   if (write_files) {
@@ -444,3 +513,5 @@ predict_selected <- function(models,
 
   return(res)
 }
+
+# New argument to compute model metrics from models or from replicates.

@@ -7,6 +7,7 @@
 predict_selected(models, new_variables, mask = NULL, write_files = FALSE,
                  write_replicates = FALSE, out_dir = NULL,
                  consensus_per_model = TRUE, consensus_general = TRUE,
+                 consensus_general_across = "replicates",
                  consensus = c("median", "range", "mean", "stdev"),
                  extrapolation_type = "E", var_to_restrict = NULL,
                  type = "cloglog", overwrite = FALSE, progress_bar = TRUE,
@@ -39,6 +40,10 @@ median, etc.) for each model across its replicates. Default is TRUE.}
 
 \item{consensus_general}{(logical) whether to compute a general consensus
 across all models. Default is TRUE.}
+
+\item{consensus_general_across}{(character) whether to compute the general
+consensus across all replicates (\code{"replicates"}) or across model consensus
+summaries (\code{"models"}). Default is \code{"replicates"}.}
 
 \item{consensus}{(character) vector specifying the types of consensus to
 calculate across replicates and models. Available options are \code{"median"},
