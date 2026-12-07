@@ -223,7 +223,7 @@ When multiple models or replicates are predicted, `predict_selected()` can summa
 * **`"replicates"` (default):** Pools predictions across all replicates of all selected models before computing each consensus metric. In this case, dispersion metrics such as `range` and `stdev` reflect overall variability across both replicates and models.
 * **`"models"`:** First summarizes each selected model for a given consensus metric, and then computes that same metric across the resulting model summaries. In this case, dispersion metrics such as `range` and `stdev` reflect overall variability across models.
 
-For example, when `consensus_general_across = "models"`, the function computes the mean/median/range/stdev across replicates for each selected model, and then takes the mean/median/range/stdev across those model medians.
+For example, when `consensus_general_across = "models"`, the function computes the mean/median/range/stdev across replicates for each selected model, and then takes the mean/median/range/stdev across those metrics.
 
 In theory, the choice between pooling across replicates or summarizing across models has less impact on central tendency metrics such as the mean, while having a stronger effect on dispersion metrics like standard deviation and range.
 
