@@ -773,22 +773,33 @@ reorder_stats_columns <- function(stats_final, error_considered) {
     stop("Argument 'error_considered' must be 'numeric'.")
   }
 
-  first_cols <- intersect(c("ID", "Formulas", "R_multiplier", "Features"),
-                          colnames(stats_final))
-  metric_cols <- c(paste0("Omission_rate_at_", error_considered, ".mean"),
-                   paste0("Omission_rate_at_", error_considered, ".sd"),
-                   paste0("Mean_AUC_ratio_at_", error_considered, ".mean"),
-                   paste0("Mean_AUC_ratio_at_", error_considered, ".sd"),
-                   paste0("pval_pROC_at_", error_considered, ".mean"),
-                   paste0("pval_pROC_at_", error_considered, ".sd"))
-  ordered_metric_cols <- unlist(lapply(error_considered, function(rate) {
-    grep(paste0("_", rate, "\\."), metric_cols, value = TRUE)
-  }))
-  last_cols <- setdiff(colnames(stats_final), c(first_cols, metric_cols))
-  orders_cols <- c(first_cols, ordered_metric_cols, last_cols)
-  return(stats_final[, orders_cols])
-}
+  first_cols <- intersect(
+    c("ID", "Formulas", "R_multiplier", "Features", "Partition"),
+    colnames(stats_final)
+  )
 
+  # Candidate metrics
+  metric_candidates <- unlist(lapply(error_considered, function(rate) {
+    base_metrics <- c(
+      paste0("Omission_rate_at_", rate),
+      paste0("Mean_AUC_ratio_at_", rate),
+      paste0("pval_pROC_at_", rate)
+    )
+    c(
+      base_metrics,
+      paste0(base_metrics, ".mean"),
+      paste0(base_metrics, ".sd")
+    )
+  }))
+
+  # Keep only columns that exists
+  ordered_metric_cols <- intersect(metric_candidates, colnames(stats_final))
+
+  last_cols <- setdiff(colnames(stats_final), c(first_cols, ordered_metric_cols))
+  orders_cols <- c(first_cols, ordered_metric_cols, last_cols)
+
+  return(stats_final[, orders_cols, drop = FALSE])
+}
 
 #### PROC ####
 proc <- function(x, formula_grid, data, error_considered = 10,

@@ -21,7 +21,7 @@ hingeval <- function(x, min, max) {
 thresholds <- function(x, nknots = 50) {
   min <- min(x)
   max <- max(x)
-  k <- seq(min, max, length = nknots + 2)[2:nknots + 1]
+  k <- seq(min, max, length = nknots + 2)[2:(nknots + 1)]
   f <- +(outer(x, k, ">="))
   colnames(f) <- paste("", k, sep = ":")
   f
@@ -128,28 +128,47 @@ extract_var_names <- function(terms) {
 
 # Helper for fast row-wise consensus on numeric matrices
 calc_mat_consensus <- function(mat, cons_types) {
+  mat <- as.matrix(mat)
+  nc <- ncol(mat)
+  nr <- nrow(mat)
   out <- list()
+
   if ("median" %in% cons_types) {
-    out$median <- if (ncol(mat) == 1L) mat[, 1L] else apply(mat, 1L, stats::median)
+    out$median <- if (nc == 1L) {
+      mat[, 1L]
+    } else {
+      apply(mat, 1L, stats::median)
+    }
   }
+
   if ("mean" %in% cons_types) {
     out$mean <- rowMeans(mat)
   }
+
   if ("stdev" %in% cons_types) {
-    out$stdev <- if (ncol(mat) == 1L) {
-      rep(0, nrow(mat))
+    out$stdev <- if (nc == 1L) {
+      rep(0, nr)
     } else {
       m <- rowMeans(mat)
-      sqrt(rowSums((mat - m)^2) / (ncol(mat) - 1L))
+      sqrt(rowSums((mat - m)^2) / (nc - 1L))
     }
   }
+
   if ("range" %in% cons_types) {
-    out$range <- if (ncol(mat) == 1L) {
-      rep(0, nrow(mat))
+    out$range <- if (nc == 1L) {
+      rep(0, nr)
     } else {
-      do.call(pmax, as.data.frame(mat)) - do.call(pmin, as.data.frame(mat))
+      r_min <- mat[, 1L]
+      r_max <- mat[, 1L]
+      for (j in 2:nc) {
+        col_j <- mat[, j]
+        r_min <- pmin(r_min, col_j)
+        r_max <- pmax(r_max, col_j)
+      }
+      r_max - r_min
     }
   }
+
   return(out)
 }
 
