@@ -11,6 +11,7 @@ models.
 predict_selected(models, new_variables, mask = NULL, write_files = FALSE,
                  write_replicates = FALSE, out_dir = NULL,
                  consensus_per_model = TRUE, consensus_general = TRUE,
+                 consensus_general_across = "replicates",
                  consensus = c("median", "range", "mean", "stdev"),
                  extrapolation_type = "E", var_to_restrict = NULL,
                  type = "cloglog", overwrite = FALSE, progress_bar = TRUE,
@@ -62,6 +63,12 @@ predict_selected(models, new_variables, mask = NULL, write_files = FALSE,
 
   (logical) whether to compute a general consensus across all models.
   Default is TRUE.
+
+- consensus_general_across:
+
+  (character) whether to compute the general consensus across all
+  replicates (`"replicates"`) or across model consensus summaries
+  (`"models"`). Default is `"replicates"`.
 
 - consensus:
 

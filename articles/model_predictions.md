@@ -167,12 +167,14 @@ p_maxnet <- predict_selected(models = fitted_model_maxnet, new_variables = var,
 
   
 
-By default, the function computes consensus metrics (mean, median,
-range, and standard deviation) for each model across its replicates (if
-they were produced), as well as a general consensus across all models
-(if multiple were selected). In this case, the output is a `list`
-containing `SpatRasters` for predictions, the consensus for each model,
-and the general consensus:
+By default,
+[`predict_selected()`](https://marlonecobos.github.io/kuenm2/reference/predict_selected.md)
+computes consensus metrics (mean, median, range, and standard deviation)
+across replicates for each model (when replicates are present), as well
+as a general consensus across all replicates of all selected models (see
+details below). In this case, the output is a `list` containing
+`SpatRasters` for predictions, the consensus for each model, and the
+general consensus:
 
 ``` r
 
@@ -296,7 +298,7 @@ head(p_df$Model_192$Model_consensus)
 #> 5 0.0004283544 0.002363880 0.004107054 0.008428219
 #> 6 0.0004269022 0.002546134 0.004470371 0.009150029
 
-# General consensus across all models
+# General consensus across all replicates of all models
 head(p_df$General_consensus)
 #>         median        mean       stdev       range
 #> 1           NA          NA          NA          NA
@@ -310,6 +312,67 @@ head(p_df$General_consensus)
   
 
 ## Options for predictions
+
+### General consensus across replicates or across models
+
+When multiple models or replicates are predicted,
+[`predict_selected()`](https://marlonecobos.github.io/kuenm2/reference/predict_selected.md)
+can summarize the overall consensus in two ways via
+`consensus_general_across`:
+
+- **`"replicates"` (default):** Pools predictions across all replicates
+  of all selected models before computing each consensus metric. Because
+  every replicate contributes equally to the combined set, dispersion
+  metrics such as `range` and `stdev` reflect overall variability across
+  both replicates and models.
+- **`"models"`:** First summarizes each selected model for a given
+  consensus metric, and then computes that same metric across the
+  resulting model summaries. This separates variation among model
+  structures from replicate-level variation.
+
+For example, when `consensus_general_across = "models"`:
+
+1.  For `"median"`, the function computes the median across replicates
+    for each selected model, and then takes the median across those
+    model medians.
+2.  For `"stdev"` (standard deviation), it computes the standard
+    deviation for each model and then summarizes those values across
+    models.
+
+In theory, the choice between pooling across replicates or summarizing
+across models has less impact on central tendency metrics such as the
+mean, while having a stronger effect on dispersion metrics like standard
+deviation and range.
+
+``` r
+
+# Compute general consensus across all replicates (default behavior)
+p_across_replicates <- predict_selected(models = fitted_model_maxnet,
+                                        new_variables = var,
+                                        consensus_general_across = "replicates",
+                                        progress_bar = FALSE)
+
+# Compute general consensus across model-level summaries
+p_across_models <- predict_selected(models = fitted_model_maxnet,
+                                    new_variables = var,
+                                    consensus_general_across = "models",
+                                    progress_bar = FALSE)
+
+# Compute pairwise differences for each consensus metric (replicates minus models)
+p_difference <- lapply(names(p_across_models$General_consensus), function(x) {
+  rx <- c(p_across_replicates$General_consensus[[x]],
+          p_across_models$General_consensus[[x]])
+  terra::diff(rx)
+})
+
+# Combine into a single SpatRaster and plot differences across metrics
+p_difference <- terra::rast(p_difference)
+terra::plot(p_difference,
+            main = paste("Difference (replicates - models):",
+                         names(p_across_models$General_consensus)))
+```
+
+![](model_predictions_files/figure-html/unnamed-chunk-3-1.png)
 
 ### Output type
 
@@ -470,7 +533,7 @@ terra::plot(p_difference, main = "Difference")
 terra::plot(new_bio7, main = "Hypothetical bio_7", type = "interval")
 ```
 
-![](model_predictions_files/figure-html/unnamed-chunk-3-1.png)
+![](model_predictions_files/figure-html/unnamed-chunk-4-1.png)
 
   
 
@@ -707,7 +770,7 @@ terra::plot(c(p_maxnet$General_consensus$mean,
             main = c("Present", "Future (SSP 585, 2081-2100)"))
 ```
 
-![](model_predictions_files/figure-html/unnamed-chunk-5-1.png)
+![](model_predictions_files/figure-html/unnamed-chunk-6-1.png)
 
   
 

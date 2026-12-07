@@ -233,12 +233,13 @@ model:</p>
 <code class="sourceCode R"><span><span class="va">p_maxnet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, new_variables <span class="op">=</span> <span class="va">var</span>,</span>
 <span>                             progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p><br></p>
-<p>By default, the function computes consensus metrics (mean, median,
-range, and standard deviation) for each model across its replicates (if
-they were produced), as well as a general consensus across all models
-(if multiple were selected). In this case, the output is a
-<code>list</code> containing <code>SpatRasters</code> for predictions,
-the consensus for each model, and the general consensus:</p>
+<p>By default, <code><a href="../reference/predict_selected.html">predict_selected()</a></code> computes consensus
+metrics (mean, median, range, and standard deviation) across replicates
+for each model (when replicates are present), as well as a general
+consensus across all replicates of all selected models (see details
+below). In this case, the output is a <code>list</code> containing
+<code>SpatRasters</code> for predictions, the consensus for each model,
+and the general consensus:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># See objects in the output of predict_selected</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">p_maxnet</span><span class="op">)</span></span>
@@ -326,7 +327,7 @@ predict our Maxnet models to this <code>data.frame</code>:</p>
 <span><span class="co">#&gt; 5 0.0004283544 0.002363880 0.004107054 0.008428219</span></span>
 <span><span class="co">#&gt; 6 0.0004269022 0.002546134 0.004470371 0.009150029</span></span>
 <span></span>
-<span><span class="co"># General consensus across all models</span></span>
+<span><span class="co"># General consensus across all replicates of all models</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">p_df</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         median        mean       stdev       range</span></span>
 <span><span class="co">#&gt; 1           NA          NA          NA          NA</span></span>
@@ -341,6 +342,67 @@ predict our Maxnet models to this <code>data.frame</code>:</p>
 <div class="section level2">
 <h2 id="options-for-predictions">Options for predictions<a class="anchor" aria-label="anchor" href="#options-for-predictions"></a>
 </h2>
+<div class="section level3">
+<h3 id="general-consensus-across-replicates-or-across-models">General consensus across replicates or across models<a class="anchor" aria-label="anchor" href="#general-consensus-across-replicates-or-across-models"></a>
+</h3>
+<p>When multiple models or replicates are predicted,
+<code><a href="../reference/predict_selected.html">predict_selected()</a></code> can summarize the overall consensus in
+two ways via <code>consensus_general_across</code>:</p>
+<ul>
+<li>
+<strong><code>"replicates"</code> (default):</strong> Pools
+predictions across all replicates of all selected models before
+computing each consensus metric. Because every replicate contributes
+equally to the combined set, dispersion metrics such as
+<code>range</code> and <code>stdev</code> reflect overall variability
+across both replicates and models.</li>
+<li>
+<strong><code>"models"</code>:</strong> First summarizes each
+selected model for a given consensus metric, and then computes that same
+metric across the resulting model summaries. This separates variation
+among model structures from replicate-level variation.</li>
+</ul>
+<p>For example, when
+<code>consensus_general_across = "models"</code>:</p>
+<ol style="list-style-type: decimal">
+<li>For <code>"median"</code>, the function computes the median across
+replicates for each selected model, and then takes the median across
+those model medians.</li>
+<li>For <code>"stdev"</code> (standard deviation), it computes the
+standard deviation for each model and then summarizes those values
+across models.</li>
+</ol>
+<p>In theory, the choice between pooling across replicates or
+summarizing across models has less impact on central tendency metrics
+such as the mean, while having a stronger effect on dispersion metrics
+like standard deviation and range.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Compute general consensus across all replicates (default behavior)</span></span>
+<span><span class="va">p_across_replicates</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span>
+<span>                                        new_variables <span class="op">=</span> <span class="va">var</span>,</span>
+<span>                                        consensus_general_across <span class="op">=</span> <span class="st">"replicates"</span>,</span>
+<span>                                        progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Compute general consensus across model-level summaries</span></span>
+<span><span class="va">p_across_models</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span>
+<span>                                    new_variables <span class="op">=</span> <span class="va">var</span>,</span>
+<span>                                    consensus_general_across <span class="op">=</span> <span class="st">"models"</span>,</span>
+<span>                                    progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Compute pairwise differences for each consensus metric (replicates minus models)</span></span>
+<span><span class="va">p_difference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">p_across_models</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">rx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">p_across_replicates</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">[[</span><span class="va">x</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>          <span class="va">p_across_models</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">[[</span><span class="va">x</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">rx</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Combine into a single SpatRaster and plot differences across metrics</span></span>
+<span><span class="va">p_difference</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="va">p_difference</span><span class="op">)</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p_difference</span>,</span>
+<span>            main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Difference (replicates - models):"</span>,</span>
+<span>                         <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">p_across_models</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="model_predictions_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="672"></p>
+</div>
 <div class="section level3">
 <h3 id="output-type">Output type<a class="anchor" aria-label="anchor" href="#output-type"></a>
 </h3>
@@ -380,7 +442,7 @@ assumes that
 </ul>
 <p>Let’s examine the differences between these four output types for
 Maxnet models:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_cloglog</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, new_variables <span class="op">=</span> <span class="va">var</span>, </span>
 <span>                              type <span class="op">=</span> <span class="st">"cloglog"</span>, progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">p_logistic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, new_variables <span class="op">=</span> <span class="va">var</span>, </span>
@@ -410,7 +472,7 @@ Maxnet models:</p>
 the peak of suitability occurs at the extremes of a variable’s range.
 For example, let’s examine the response curve of the Maxnet model for
 <code>bio_7</code> (Temperature Annual Range):</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, </span>
 <span>               extrapolation_factor <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_predictions_files/figure-html/response%20bio_7-1.png" class="r-plt" alt="" width="672"></p>
@@ -428,13 +490,13 @@ value and above the upper value) are set to the prediction values found
 at the limits of the range. For example, in the calibration data for the
 Maxnet models, the lower and upper limits for <code>bio_7</code> are
 15.7ºC and 23.3ºC, respectively:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">fitted_model_maxnet</span><span class="op">$</span><span class="va">calibration_data</span><span class="op">$</span><span class="va">bio_7</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 15.71120 23.30475</span></span></code></pre></div>
 <p><br></p>
 <p>To observe the effect of clamping this variable, let’s create a
 hypothetical scenario where <code>bio_7</code> has very low values:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># From bio_7, reduce values</span></span>
 <span><span class="va">new_bio7</span> <span class="op">&lt;-</span> <span class="va">var</span><span class="op">$</span><span class="va">bio_7</span> <span class="op">-</span> <span class="fl">3</span></span>
 <span></span>
@@ -453,7 +515,7 @@ hypothetical scenario where <code>bio_7</code> has very low values:</p>
 <p>Let’s predict the Maxnet models for this new scenario with both free
 extrapolation (<code>extrapolation_type = "E"</code>) and with clamped
 variables (<code>extrapolation_type = "EC"</code>):</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Predict to hypothetical scenario with free extrapolation</span></span>
 <span><span class="va">p_free_extrapolation</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, </span>
 <span>                                         new_variables <span class="op">=</span> <span class="va">new_var</span>,  <span class="co"># New scenario</span></span>
@@ -479,7 +541,7 @@ variables (<code>extrapolation_type = "EC"</code>):</p>
 <span>             zlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p_difference</span>, main <span class="op">=</span> <span class="st">"Difference"</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">new_bio7</span>, main <span class="op">=</span> <span class="st">"Hypothetical bio_7"</span>, type <span class="op">=</span> <span class="st">"interval"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="model_predictions_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="model_predictions_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>Note that when we clamp the variables, regions with extremely low
 values of (the hypothetical) <code>bio_7</code> exhibit lower predicted
@@ -496,7 +558,7 @@ the <code>var_to_restrict</code> argument.</p>
 extrapolation</em>. Here regions outside the limits of the training data
 are assigned a suitability value of 0. Let’s proceed to observe the
 differences:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Predict to hypothetical scenario with no extrapolation</span></span>
 <span><span class="va">p_no_extrapolation</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, </span>
 <span>                                       new_variables <span class="op">=</span> <span class="va">new_var</span>,  <span class="co"># New scenario</span></span>
@@ -536,7 +598,7 @@ areas. These thresholds correspond to the omission error rate used
 during model selection (e.g., 5% or 10%).</p>
 <p>You can access the omission error rate used to calculate the
 thresholds directly from the object:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get omission error used to select models and calculate the thesholds</span></span>
 <span><span class="co">## For maxnet model</span></span>
 <span><span class="va">fitted_model_maxnet</span><span class="op">$</span><span class="va">omission_rate</span></span>
@@ -554,7 +616,7 @@ into areas classified as unsuitable.</p>
 replicates for each model, and the consensus mean and median across all
 selected models (when more than one model is selected). Let’s check the
 thresholds for the general consensus:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># For maxnet</span></span>
 <span><span class="va">fitted_model_maxnet</span><span class="op">$</span><span class="va">thresholds</span><span class="op">$</span><span class="va">consensus</span></span>
 <span><span class="co">#&gt; $mean</span></span>
@@ -572,7 +634,7 @@ thresholds for the general consensus:</p>
 <span><span class="co">#&gt; [1] 0.1204713</span></span></code></pre></div>
 <p><br></p>
 <p>Let’s use these threshold values to binarize models predictions:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get the threshold values for models (general consensus)</span></span>
 <span><span class="va">thr_mean_maxnet</span> <span class="op">&lt;-</span> <span class="va">fitted_model_maxnet</span><span class="op">$</span><span class="va">thresholds</span><span class="op">$</span><span class="va">consensus</span><span class="op">$</span><span class="va">mean</span>  <span class="co"># Maxnet</span></span>
 <span><span class="va">thr_mean_glm</span> <span class="op">&lt;-</span> <span class="va">fitted_model_glm</span><span class="op">$</span><span class="va">thresholds</span><span class="op">$</span><span class="va">consensus</span><span class="op">$</span><span class="va">mean</span>  <span class="co"># glm</span></span>
@@ -587,7 +649,7 @@ thresholds for the general consensus:</p>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mean_glm_bin</span>, main <span class="op">=</span> <span class="st">"GLM"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_predictions_files/figure-html/binarize%20models-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reset plotting parameters</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">original_par</span><span class="op">)</span> </span></code></pre></div>
 <p><br></p>
@@ -602,7 +664,7 @@ provide a directory path in the <code>out_dir</code> argument.</p>
 function will save files as GeoTIFF (.tif) files. If
 <code>new_variables</code> is a <code>data.frame</code>, the function
 will save the output files as Comma Separated Value (.csv) files.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_save</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, </span>
 <span>                           new_variables <span class="op">=</span> <span class="va">var</span>, </span>
 <span>                           write_files <span class="op">=</span> <span class="cn">TRUE</span>,  <span class="co"># To save to the disk</span></span>
@@ -613,7 +675,7 @@ will save the output files as Comma Separated Value (.csv) files.</p>
 <p>Alternatively, we can use <code><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">writeRaster()</a></code> to save specific
 output predictions manually. For example, to save only the mean layer
 from the general consensus results:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">writeRaster</a></span><span class="op">(</span><span class="va">p_maxnet</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">$</span><span class="va">mean</span>, </span>
 <span>                   filename <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"Mean_consensus.tif"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><br></p>
@@ -629,7 +691,7 @@ function helps to identify <strong>loss (contraction)</strong>,
 change)</strong> of suitable areas.</p>
 <p>As an example, we will project the fitted model to a <strong>single
 GCM</strong> representing future climatic conditions:</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Read layers representing future conditions</span></span>
 <span><span class="va">future_var</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>,</span>
 <span>                                      <span class="st">"wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"</span>,</span>
@@ -642,7 +704,7 @@ GCM</strong> representing future climatic conditions:</p>
 <p>Next, we need to rename the variables so that they match the variable
 names used when fitting the models. After that, we will also append the
 static soil variable to the set of future variables.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># renaming layers to match names of variables used to fit the model</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">future_var</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"bio0"</span>, <span class="st">"bio"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">future_var</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">future_var</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"bio"</span>, <span class="st">"bio_"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">future_var</span><span class="op">)</span><span class="op">)</span></span>
@@ -656,7 +718,7 @@ static soil variable to the set of future variables.</p>
 <p><br></p>
 <p>Now we can generate predictions under future environmental
 conditions:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Predict</span></span>
 <span><span class="va">p_future</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/predict_selected.html">predict_selected</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span>
 <span>                             new_variables <span class="op">=</span> <span class="va">future_var</span>, </span>
@@ -666,14 +728,14 @@ conditions:</p>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">p_maxnet</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">$</span><span class="va">mean</span>,</span>
 <span>              <span class="va">p_future</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">$</span><span class="va">mean</span><span class="op">)</span>,</span>
 <span>            main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Present"</span>, <span class="st">"Future (SSP 585, 2081-2100)"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="model_predictions_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="672"></p>
+<p><img src="model_predictions_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>To identify how suitable areas change between scenarios, we can use
 <code><a href="../reference/prediction_changes.html">prediction_changes()</a></code>. This function computes binary layers
 from the predictions using the threshold stored in the fitted models,
 compares current and future predictions, and then classifies each cell
 as gain, loss, or stable.</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compute changes between scenarios</span></span>
 <span><span class="va">p_changes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prediction_changes.html">prediction_changes</a></span><span class="op">(</span>current_predictions <span class="op">=</span> <span class="va">p_maxnet</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">$</span><span class="va">mean</span>,</span>
 <span>                                new_predictions <span class="op">=</span> <span class="va">p_future</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">$</span><span class="va">mean</span>,</span>

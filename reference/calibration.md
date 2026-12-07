@@ -253,7 +253,7 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> Task 1/1: fitting and evaluating models:
 #> 
   |                                                  | 0 % ~calculating  
-  |+++                                               | 5 % ~00s          
+  |+++                                               | 5 % ~01s          
   |+++++                                             | 9 % ~00s          
   |+++++++                                           | 14% ~00s          
   |++++++++++                                        | 18% ~00s          
