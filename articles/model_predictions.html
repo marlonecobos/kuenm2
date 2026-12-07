@@ -352,26 +352,20 @@ two ways via <code>consensus_general_across</code>:</p>
 <li>
 <strong><code>"replicates"</code> (default):</strong> Pools
 predictions across all replicates of all selected models before
-computing each consensus metric. Because every replicate contributes
-equally to the combined set, dispersion metrics such as
-<code>range</code> and <code>stdev</code> reflect overall variability
+computing each consensus metric. In this case, dispersion metrics such
+as <code>range</code> and <code>stdev</code> reflect overall variability
 across both replicates and models.</li>
 <li>
 <strong><code>"models"</code>:</strong> First summarizes each
 selected model for a given consensus metric, and then computes that same
-metric across the resulting model summaries. This separates variation
-among model structures from replicate-level variation.</li>
+metric across the resulting model summaries. In this case, dispersion
+metrics such as <code>range</code> and <code>stdev</code> reflect
+overall variability across models.</li>
 </ul>
-<p>For example, when
-<code>consensus_general_across = "models"</code>:</p>
-<ol style="list-style-type: decimal">
-<li>For <code>"median"</code>, the function computes the median across
-replicates for each selected model, and then takes the median across
-those model medians.</li>
-<li>For <code>"stdev"</code> (standard deviation), it computes the
-standard deviation for each model and then summarizes those values
-across models.</li>
-</ol>
+<p>For example, when <code>consensus_general_across = "models"</code>,
+the function computes the mean/median/range/stdev across replicates for
+each selected model, and then takes the mean/median/range/stdev across
+those metrics.</p>
 <p>In theory, the choice between pooling across replicates or
 summarizing across models has less impact on central tendency metrics
 such as the mean, while having a stronger effect on dispersion metrics
@@ -399,7 +393,7 @@ like standard deviation and range.</p>
 <span><span class="co"># Combine into a single SpatRaster and plot differences across metrics</span></span>
 <span><span class="va">p_difference</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="va">p_difference</span><span class="op">)</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p_difference</span>,</span>
-<span>            main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Difference (replicates - models):"</span>,</span>
+<span>            main <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Difference:"</span>,</span>
 <span>                         <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">p_across_models</span><span class="op">$</span><span class="va">General_consensus</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_predictions_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="672"></p>
 </div>

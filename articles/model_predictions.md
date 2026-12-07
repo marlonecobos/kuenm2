@@ -321,23 +321,17 @@ can summarize the overall consensus in two ways via
 `consensus_general_across`:
 
 - **`"replicates"` (default):** Pools predictions across all replicates
-  of all selected models before computing each consensus metric. Because
-  every replicate contributes equally to the combined set, dispersion
-  metrics such as `range` and `stdev` reflect overall variability across
-  both replicates and models.
+  of all selected models before computing each consensus metric. In this
+  case, dispersion metrics such as `range` and `stdev` reflect overall
+  variability across both replicates and models.
 - **`"models"`:** First summarizes each selected model for a given
   consensus metric, and then computes that same metric across the
-  resulting model summaries. This separates variation among model
-  structures from replicate-level variation.
+  resulting model summaries. In this case, dispersion metrics such as
+  `range` and `stdev` reflect overall variability across models.
 
-For example, when `consensus_general_across = "models"`:
-
-1.  For `"median"`, the function computes the median across replicates
-    for each selected model, and then takes the median across those
-    model medians.
-2.  For `"stdev"` (standard deviation), it computes the standard
-    deviation for each model and then summarizes those values across
-    models.
+For example, when `consensus_general_across = "models"`, the function
+computes the mean/median/range/stdev across replicates for each selected
+model, and then takes the mean/median/range/stdev across those metrics.
 
 In theory, the choice between pooling across replicates or summarizing
 across models has less impact on central tendency metrics such as the
@@ -368,7 +362,7 @@ p_difference <- lapply(names(p_across_models$General_consensus), function(x) {
 # Combine into a single SpatRaster and plot differences across metrics
 p_difference <- terra::rast(p_difference)
 terra::plot(p_difference,
-            main = paste("Difference (replicates - models):",
+            main = paste("Difference:",
                          names(p_across_models$General_consensus)))
 ```
 
