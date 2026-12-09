@@ -630,8 +630,8 @@ We can use the `replace_partition()` function to incorporate the partition gener
 ```{r transform enmeval_block}
 # Replace the existing partitions
 d_spatial_block <- replace_partition(data = sp_swd,
-                                     new_block = enmeval_block,
-                                     block_source = "ENMeval",
+                                     new_partition = enmeval_block,
+                                     partition_source = "ENMeval",
                                      enmeval_occs = calib_occ,
                                      enmeval_bg = calib_bg)
 # Print the updated prepared_data object
@@ -680,7 +680,7 @@ Note that in partition 1, some occurrence records fall outside the environmental
 
 ### flexsdm partitions
 
-The package `flexsdm` ([Velazco et al. 2022](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13874)) also offers multiple partitioning methods. We will use the method spatial block cross-validation. In this method, the number and size of blocks is optimized internally considering spatial autocorrelation, environmental similarity, and the number of presence and background records within each partition. For more details, see [Data partitioning at the package website](https://sjevelazco.github.io/flexsdm/articles/v01_pre_modeling.html#data-partitioning).
+The package `flexsdm` ([Velazco et al. 2022](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13874)) also offers multiple partitioning methods. We will use the method spatial block cross-validation. In this method, the number and size of blocks in the checkerboard is optimized internally considering spatial autocorrelation, environmental similarity, and the number of presence and background records within each partition. For more details, see [Data partitioning at the package website](https://sjevelazco.github.io/flexsdm/articles/v01_pre_modeling.html#data-partitioning).
 
 ```{r import flexsdm_block, echo=FALSE}
 data(flexsdm_block, package = "kuenm2")
@@ -733,8 +733,8 @@ As with the ENMeval example, we can use the `replace_partition()` function to in
 ```{r transform flexsdm_block}
 # Update the partition
 d_block_flexsdm <- replace_partition(data = sp_swd,
-                                     new_block = flexsdm_block,
-                                     block_source = "flexsdm")
+                                     new_partition = flexsdm_block,
+                                     partition_source = "flexsdm")
 
 # Display the updated prepared_data object
 print(d_block_flexsdm)
