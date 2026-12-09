@@ -1118,8 +1118,8 @@ not store the coordinates, we need to provide them to the function.
 
 # Replace the existing partitions
 d_spatial_block <- replace_partition(data = sp_swd,
-                                     new_block = enmeval_block,
-                                     block_source = "ENMeval",
+                                     new_partition = enmeval_block,
+                                     partition_source = "ENMeval",
                                      enmeval_occs = calib_occ,
                                      enmeval_bg = calib_bg)
 # Print the updated prepared_data object
@@ -1130,7 +1130,7 @@ print(d_spatial_block)
 #> Number of Records: 1008 
 #>   - Presence: 51 
 #>   - Background: 957 
-#> Partition Method: Spatial block (ENMeval) 
+#> Partition Method: Spatial partition (ENMeval) 
 #> Continuous Variables:
 #>   - bio_1, bio_7, bio_12, bio_15 
 #> Categorical Variables:
@@ -1221,10 +1221,10 @@ The package `flexsdm` ([Velazco et
 al. 2022](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13874))
 also offers multiple partitioning methods. We will use the method
 spatial block cross-validation. In this method, the number and size of
-blocks is optimized internally considering spatial autocorrelation,
-environmental similarity, and the number of presence and background
-records within each partition. For more details, see [Data partitioning
-at the package
+blocks in the checkerboard is optimized internally considering spatial
+autocorrelation, environmental similarity, and the number of presence
+and background records within each partition. For more details, see
+[Data partitioning at the package
 website](https://sjevelazco.github.io/flexsdm/articles/v01_pre_modeling.html#data-partitioning).
 
 ``` r
@@ -1283,8 +1283,8 @@ coordinates, we don’t need to provide them to the function.
 
 # Update the partition
 d_block_flexsdm <- replace_partition(data = sp_swd,
-                                     new_block = flexsdm_block,
-                                     block_source = "flexsdm")
+                                     new_partition = flexsdm_block,
+                                     partition_source = "flexsdm")
 
 # Display the updated prepared_data object
 print(d_block_flexsdm)
@@ -1294,7 +1294,7 @@ print(d_block_flexsdm)
 #> Number of Records: 1008 
 #>   - Presence: 51 
 #>   - Background: 957 
-#> Partition Method: Spatial block (flexsdm) 
+#> Partition Method: Spatial partition (flexsdm) 
 #> Continuous Variables:
 #>   - bio_1, bio_7, bio_12, bio_15 
 #> Categorical Variables:

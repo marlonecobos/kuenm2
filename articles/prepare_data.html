@@ -1070,8 +1070,8 @@ the coordinates, we need to provide them to the function.</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Replace the existing partitions</span></span>
 <span><span class="va">d_spatial_block</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/replace_partition.html">replace_partition</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">sp_swd</span>,</span>
-<span>                                     new_block <span class="op">=</span> <span class="va">enmeval_block</span>,</span>
-<span>                                     block_source <span class="op">=</span> <span class="st">"ENMeval"</span>,</span>
+<span>                                     new_partition <span class="op">=</span> <span class="va">enmeval_block</span>,</span>
+<span>                                     partition_source <span class="op">=</span> <span class="st">"ENMeval"</span>,</span>
 <span>                                     enmeval_occs <span class="op">=</span> <span class="va">calib_occ</span>,</span>
 <span>                                     enmeval_bg <span class="op">=</span> <span class="va">calib_bg</span><span class="op">)</span></span>
 <span><span class="co"># Print the updated prepared_data object</span></span>
@@ -1082,7 +1082,7 @@ the coordinates, we need to provide them to the function.</p>
 <span><span class="co">#&gt; Number of Records: 1008 </span></span>
 <span><span class="co">#&gt;   - Presence: 51 </span></span>
 <span><span class="co">#&gt;   - Background: 957 </span></span>
-<span><span class="co">#&gt; Partition Method: Spatial block (ENMeval) </span></span>
+<span><span class="co">#&gt; Partition Method: Spatial partition (ENMeval) </span></span>
 <span><span class="co">#&gt; Continuous Variables:</span></span>
 <span><span class="co">#&gt;   - bio_1, bio_7, bio_12, bio_15 </span></span>
 <span><span class="co">#&gt; Categorical Variables:</span></span>
@@ -1154,9 +1154,10 @@ background records).</p>
 <p>The package <code>flexsdm</code> (<a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13874" class="external-link">Velazco
 et al. 2022</a>) also offers multiple partitioning methods. We will use
 the method spatial block cross-validation. In this method, the number
-and size of blocks is optimized internally considering spatial
-autocorrelation, environmental similarity, and the number of presence
-and background records within each partition. For more details, see <a href="https://sjevelazco.github.io/flexsdm/articles/v01_pre_modeling.html#data-partitioning" class="external-link">Data
+and size of blocks in the checkerboard is optimized internally
+considering spatial autocorrelation, environmental similarity, and the
+number of presence and background records within each partition. For
+more details, see <a href="https://sjevelazco.github.io/flexsdm/articles/v01_pre_modeling.html#data-partitioning" class="external-link">Data
 partitioning at the package website</a>.</p>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Install flexsdm if not already installed</span></span>
@@ -1207,8 +1208,8 @@ provide them to the function.</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Update the partition</span></span>
 <span><span class="va">d_block_flexsdm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/replace_partition.html">replace_partition</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">sp_swd</span>,</span>
-<span>                                     new_block <span class="op">=</span> <span class="va">flexsdm_block</span>,</span>
-<span>                                     block_source <span class="op">=</span> <span class="st">"flexsdm"</span><span class="op">)</span></span>
+<span>                                     new_partition <span class="op">=</span> <span class="va">flexsdm_block</span>,</span>
+<span>                                     partition_source <span class="op">=</span> <span class="st">"flexsdm"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Display the updated prepared_data object</span></span>
 <span><span class="fu"><a href="../reference/print.html">print</a></span><span class="op">(</span><span class="va">d_block_flexsdm</span><span class="op">)</span></span>
@@ -1218,7 +1219,7 @@ provide them to the function.</p>
 <span><span class="co">#&gt; Number of Records: 1008 </span></span>
 <span><span class="co">#&gt;   - Presence: 51 </span></span>
 <span><span class="co">#&gt;   - Background: 957 </span></span>
-<span><span class="co">#&gt; Partition Method: Spatial block (flexsdm) </span></span>
+<span><span class="co">#&gt; Partition Method: Spatial partition (flexsdm) </span></span>
 <span><span class="co">#&gt; Continuous Variables:</span></span>
 <span><span class="co">#&gt;   - bio_1, bio_7, bio_12, bio_15 </span></span>
 <span><span class="co">#&gt; Categorical Variables:</span></span>
