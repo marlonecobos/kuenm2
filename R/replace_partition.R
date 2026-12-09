@@ -7,18 +7,18 @@
 #' @param data A `prepared_data` object returned by [prepare_data()].
 #'   It must contain `calibration_data` and `data_xy`. The latter is available
 #'   when `prepare_data()` is called with `include_xy = TRUE`.
-#' @param new_block A partition object. For `block_source = "ENMeval"`,
+#' @param new_partition A partition object. For `partition_source = "ENMeval"`,
 #'   it must contain `occs.grp` and `bg.grp`, as returned by
-#'   `ENMeval::get.block()`. For `block_source = "flexsdm"`, it must contain
+#'   `ENMeval::get.block()`. For `partition_source = "flexsdm"`, it must contain
 #'   a `part` data frame with `x`, `y`, `pr_ab`, and `.part` columns, as
 #'   returned by `flexsdm::part_sblock()`.
-#' @param block_source The package that generated `new_block`: `"ENMeval"`
+#' @param partition_source The package that generated `new_partition`: `"ENMeval"`
 #'   or `"flexsdm"`.
 #' @param enmeval_occs The occurrence table supplied as `occs` to
-#'   `ENMeval::get.block()`. Required when `block_source = "ENMeval"`.
+#'   `ENMeval::get.block()`. Required when `partition_source = "ENMeval"`.
 #'   It must have numeric `x` and `y` columns and retain the original row order.
 #' @param enmeval_bg The background table supplied as `bg` to
-#'   `ENMeval::get.block()`. Required when `block_source = "ENMeval"`.
+#'   `ENMeval::get.block()`. Required when `partition_source = "ENMeval"`.
 #'   It must have numeric `x` and `y` columns and retain the original row order.
 #' @param tolerance Maximum absolute difference allowed between corresponding
 #'   coordinate values during validation. Set to `0` to require exact numeric
@@ -58,8 +58,8 @@
 #' # Replace the existing partitions
 #' d_flexsdm <- replace_partition(
 #'   data = sp_swd,
-#'   new_block = flexsdm_block,
-#'   block_source = "flexsdm"
+#'   new_partition = flexsdm_block,
+#'   partition_source = "flexsdm"
 #' )
 #' # Explore the partitions in geographic space
 #' pbg_flexsdm <- explore_partition_geo(d_flexsdm, raster_variables = var)
@@ -77,8 +77,8 @@
 #' # Replace the existing partitions
 #' d_enmeval <- replace_partition(
 #'   data = sp_swd,
-#'   new_block = enmeval_block,
-#'   block_source = "ENMeval",
+#'   new_partition = enmeval_block,
+#'   partition_source = "ENMeval",
 #'   enmeval_occs = occs,
 #'   enmeval_bg = bg
 #' )
@@ -86,11 +86,11 @@
 #' # Explore the partitions in geographic space
 #' pbg_enmeval <- explore_partition_geo(d_enmeval, raster_variables = var)
 #' terra::plot(pbg_enmeval)
-replace_partition <- function(data, new_block,
-                              block_source = c("ENMeval", "flexsdm"),
+replace_partition <- function(data, new_partition,
+                              partition_source = c("ENMeval", "flexsdm"),
                               enmeval_occs = NULL, enmeval_bg = NULL,
                               tolerance = 1e-8) {
-  block_source <- match.arg(block_source)
+  partition_source <- match.arg(partition_source)
 
   if (!inherits(data, "prepared_data") ||
       is.null(data$calibration_data) ||
@@ -120,14 +120,14 @@ replace_partition <- function(data, new_block,
     stop("'calibration_data' must contain occurrences and background.")
   }
 
-  if (block_source == "ENMeval") {
+  if (partition_source == "ENMeval") {
     if (is.null(enmeval_occs) || is.null(enmeval_bg)) {
-      stop("Provide 'enmeval_occs' and 'enmeval_bg' for ENMeval blocks.")
+      stop("Provide 'enmeval_occs' and 'enmeval_bg' for ENMeval partitions.")
     }
-    if (!is.list(new_block) ||
-        is.null(new_block$occs.grp) ||
-        is.null(new_block$bg.grp)) {
-      stop("'new_block' must contain 'occs.grp' and 'bg.grp'.")
+    if (!is.list(new_partition) ||
+        is.null(new_partition$occs.grp) ||
+        is.null(new_partition$bg.grp)) {
+      stop("'new_partition' must contain 'occs.grp' and 'bg.grp'.")
     }
 
     # ENMeval indices assume occurrences precede background records.
@@ -146,10 +146,10 @@ replace_partition <- function(data, new_block,
     )
 
     occ_groups <- validate_groups(
-      new_block$occs.grp, n_occ, "new_block$occs.grp"
+      new_partition$occs.grp, n_occ, "new_partition$occs.grp"
     )
     bg_groups <- validate_groups(
-      new_block$bg.grp, n_bg, "new_block$bg.grp"
+      new_partition$bg.grp, n_bg, "new_partition$bg.grp"
     )
 
     ids <- sort(unique(c(occ_groups, bg_groups)))
@@ -157,37 +157,37 @@ replace_partition <- function(data, new_block,
       c(which(occ_groups == id), n_occ + which(bg_groups == id))
     })
   } else {
-    if (!is.list(new_block) ||
-        !is.data.frame(new_block$part) ||
-        !all(c("x", "y", "pr_ab", ".part") %in% names(new_block$part))) {
+    if (!is.list(new_partition) ||
+        !is.data.frame(new_partition$part) ||
+        !all(c("x", "y", "pr_ab", ".part") %in% names(new_partition$part))) {
       stop(
-        "'new_block$part' must have 'x', 'y', 'pr_ab', and '.part' columns."
+        "'new_partition$part' must have 'x', 'y', 'pr_ab', and '.part' columns."
       )
     }
 
-    part <- new_block$part
-    check_coordinates(data$data_xy, part, "new_block$part",
+    part <- new_partition$part
+    check_coordinates(data$data_xy, part, "new_partition$part",
                       tolerance = tolerance)
 
     # Also confirm that occurrence/background labels match row by row.
     if (!identical(as.character(part$pr_ab), response)) {
-      stop("'new_block$part$pr_ab' does not match 'calibration_data$pr_bg'.")
+      stop("'new_partition$part$pr_ab' does not match 'calibration_data$pr_bg'.")
     }
 
     groups <- validate_groups(part$.part, length(response),
-                              "new_block$part$.part")
+                              "new_partition$part$.part")
     ids <- sort(unique(groups))
     partitions <- lapply(ids, function(id) which(groups == id))
   }
 
   if (length(partitions) < 2L) {
-    stop("The new partition must contain at least two blocks.")
+    stop("The new partition must contain at least two partitions.")
   }
 
   names(partitions) <- paste0("Partition_", ids)
 
   data$part_data <- partitions
-  data$partition_method <- paste0("Spatial block (", block_source, ")")
+  data$partition_method <- paste0("Spatial partition (", partition_source, ")")
   data$n_partitions <- length(partitions)
   data$train_proportion <- NULL
   return(data)

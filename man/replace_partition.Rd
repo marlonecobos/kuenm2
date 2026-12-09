@@ -6,8 +6,8 @@
 \usage{
 replace_partition(
   data,
-  new_block,
-  block_source = c("ENMeval", "flexsdm"),
+  new_partition,
+  partition_source = c("ENMeval", "flexsdm"),
   enmeval_occs = NULL,
   enmeval_bg = NULL,
   tolerance = 1e-08
@@ -18,21 +18,21 @@ replace_partition(
 It must contain \code{calibration_data} and \code{data_xy}. The latter is available
 when \code{prepare_data()} is called with \code{include_xy = TRUE}.}
 
-\item{new_block}{A partition object. For \code{block_source = "ENMeval"},
+\item{new_partition}{A partition object. For \code{partition_source = "ENMeval"},
 it must contain \code{occs.grp} and \code{bg.grp}, as returned by
-\code{ENMeval::get.block()}. For \code{block_source = "flexsdm"}, it must contain
+\code{ENMeval::get.block()}. For \code{partition_source = "flexsdm"}, it must contain
 a \code{part} data frame with \code{x}, \code{y}, \code{pr_ab}, and \code{.part} columns, as
 returned by \code{flexsdm::part_sblock()}.}
 
-\item{block_source}{The package that generated \code{new_block}: \code{"ENMeval"}
+\item{partition_source}{The package that generated \code{new_partition}: \code{"ENMeval"}
 or \code{"flexsdm"}.}
 
 \item{enmeval_occs}{The occurrence table supplied as \code{occs} to
-\code{ENMeval::get.block()}. Required when \code{block_source = "ENMeval"}.
+\code{ENMeval::get.block()}. Required when \code{partition_source = "ENMeval"}.
 It must have numeric \code{x} and \code{y} columns and retain the original row order.}
 
 \item{enmeval_bg}{The background table supplied as \code{bg} to
-\code{ENMeval::get.block()}. Required when \code{block_source = "ENMeval"}.
+\code{ENMeval::get.block()}. Required when \code{partition_source = "ENMeval"}.
 It must have numeric \code{x} and \code{y} columns and retain the original row order.}
 
 \item{tolerance}{Maximum absolute difference allowed between corresponding
@@ -76,8 +76,8 @@ data(flexsdm_block, package = "kuenm2")
 # Replace the existing partitions
 d_flexsdm <- replace_partition(
   data = sp_swd,
-  new_block = flexsdm_block,
-  block_source = "flexsdm"
+  new_partition = flexsdm_block,
+  partition_source = "flexsdm"
 )
 # Explore the partitions in geographic space
 pbg_flexsdm <- explore_partition_geo(d_flexsdm, raster_variables = var)
@@ -95,8 +95,8 @@ bg <- sp_swd$data_xy[sp_swd$calibration_data$pr_bg == 0, ]  # Background
 # Replace the existing partitions
 d_enmeval <- replace_partition(
   data = sp_swd,
-  new_block = enmeval_block,
-  block_source = "ENMeval",
+  new_partition = enmeval_block,
+  partition_source = "ENMeval",
   enmeval_occs = occs,
   enmeval_bg = bg
 )
