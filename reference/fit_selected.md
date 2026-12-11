@@ -200,23 +200,10 @@ fm_glm <- fit_selected(calibration_results = calib_results_glm,
 #> Fitting replicates...
 #> 
   |                                                  | 0 % ~calculating  
-  |++++++++++                                        | 20% ~00s          
-  |++++++++++++++++++++                              | 40% ~00s          
-  |++++++++++++++++++++++++++++++                    | 60% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> Fitting full models...
-#> 
-  |                                                  | 0 % ~calculating  
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> Error in model.frame.default(formula = formula, data = data, weights = weights,     drop.unused.levels = TRUE): invalid type (closure) for variable '(weights)'
 
 # Output the fitted models
 fm_glm
-#> fitted_models object summary
-#> ============================
-#> Species: Myrcia hatschbachii 
-#> Algortihm: glm 
-#> Number of fitted models: 1 
-#> Models fitted with 5 replicates
+#> 
+#> Error: object 'fm_glm' not found
 ```

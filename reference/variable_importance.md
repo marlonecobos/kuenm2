@@ -111,10 +111,10 @@ imp_glm <- variable_importance(models = fitted_model_glm)
 #> Calculating variable contribution for model 1 of 1
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++                                 | 33% ~00s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> Error in model.frame.default(formula = formula, data = data, weights = weights,     drop.unused.levels = TRUE): invalid type (closure) for variable '(weights)'
 
 # Plot
 plot_importance(imp_glm)
+#> 
+#> Error: object 'imp_glm' not found
 ```
