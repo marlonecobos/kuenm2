@@ -254,9 +254,9 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> 
   |                                                  | 0 % ~calculating  
   |+++                                               | 5 % ~01s          
-  |+++++                                             | 9 % ~00s          
+  |+++++                                             | 9 % ~01s          
   |+++++++                                           | 14% ~01s          
-  |++++++++++                                        | 18% ~00s          
+  |++++++++++                                        | 18% ~01s          
   |++++++++++++                                      | 23% ~00s          
   |++++++++++++++                                    | 27% ~00s          
   |++++++++++++++++                                  | 32% ~00s          
@@ -274,7 +274,7 @@ m <- calibration(data = sp_swd, error_considered = 10)
   |++++++++++++++++++++++++++++++++++++++++++++      | 86% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++    | 91% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++  | 95% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
 #> 
 #> 
 #> Model selection step:
@@ -283,7 +283,7 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> 
 #> Filtering 22 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 7 model(s) were selected with omission rate below 10%.
+#> 3 model(s) were selected with omission rate below 10%.
 #> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
@@ -300,14 +300,14 @@ m
 #>   - Models identified with concave curves: 0 
 #>   - Model with concave curves not removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 15 
-#>   - Models removed with delta AIC > 2: 6 
+#>   - Models removed with omission error > 10%: 19 
+#>   - Models removed with delta AIC > 2: 2 
 #> Selected models: 1 
 #>   - Up to 5 printed here:
-#>   ID                   Formulas Features R_multiplier pval_pROC_at_10.mean
-#> 8  8 ~bio_1 + bio_7 + bio_15 -1        l            1                    0
+#>   ID           Formulas Features R_multiplier pval_pROC_at_10.mean
+#> 2  2 ~bio_1 + bio_12 -1        l            1                    0
 #>   Omission_rate_at_10.mean dAIC Parameters
-#> 8                   0.0978    0          3
+#> 2                   0.0978    0          2
 
 # Prepare data for glm model
 sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
@@ -351,12 +351,11 @@ m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
 #> 
 #> Filtering 22 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 13 model(s) were selected with omission rate below 10%.
-#> Selecting 2 final model(s) with delta AIC <2.
+#> 4 model(s) were selected with omission rate below 10%.
+#> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> All selected models have significant pROC values.
@@ -369,14 +368,12 @@ m_glm
 #>   - Models identified with concave curves: 1 
 #>   - Model with concave curves not removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 9 
-#>   - Models removed with delta AIC > 2: 11 
-#> Selected models: 2 
+#>   - Models removed with omission error > 10%: 18 
+#>   - Models removed with delta AIC > 2: 3 
+#> Selected models: 1 
 #>   - Up to 5 printed here:
-#>    ID                                                        Formulas Features
-#> 12 12                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq
-#> 18 18 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq
-#>    pval_pROC_at_10.mean Omission_rate_at_10.mean       dAIC Parameters
-#> 12                    0                   0.0962 0.02361168          4
-#> 18                    0                   0.0769 0.00000000          6
+#>    ID                                 Formulas Features pval_pROC_at_10.mean
+#> 12 12 ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq                    0
+#>    Omission_rate_at_10.mean dAIC Parameters
+#> 12                   0.0962    0          4
 ```

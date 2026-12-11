@@ -41,6 +41,13 @@
   It allows users to compute general consensus either by pooling all
   replicates across models (`"replicates"`, default) or by aggregating
   per-model consensus summaries (`"models"`).
+- In
+  [`calibration()`](https://marlonecobos.github.io/kuenm2/reference/calibration.md), (1)
+  Return NA when
+  [`fpROC::auc_metrics()`](https://luismurao.github.io/fpROC/reference/auc_metrics.html)
+  returns `NULL` due to constant predictions and (2) subset prediction
+  for using actual test row indices (issue
+  [\#131](https://github.com/marlonecobos/kuenm2/issues/131)).
 
 ## kuenm2 0.1.4
 

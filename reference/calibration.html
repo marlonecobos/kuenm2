@@ -285,9 +285,9 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
   |+++                                               | 5 % ~01s          
-  |+++++                                             | 9 % ~00s          
+  |+++++                                             | 9 % ~01s          
   |+++++++                                           | 14% ~01s          
-  |++++++++++                                        | 18% ~00s          
+  |++++++++++                                        | 18% ~01s          
   |++++++++++++                                      | 23% ~00s          
   |++++++++++++++                                    | 27% ~00s          
   |++++++++++++++++                                  | 32% ~00s          
@@ -305,7 +305,7 @@ criteria. Ecological applications, 21(2), 335-342.</p>
   |++++++++++++++++++++++++++++++++++++++++++++      | 86% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++    | 91% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++  | 95% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Model selection step:</span>
@@ -314,7 +314,7 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 22 models.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 7 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 3 model(s) were selected with omission rate below 10%.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
@@ -331,14 +331,14 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Models identified with concave curves: 0 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Model with concave curves not removed </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with non-significant values of pROC: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 15 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 19 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 2 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Selected models: 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Up to 5 printed here:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ID                   Formulas Features R_multiplier pval_pROC_at_10.mean</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  8 ~bio_1 + bio_7 + bio_15 -1        l            1                    0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ID           Formulas Features R_multiplier pval_pROC_at_10.mean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2 ~bio_1 + bio_12 -1        l            1                    0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Omission_rate_at_10.mean dAIC Parameters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                   0.0978    0          3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                   0.0978    0          2</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Prepare data for glm model</span></span></span>
 <span class="r-in"><span><span class="va">sp_swd_glm</span> <span class="op">&lt;-</span> <span class="fu"><a href="prepare_data.html">prepare_data</a></span><span class="op">(</span>algorithm <span class="op">=</span> <span class="st">"glm"</span>, occ <span class="op">=</span> <span class="va">occ_data</span>,</span></span>
@@ -382,12 +382,11 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 22 models.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 13 model(s) were selected with omission rate below 10%.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 2 final model(s) with delta AIC &lt;2.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> All selected models have significant pROC values.</span>
@@ -400,16 +399,14 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Models identified with concave curves: 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Model with concave curves not removed </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with non-significant values of pROC: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 9 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 11 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Selected models: 2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 18 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 3 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Selected models: 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Up to 5 printed here:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    ID                                                        Formulas Features</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 12                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 18 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    pval_pROC_at_10.mean Omission_rate_at_10.mean       dAIC Parameters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                    0                   0.0962 0.02361168          4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18                    0                   0.0769 0.00000000          6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ID                                 Formulas Features pval_pROC_at_10.mean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 12 ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq                    0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Omission_rate_at_10.mean dAIC Parameters</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                   0.0962    0          4</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

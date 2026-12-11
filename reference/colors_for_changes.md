@@ -109,7 +109,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/Rtmpme71Jz/Future_raw_color_example
+#> /tmp/RtmpnC8xif/Future_raw_color_example
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -137,7 +137,7 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
   |                                                  | 0 % ~calculating  
   |++++++++++                                        | 20% ~01s          
   |++++++++++++++++++++                              | 40% ~01s          
-  |++++++++++++++++++++++++++++++                    | 60% ~00s          
+  |++++++++++++++++++++++++++++++                    | 60% ~01s          
   |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
 

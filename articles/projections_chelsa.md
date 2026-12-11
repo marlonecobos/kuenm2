@@ -489,7 +489,7 @@ organize_for_projection(output_dir = out_dir,
                         overwrite = TRUE)
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpVSh2Fl/Projection_variables
+#> /tmp/RtmpB1bMeS/Projection_variables
 ```
 
   
