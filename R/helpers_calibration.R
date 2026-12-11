@@ -296,7 +296,8 @@ fit_eval_formula_group <- function(group_df, data, error_considered,
         pred_i <- predict_mm(mod_i, mm_cal, type = "cloglog")
         notrain <- fp_i$notrain
         suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
-        suit_val_eval <- pred_i[which(!-notrain %in% bgind)]
+        test_ind <- -notrain
+        suit_val_eval <- pred_i[test_ind[!test_ind %in% bgind]]
         om_rate <- omrat(threshold = error_considered, pred_train = suit_val_cal,
                          pred_test = suit_val_eval)
 
@@ -305,9 +306,16 @@ fit_eval_formula_group <- function(group_df, data, error_considered,
             proc_omr <- fpROC::auc_metrics(test_prediction = suit_val_eval,
                                            prediction = pred_i,
                                            threshold = omr)$summary[, 4:5]
-            names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
-                                 paste0("pval_pROC_at_", omr))
-            proc_omr
+            if (is.null(proc_omr)) {
+              proc_omr <- stats::setNames(rep(NA_real_, 2),
+                                          c(paste0("Mean_AUC_ratio_at_", omr),
+                                            paste0("pval_pROC_at_", omr)))
+            } else {
+              proc_omr <- as.numeric(proc_omr)
+              names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
+                                   paste0("pval_pROC_at_", omr))
+            }
+            return(proc_omr)
           }))
         } else {
           proc_i <- rep(NA, length(error_considered) * 2L)
@@ -484,7 +492,8 @@ fit_eval_concave <- function(x, q_grids, data, formula_grid, error_considered,
       }
 
       suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
-      suit_val_eval <- pred_i[which(!-notrain %in% bgind)]
+      test_ind <- -notrain
+      suit_val_eval <- pred_i[test_ind[!test_ind %in% bgind]]
       om_rate <- omrat(threshold = error_considered, pred_train = suit_val_cal,
                        pred_test = suit_val_eval)
 
@@ -493,9 +502,16 @@ fit_eval_concave <- function(x, q_grids, data, formula_grid, error_considered,
           proc_omr <- fpROC::auc_metrics(test_prediction = suit_val_eval,
                                          prediction = pred_i,
                                          threshold = omr)$summary[, 4:5]
-          names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
-                               paste0("pval_pROC_at_", omr))
-          proc_omr
+          if (is.null(proc_omr)) {
+            proc_omr <- stats::setNames(rep(NA_real_, 2),
+                                        c(paste0("Mean_AUC_ratio_at_", omr),
+                                          paste0("pval_pROC_at_", omr)))
+          } else {
+            proc_omr <- as.numeric(proc_omr)
+            names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
+                                 paste0("pval_pROC_at_", omr))
+          }
+          return(proc_omr)
         }))
       } else {
         proc_i <- rep(NA, length(error_considered) * 2L)
@@ -632,7 +648,8 @@ fit_eval_models <- function(x, formula_grid, data, error_considered, omission_ra
       }
 
       suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
-      suit_val_eval <- pred_i[which(!-notrain %in% bgind)]
+      test_ind <- -notrain
+      suit_val_eval <- pred_i[test_ind[!test_ind %in% bgind]]
       om_rate <- omrat(threshold = error_considered, pred_train = suit_val_cal,
                        pred_test = suit_val_eval)
 
@@ -641,9 +658,16 @@ fit_eval_models <- function(x, formula_grid, data, error_considered, omission_ra
           proc_omr <- fpROC::auc_metrics(test_prediction = suit_val_eval,
                                          prediction = pred_i,
                                          threshold = omr)$summary[, 4:5]
-          names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
-                               paste0("pval_pROC_at_", omr))
-          proc_omr
+          if (is.null(proc_omr)) {
+            proc_omr <- stats::setNames(rep(NA_real_, 2),
+                                        c(paste0("Mean_AUC_ratio_at_", omr),
+                                          paste0("pval_pROC_at_", omr)))
+          } else {
+            proc_omr <- as.numeric(proc_omr)
+            names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
+                                 paste0("pval_pROC_at_", omr))
+          }
+          return(proc_omr)
         }))
       } else {
         proc_i <- rep(NA, length(error_considered) * 2L)
@@ -850,7 +874,8 @@ proc <- function(x, formula_grid, data, error_considered = 10,
     }
 
     suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
-    suit_val_eval <- pred_i[which(!-notrain %in% bgind)]
+    test_ind <- -notrain
+    suit_val_eval <- pred_i[test_ind[!test_ind %in% bgind]]
 
     proc_i <- unlist(lapply(error_considered, function(omr) {
       proc_omr <- suppressWarnings(
@@ -865,9 +890,16 @@ proc <- function(x, formula_grid, data, error_considered = 10,
         proc_omr <- proc_omr[, 4:5]
       }
 
-      names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
-                           paste0("pval_pROC_at_", omr))
-      proc_omr
+      if (is.null(proc_omr)) {
+        proc_omr <- stats::setNames(rep(NA_real_, 2),
+                                    c(paste0("Mean_AUC_ratio_at_", omr),
+                                      paste0("pval_pROC_at_", omr)))
+      } else {
+        proc_omr <- as.numeric(proc_omr)
+        names(proc_omr) <- c(paste0("Mean_AUC_ratio_at_", omr),
+                             paste0("pval_pROC_at_", omr))
+      }
+      return(proc_omr)
     }))
 
     data.frame(Partition = i,

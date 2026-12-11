@@ -6,6 +6,7 @@
 * Improving execution speed and bug handling with large rasters in `project_selected()`.
 * Add `consensus_general_across` option to `predict_selected()`. It allows users to compute general consensus either by pooling all replicates
 across models (`"replicates"`, default) or by aggregating per-model consensus summaries (`"models"`).
+* In `calibration()`, (1) Return NA when `fpROC::auc_metrics()` returns `NULL` due to constant predictions and (2) subset prediction for using actual test row indices (issue #131).
 
 # kuenm2 0.1.4
 
