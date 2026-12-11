@@ -71,10 +71,16 @@ glm_mx <- function(formula,
     stop("'weights' must be a numeric vector.")
   }
 
+  # Attach weights to a child environment of formula so model.frame() finds them
+  f_env <- new.env(parent = environment(formula))
+  f_env$.glm_mx_weights <- weights
+  environment(formula) <- f_env
+
   # Fit the model with the provided or default weights
   model <- suppressWarnings(
     glm(formula = formula, family = family, data = data,
-        weights = weights, ...))
+        weights = .glm_mx_weights, ...)
+  )
 
   vv <- (sapply(data, class) != "factor")
   model$varmin <- apply(data[, vv, drop = FALSE], 2, min)
