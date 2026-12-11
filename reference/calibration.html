@@ -284,10 +284,10 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Task 1/1: fitting and evaluating models:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++                                               | 5 % ~00s          
-  |+++++                                             | 9 % ~00s          
-  |+++++++                                           | 14% ~00s          
-  |++++++++++                                        | 18% ~00s          
+  |+++                                               | 5 % ~01s          
+  |+++++                                             | 9 % ~01s          
+  |+++++++                                           | 14% ~01s          
+  |++++++++++                                        | 18% ~01s          
   |++++++++++++                                      | 23% ~00s          
   |++++++++++++++                                    | 27% ~00s          
   |++++++++++++++++                                  | 32% ~00s          
@@ -382,7 +382,18 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 22 models.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 6 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 
+  |                                                  | 0 % ~calculating  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Some of the selected models have non-significant pROC values. Re-selecting models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 21 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 5 model(s) were selected with omission rate below 10%.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
@@ -396,17 +407,17 @@ criteria. Ecological applications, 21(2), 335-342.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Species: Myrcia hatschbachii </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of candidate models: 22 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed because they failed to fit: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models identified with concave curves: 1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models identified with concave curves: 2 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Model with concave curves not removed </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with non-significant values of pROC: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 18 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 3 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with non-significant values of pROC: 1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with omission error &gt; 10%: 16 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Models removed with delta AIC &gt; 2: 4 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Selected models: 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Up to 5 printed here:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    ID                                 Formulas Features pval_pROC_at_10.mean</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 12 ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq                    0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Omission_rate_at_10.mean dAIC Parameters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12                   0.0962    0          4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ID        Formulas Features pval_pROC_at_10.mean Omission_rate_at_10.mean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  4 ~bio_7 + bio_12        l                    0                   0.0978</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   dAIC Parameters</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    0          2</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

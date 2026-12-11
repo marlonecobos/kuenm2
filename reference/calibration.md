@@ -253,10 +253,10 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> Task 1/1: fitting and evaluating models:
 #> 
   |                                                  | 0 % ~calculating  
-  |+++                                               | 5 % ~00s          
-  |+++++                                             | 9 % ~00s          
-  |+++++++                                           | 14% ~00s          
-  |++++++++++                                        | 18% ~00s          
+  |+++                                               | 5 % ~01s          
+  |+++++                                             | 9 % ~01s          
+  |+++++++                                           | 14% ~01s          
+  |++++++++++                                        | 18% ~01s          
   |++++++++++++                                      | 23% ~00s          
   |++++++++++++++                                    | 27% ~00s          
   |++++++++++++++++                                  | 32% ~00s          
@@ -351,7 +351,18 @@ m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
 #> 
 #> Filtering 22 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 4 model(s) were selected with omission rate below 10%.
+#> 6 model(s) were selected with omission rate below 10%.
+#> Selecting 1 final model(s) with delta AIC <2.
+#> Validating pROC of selected models...
+#> 
+  |                                                  | 0 % ~calculating  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> 
+#> Some of the selected models have non-significant pROC values. Re-selecting models...
+#> 
+#> Filtering 21 models.
+#> Removing 0 model(s) because they failed to fit.
+#> 5 model(s) were selected with omission rate below 10%.
 #> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
@@ -365,15 +376,15 @@ m_glm
 #> Species: Myrcia hatschbachii 
 #> Number of candidate models: 22 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 1 
+#>   - Models identified with concave curves: 2 
 #>   - Model with concave curves not removed 
-#>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 18 
-#>   - Models removed with delta AIC > 2: 3 
+#>   - Models removed with non-significant values of pROC: 1 
+#>   - Models removed with omission error > 10%: 16 
+#>   - Models removed with delta AIC > 2: 4 
 #> Selected models: 1 
 #>   - Up to 5 printed here:
-#>    ID                                 Formulas Features pval_pROC_at_10.mean
-#> 12 12 ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2)       lq                    0
-#>    Omission_rate_at_10.mean dAIC Parameters
-#> 12                   0.0962    0          4
+#>   ID        Formulas Features pval_pROC_at_10.mean Omission_rate_at_10.mean
+#> 4  4 ~bio_7 + bio_12        l                    0                   0.0978
+#>   dAIC Parameters
+#> 4    0          2
 ```

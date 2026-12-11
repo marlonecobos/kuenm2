@@ -166,14 +166,14 @@ fm <- fit_selected(calibration_results = calib_results_maxnet,
 #> Fitting replicates...
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
+  |+++++++                                           | 12% ~01s          
   |+++++++++++++                                     | 25% ~00s          
   |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
 #> 
 #> Fitting full models...
 #> 
@@ -200,10 +200,23 @@ fm_glm <- fit_selected(calibration_results = calib_results_glm,
 #> Fitting replicates...
 #> 
   |                                                  | 0 % ~calculating  
-#> Error in model.frame.default(formula = formula, data = data, weights = weights,     drop.unused.levels = TRUE): invalid type (closure) for variable '(weights)'
+  |++++++++++                                        | 20% ~00s          
+  |++++++++++++++++++++                              | 40% ~00s          
+  |++++++++++++++++++++++++++++++                    | 60% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> 
+#> Fitting full models...
+#> 
+  |                                                  | 0 % ~calculating  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 
 # Output the fitted models
 fm_glm
-#> 
-#> Error: object 'fm_glm' not found
+#> fitted_models object summary
+#> ============================
+#> Species: Myrcia hatschbachii 
+#> Algortihm: glm 
+#> Number of fitted models: 1 
+#> Models fitted with 5 replicates
 ```
