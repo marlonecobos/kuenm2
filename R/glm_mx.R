@@ -74,7 +74,7 @@ glm_mx <- function(formula,
   # Fit the model with the provided or default weights
   model <- suppressWarnings(
     glm(formula = formula, family = family, data = data,
-        weights = NULL, ...))
+        weights = weights, ...))
 
   vv <- (sapply(data, class) != "factor")
   model$varmin <- apply(data[, vv, drop = FALSE], 2, min)
