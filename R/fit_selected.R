@@ -79,7 +79,6 @@
 #'
 #' @importFrom parallel makeCluster stopCluster detectCores
 #' @importFrom glmnet glmnet.control glmnet
-#' @importFrom enmpa predict_glm
 #' @importFrom pbapply pboptions pblapply
 #'
 #' @examples
@@ -148,12 +147,12 @@ fit_selected <- function(calibration_results,
                             train_proportion = sample_proportion,
                             n_partitions = n_replicates,
                             partition_method = replicate_method, seed = seed)
-      names(rep_data) <- gsub("Partition", "Replicate", rep_data)
+      names(rep_data) <- gsub("Partition", "Replicate", names(rep_data))
     } else {
       rep_data <- NULL
     }
 
-    if (n_tot == 1 & parallel) {
+    if (n_models == 1 & parallel) {
       parallel <- FALSE
     }
 
