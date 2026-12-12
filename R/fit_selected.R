@@ -139,22 +139,16 @@ fit_selected <- function(calibration_results,
     dfgrid <- expand.grid(models = m_ids, replicates = 1:n_replicates)
     n_tot <- nrow(dfgrid) # Total models * replicates
 
-    #Prepare data (index) to replicates
-    if (n_replicates > 1) {
-      #Partitioning data
-      rep_data <- part_data(data = calibration_results$calibration_data,
-                            pr_bg = "pr_bg",
-                            train_proportion = sample_proportion,
-                            n_partitions = n_replicates,
-                            partition_method = replicate_method, seed = seed)
-      names(rep_data) <- gsub("Partition", "Replicate", names(rep_data))
-    } else {
-      rep_data <- NULL
-    }
+    # Prepare data (index) to replicates
+    # Partitioning data
+    rep_data <- part_data(data = calibration_results$calibration_data,
+                          pr_bg = "pr_bg",
+                          train_proportion = sample_proportion,
+                          n_partitions = n_replicates,
+                          partition_method = replicate_method, seed = seed)
+    names(rep_data) <- gsub("Partition", "Replicate", names(rep_data))
 
-    if (n_models == 1 & parallel) {
-      parallel <- FALSE
-    }
+    parallel_rep <- parallel && n_tot > 1
 
     # Store and set progress bar options safely for CRAN
     old_pbopt <- pbapply::pboptions(
@@ -163,7 +157,7 @@ fit_selected <- function(calibration_results,
     )
     on.exit(pbapply::pboptions(old_pbopt), add = TRUE)
 
-    if (parallel) {
+    if (parallel_rep) {
       # Parallelization setup
       if (is.null(ncores)) {
         ncores <- max(1L, parallel::detectCores() - 1L)
@@ -173,10 +167,11 @@ fit_selected <- function(calibration_results,
           ncores <- min(ncores, 2L)
         }
       }
-      cl <- parallel::makeCluster(ncores)
-      on.exit(parallel::stopCluster(cl), add = TRUE)
+
+      cl_rep <- parallel::makeCluster(ncores)
+      on.exit(parallel::stopCluster(cl_rep), add = TRUE)
     } else {
-      cl <- NULL
+      cl_rep <- NULL
     }
 
 
@@ -188,7 +183,8 @@ fit_selected <- function(calibration_results,
       n_replicates = n_replicates,
       rep_data = rep_data,
       algorithm = algorithm,
-      cl = cl)
+      cl = cl_rep
+    )
 
 
     # Split models by their respective IDs
@@ -214,9 +210,7 @@ fit_selected <- function(calibration_results,
   n_models <- length(m_ids)
   dfgrid <- expand.grid(models = m_ids, replicates = 1)
 
-  if (n_tot == 1 & parallel) {
-    parallel <- FALSE
-  }
+  parallel_full <- parallel && n_models > 1
 
   # Store and set progress bar options safely for CRAN
   old_pbopt <- pbapply::pboptions(
@@ -225,7 +219,7 @@ fit_selected <- function(calibration_results,
   )
   on.exit(pbapply::pboptions(old_pbopt), add = TRUE)
 
-  if (parallel) {
+  if (parallel_full) {
     # Parallelization setup
     if (is.null(ncores)) {
       ncores <- max(1L, parallel::detectCores() - 1L)
@@ -235,10 +229,11 @@ fit_selected <- function(calibration_results,
         ncores <- min(ncores, 2L)
       }
     }
-    cl <- parallel::makeCluster(ncores)
-    on.exit(parallel::stopCluster(cl), add = TRUE)
+
+    cl_full <- parallel::makeCluster(ncores)
+    on.exit(parallel::stopCluster(cl_full), add = TRUE)
   } else {
-    cl <- NULL
+    cl_full <- NULL
   }
 
   # Fit the full models
@@ -248,7 +243,8 @@ fit_selected <- function(calibration_results,
     dfgrid = dfgrid, cal_res = calibration_results,
     n_replicates = 1, rep_data = rep_data,
     algorithm = algorithm,
-    cl = cl)
+    cl = cl_full
+  )
 
   # Assign names to full models
   names(full_models) <- paste0("Model_", m_ids)
@@ -261,7 +257,8 @@ fit_selected <- function(calibration_results,
 
   # Compute thresholds for predictions
   occ <- calibration_results$calibration_data[
-    calibration_results$calibration_data$pr_bg == 1, -1, drop = FALSE]
+    calibration_results$calibration_data$pr_bg == 1, -1, drop = FALSE
+  ]
 
   # Predictions and consensus for occurrences
   p_occ <- lapply(names(best_models), function(x) {
@@ -271,13 +268,15 @@ fit_selected <- function(calibration_results,
     }
 
     if (algorithm == "maxnet") {
-      p_r <- sapply(m_x, function(i) predict.glmnet_mx(object = i,
-                                                       newdata = occ,
-                                                       type = type))
+      p_r <- sapply(m_x, function(i) {
+        predict.glmnet_mx(object = i, newdata = occ, type = type)
+      })
     } else if (algorithm == "glm") {
-      p_r <- sapply(m_x, function(i) suppressWarnings(
-        as.numeric(predict_glm_mx(model = i, newdata = occ, type = type))
-        ))
+      p_r <- sapply(m_x, function(i) {
+        suppressWarnings(
+          as.numeric(predict_glm_mx(model = i, newdata = occ, type = type))
+        )
+      })
     }
 
     if (n_replicates > 1) {
