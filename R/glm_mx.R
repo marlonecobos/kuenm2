@@ -86,5 +86,16 @@ glm_mx <- function(formula,
   model$varmin <- apply(data[, vv, drop = FALSE], 2, min)
   model$varmax <- apply(data[, vv, drop = FALSE], 2, max)
 
+  # Store Maxent-like alpha and entropy from background predictions
+  eta_bg  <- stats::predict(model, newdata = data[data$pr_bg == 0, ,
+                                                  drop = FALSE],
+                            type = "link")
+  max_eta <- max(eta_bg)
+  rr      <- exp(eta_bg - max_eta)
+  raw     <- rr / sum(rr)
+
+  model$alpha   <- -max_eta - log(sum(rr))
+  model$entropy <- -sum(raw[raw > 0] * log(raw[raw > 0]))
+
   return(model)
 }

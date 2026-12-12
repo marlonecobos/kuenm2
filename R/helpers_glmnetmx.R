@@ -93,27 +93,27 @@ maxnet.default.regularization <- function(p, m) {
 }
 
 # Helper to predict glms
-predict_glm_mx <- function(model, newdata, type = "response") {
+predict_glm_mx <- function(model, newdata, type = "cloglog") {
+  eta <- stats::predict(model, newdata = newdata, type = "link")
+
   if (type == "response") {
-    return(stats::predict.glm(model, newdata, type))
+    return(stats::predict.glm(model, newdata, type = "response"))
   }
 
   if (type == "cloglog") {
-    exp_p <- stats::predict.glm(model, newdata, type = "link")
-    return(1 - exp(-exp(exp_p)))
+    return(1 - exp(-exp(eta + model$alpha + model$entropy)))
   }
 
   if (type == "raw") {
-    return(exp(stats::predict.glm(model, newdata, type = "link")))
+    return(exp(eta + model$alpha))
   }
 
   if (type == "cumulative") {
-    return(cumulative_predictions(
-      exp(stats::predict.glm(model, newdata, type = "link"))))
+    return(cumulative_predictions(exp(eta + model$alpha)))
   }
 
   if (type == "link") {
-    return(stats::predict.glm(model, newdata, type = "link"))
+    return(eta)
   }
 }
 
