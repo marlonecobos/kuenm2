@@ -39,4 +39,25 @@ with a default in which presences have a weight of 1 and background 100.
 \details{
 For more details about glms using presence and background emulating what
 Maxent does, see Fithian and Hastie (2013) \url{doi:10.1214/13-AOAS667}.
+
+Because presence-background weighting (e.g., 1 for presences and 100 for
+background) shifts the model intercept downward, \code{glm_mx()} computes and
+stores two maxnet-style normalization constants derived from the background
+linear predictors: a scaling offset (\code{alpha}) and the background entropy
+(\code{entropy}), following Phillips et al. (2017)
+\url{doi:10.1111/ecog.03049}. These values allow downstream predictions in
+\code{predict_glm_mx()} to remove arbitrary effects of background weights and
+sample size, producing 0--1 suitability values directly comparable to maxnet
+outputs.
+
+To ensure predictions are invariant to presence-background weights and
+background sample size, \code{predict_glm_mx()} uses the normalization offset
+(\code{alpha}) and background entropy (\code{entropy}) stored in the fitted
+\code{glm_mx} object. For \code{type = "raw"}, the linear predictor \eqn{\eta}
+is transformed as \eqn{\exp(\eta + \alpha)}; for \code{type = "cloglog"}, as
+\eqn{1 - \exp(-\exp(\eta + \alpha + H))}, anchoring an average presence site
+near \eqn{1 - e^{-1} \approx 0.632}; and for \code{type = "cumulative"},
+cumulative probabilities are computed from \eqn{\exp(\eta + \alpha)} for
+numerical stability. Options \code{type = "link"} and
+\code{type = "response"} return the standard, unshifted GLM predictions.
 }

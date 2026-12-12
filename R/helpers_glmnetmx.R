@@ -92,30 +92,7 @@ maxnet.default.regularization <- function(p, m) {
   pmax(0.001 * (m_max - m_min), hmindev, tmindev, mm_sds * classregularization)
 }
 
-# Helper to predict glms
-predict_glm_mx <- function(model, newdata, type = "cloglog") {
-  eta <- stats::predict(model, newdata = newdata, type = "link")
 
-  if (type == "response") {
-    return(stats::predict.glm(model, newdata, type = "response"))
-  }
-
-  if (type == "cloglog") {
-    return(1 - exp(-exp(eta + model$alpha + model$entropy)))
-  }
-
-  if (type == "raw") {
-    return(exp(eta + model$alpha))
-  }
-
-  if (type == "cumulative") {
-    return(cumulative_predictions(exp(eta + model$alpha)))
-  }
-
-  if (type == "link") {
-    return(eta)
-  }
-}
 
 # Extract variable names from coefs
 extract_var_names <- function(terms) {
