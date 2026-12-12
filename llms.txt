@@ -358,15 +358,6 @@ discuss it with the maintainers.
 - [`chelsa_lgm_ccsm4`](https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_ccsm4.md)
   : SpatRaster Representing LGM Conditions (GCM: CCSM4)
 
-- [`chelsa_lgm_cnrm_cm5`](https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_cnrm_cm5.md)
-  : SpatRaster Representing LGM Conditions (GCM: CNRM-CM5)
-
-- [`chelsa_lgm_fgoals_g2`](https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_fgoals_g2.md)
-  : SpatRaster Representing LGM Conditions (GCM: FGOALS-g2)
-
-- [`chelsa_lgm_ipsl`](https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_ipsl.md)
-  : SpatRaster Representing LGM Conditions (GCM: IPSL-CM5A-LR)
-
 - [`chelsa_lgm_miroc`](https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_miroc.md)
   : SpatRaster Representing LGM Conditions (GCM: MIROC-ESM)
 
@@ -413,30 +404,11 @@ discuss it with the maintainers.
 - [`fitted_model_concave`](https://marlonecobos.github.io/kuenm2/reference/fitted_model_concave.md)
   : Fitted model with concave curves
 
-- [`fitted_model_glm`](https://marlonecobos.github.io/kuenm2/reference/fitted_model_glm.md)
-  : Fitted model with glm algorithm
-
 - [`fitted_model_maxnet`](https://marlonecobos.github.io/kuenm2/reference/fitted_model_maxnet.md)
   : Fitted model with maxnet algorithm
 
 - [`enmeval_block`](https://marlonecobos.github.io/kuenm2/reference/flexsdm_block.md)
   : Spatial Blocks from flexsdm
-
-- [`future_2050_ssp126_access`](https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp126_access.md)
-  : SpatRaster Representing Future Conditions (2041-2060, SSP126, GCM:
-  ACCESS-CM2)
-
-- [`future_2050_ssp126_miroc`](https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp126_miroc.md)
-  : SpatRaster Representing Future Conditions (2041-2060, SSP126, GCM:
-  MIROC6)
-
-- [`future_2050_ssp585_access`](https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp585_access.md)
-  : SpatRaster Representing Future Conditions (2041-2060, SSP585, GCM:
-  ACCESS-CM2)
-
-- [`future_2050_ssp585_miroc`](https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp585_miroc.md)
-  : SpatRaster Representing Future Conditions (2041-2060, SSP585, GCM:
-  MIROC6)
 
 - [`future_2100_ssp126_access`](https://marlonecobos.github.io/kuenm2/reference/future_2100_ssp126_access.md)
   : SpatRaster Representing Future Conditions (2081-2100, SSP126, GCM:
@@ -483,7 +455,7 @@ discuss it with the maintainers.
 
 - [`m`](https://marlonecobos.github.io/kuenm2/reference/m.md) :
 
-  SpatVector Representing Calibration Area for *Myrcia hatschbachii*
+  SpatVector Representing Calibration Area for *Araucaria angustifolia*
 
 - [`new_occ`](https://marlonecobos.github.io/kuenm2/reference/new_occ.md)
   : Independent Species Occurrence

@@ -106,7 +106,7 @@ organize_future_worldclim(input_dir = in_dir,  # Path to the raw variables from 
                           progress_bar = FALSE, overwrite = TRUE)
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpRXOyXE/Future_raw
+#> /tmp/RtmpFs8QCA/Future_raw
 
 # Create a "Current_raw" folder in a temporary directory
 # and copy the rawvariables there.
@@ -121,7 +121,7 @@ terra::writeRaster(var, file.path(out_dir_current, "Variables.tif"),
 pr <- prepare_projection(models = fitted_model_maxnet,
                          present_dir = out_dir_current,  # Directory with present-day variables
                          future_dir = out_dir_future,  # Directory with future variables
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = "2081-2100",
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"))
 
@@ -182,13 +182,13 @@ replicates, models, and GCMs for each scenario (including the present).
 These results can help detect areas where prediction variability is
 higher.
 
-For example, for the present time scenario, the variance mainly comes
-from differences among replicates.
+For example, in the present-day scenario, the variance is small and
+mainly reflects differences among replicates.
 
 ``` r
 
 # Variability for the present
-terra::plot(v$Present, range = c(0, 0.15))
+terra::plot(v$Present, range = c(0, 0.02))
 ```
 
 ![](variability_and_uncertainty_files/figure-html/plot%20variability%20present-1.png)
@@ -196,12 +196,12 @@ terra::plot(v$Present, range = c(0, 0.15))
   
 
 In the most pessimistic scenario (SSP5-8.5) for 2081–2100, variability
-is not too high and comes primarily from replicates and GCMs.
+comes primarily from replicates and GCMs.
 
 ``` r
 
 # Variability for Future_2081-2100_ssp585 
-terra::plot(v$`Future_2081-2100_ssp585`, range = c(0, 0.1))
+terra::plot(v$`Future_2081-2100_ssp585`, range = c(0, 0.12))
 ```
 
 ![](variability_and_uncertainty_files/figure-html/plot%20variability%20future-1.png)
@@ -225,20 +225,20 @@ v$root_directory
 
   
 
-As an example, we will import the results for the 2041–2060 period and
+As an example, we will import the results for the 2081-2100 period and
 the SSP1-2.6 scenario. In this scenario, the variability mainly
-originates from differences among the selected models (see below).
+originates from differences among GCMs (see below).
 
 ``` r
 
 # Importing results
-v_2041_2060_ssp126 <- import_results(projection = v, 
-                                     present = FALSE,  # Do not import results from the present time
-                                     future_period = "2041-2060", 
-                                     future_pscen = "ssp126")
+v_2100_ssp126 <- import_results(projection = v, 
+                                present = FALSE,  # Do not import results from the present time
+                                future_period = "2081-2100", 
+                                future_pscen = "ssp126")
 
 # Plot
-terra::plot(v_2041_2060_ssp126, range = c(0, 0.1))
+terra::plot(v_2100_ssp126, range = c(0, 0.2))
 ```
 
 ![](variability_and_uncertainty_files/figure-html/import%20variability_projections-1.png)
@@ -292,12 +292,12 @@ encounter conditions that are non-analogous to those used to train
 models.
 
 For example, the maximum annual mean temperature (bio_1) in our model’s
-calibration data was $`22.7^\circ C`$:
+calibration data was $`25.5^\circ C`$:
 
 ``` r
 
 max(fitted_model_maxnet$calibration_data$bio_1)
-#> [1] 22.6858
+#> [1] 25.50059
 ```
 
   
@@ -317,11 +317,11 @@ future_ACCESS_CM2 <- rast(file.path(out_dir_future,
 terra::minmax(future_ACCESS_CM2$bio_1)
 #>     bio_1
 #> min  17.8
-#> max  29.6
+#> max  33.0
 
 # Plot
 terra::plot(future_ACCESS_CM2$bio_1, 
-            breaks = c(-Inf, 22.7, Inf))  # Highlight regions with values above 22.7ºC
+            breaks = c(-Inf, 25.5, Inf))  # Highlight regions with values above 25.5ºC
 ```
 
 ![](variability_and_uncertainty_files/figure-html/Highlight%20non-analogous-1.png)
@@ -613,9 +613,9 @@ great help to check model behavior under distinct conditions.
 
 For example, consider a future scenario represented by the ACCESS-CM2
 GCM and the SSP5-8.5 for 2081–2100. Here, values of bio_1 (Annual Mean
-Temperature), bio_12 (Annual Precipitation), and bio_15 (Precipitation
-Seasonality) exceed the upper limits observed in training data (see
-below).
+Temperature), bio_7 (Temperature Annual Range), bio_12 (Annual
+Precipitation), and bio_15 (Precipitation Seasonality) exceed the upper
+limits observed in training data (see below).
 
 ``` r
 
@@ -635,8 +635,10 @@ layers as `new_data`:
 ``` r
 
 # Plotting response curves to check extrapolation towards the high end of variables
-par(mfrow = c(1,3))  # Set plot grid
+par(mfrow = c(1,4))  # Set plot grid
 response_curve(models = fitted_model_maxnet, variable = "bio_1", 
+               new_data = future_ACCESS_CM2)
+response_curve(models = fitted_model_maxnet, variable = "bio_7", 
                new_data = future_ACCESS_CM2)
 response_curve(models = fitted_model_maxnet, variable = "bio_12", 
                new_data = future_ACCESS_CM2)
@@ -648,36 +650,11 @@ response_curve(models = fitted_model_maxnet, variable = "bio_15",
 
   
 
-In the response curves for bio_1, bio_12, and bio_15, higher values
-correspond to lower suitability, reaching zero near the upper limit of
+In the response curves for all variables, lower and higher values
+correspond to lower suitability, decreasing near the upper limit of
 training data (indicated by a dashed line). Beyond this upper limit,
-suitability remains close to zero, thus, we are not concerned about
-extrapolation risks towards higher values for these variables.
-
-Next, let’s investigate the variables with values below the lower limit
-of training data:
-
-``` r
-
-# Non-analogous conditions towards low values in the ACCESS-CM2 scenario
-par(mfrow = c(1, 2))  # Set grid
-terra::plot(mop_ssp585_2100$towards_low_combined$`Future_2081-2100_ssp585_ACCESS-CM2`)
-
-## It's bio 7. Plot response curve:
-response_curve(models = fitted_model_maxnet, variable = "bio_7", 
-               new_data = future_ACCESS_CM2)
-```
-
-![](variability_and_uncertainty_files/figure-html/plot%20towards%20low%20values-1.png)
-
-  
-
-In some regions of the projection scenario, `bio_7` (Temperature Annual
-Range) exhibits values *below the lower limit of the calibration data*.
-The response curve indicates that suitability continues to increase when
-extrapolating to these lower values. This is a situation of concern due
-to *extrapolation risks* because we are *uncertain* about when
-suitability should start to decrease.
+suitability remains towards to zero, thus, we are not concerned about
+extrapolation risks for these variables.
 
 This example highlights why we strongly recommend interpreting MOP
 results alongside the response curves.

@@ -257,17 +257,13 @@ distances are used.</p>
 <span class="r-in"><span>                          name_format <span class="op">=</span> <span class="st">"bio_"</span>, static_variables <span class="op">=</span> <span class="va">var</span><span class="op">$</span><span class="va">SoilType</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Variables successfully organized in directory:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0/Future_raw4</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX/Future_raw4</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Step 3: Prepare data to run multiple projections</span></span></span>
 <span class="r-in"><span><span class="co">## An example with maxnet models</span></span></span>
@@ -278,7 +274,7 @@ distances are used.</p>
 <span class="r-in"><span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="prepare_projection.html">prepare_projection</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span></span>
 <span class="r-in"><span>                         present_dir <span class="op">=</span> <span class="va">out_dir_current</span>,</span></span>
 <span class="r-in"><span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,</span></span>
-<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         raster_pattern <span class="op">=</span> <span class="st">".tif*"</span><span class="op">)</span></span></span>
@@ -293,15 +289,16 @@ distances are used.</p>
 <span class="r-in"><span>                       out_dir <span class="op">=</span> <span class="va">out_dir</span>, type <span class="op">=</span> <span class="st">"detailed"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |++++++                                            | 11% ~02s          
-  |++++++++++++                                      | 22% ~01s          
-  |+++++++++++++++++                                 | 33% ~01s          
-  |+++++++++++++++++++++++                           | 44% ~01s          
-  |++++++++++++++++++++++++++++                      | 56% ~01s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~01s          
-  |+++++++++++++++++++++++++++++++++++++++           | 78% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++++++++     | 89% ~00s          
+  |++++++++++                                        | 20% ~01s          
+  |++++++++++++++++++++                              | 40% ~01s          
+  |++++++++++++++++++++++++++++++                    | 60% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Import one of the mop results</span></span></span>
+<span class="r-in"><span><span class="va">mop_simple</span> <span class="op">&lt;-</span> <span class="fu"><a href="import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">kmop</span>, mop_types <span class="op">=</span> <span class="st">"simple"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mop_simple</span><span class="op">$</span><span class="va">simple</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="projection_mop-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

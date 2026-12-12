@@ -190,7 +190,7 @@ sp_swd <- prepare_data(algorithm = "maxnet", occ = occ_data,
                        features = c("l", "lq"),
                        r_multiplier = 1,
                        partition_method = "kfolds")
-#> Warning: 3 rows were excluded from database because NAs were found.
+#> Warning: 5 rows were excluded from database because NAs were found.
 
 # Explore the Distribution of Partitions in Environmental Space
 explore_partition_env(data = sp_swd, show_unused_data = TRUE,

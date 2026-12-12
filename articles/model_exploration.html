@@ -158,28 +158,24 @@ available as a data example in the package. Let’s load it.</p>
 <span><span class="va">calib_results_maxnet</span></span>
 <span><span class="co">#&gt; calibration_results object summary (maxnet)</span></span>
 <span><span class="co">#&gt; =============================================================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
-<span><span class="co">#&gt; Number of candidate models: 300 </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
+<span><span class="co">#&gt; Number of candidate models: 18 </span></span>
 <span><span class="co">#&gt;   - Models removed because they failed to fit: 0 </span></span>
-<span><span class="co">#&gt;   - Models identified with concave curves: 39 </span></span>
-<span><span class="co">#&gt;   - Model with concave curves not removed </span></span>
+<span><span class="co">#&gt;   - Models identified with concave curves: 0 </span></span>
+<span><span class="co">#&gt;   - Model with concave curves removed </span></span>
 <span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 0 </span></span>
-<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 165 </span></span>
-<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 133 </span></span>
-<span><span class="co">#&gt; Selected models: 2 </span></span>
+<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 12 </span></span>
+<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 5 </span></span>
+<span><span class="co">#&gt; Selected models: 1 </span></span>
 <span><span class="co">#&gt;   - Up to 5 printed here:</span></span>
-<span><span class="co">#&gt;      ID</span></span>
-<span><span class="co">#&gt; 192 192</span></span>
-<span><span class="co">#&gt; 219 219</span></span>
-<span><span class="co">#&gt;                                                                                      Formulas</span></span>
-<span><span class="co">#&gt; 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt; 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt;     Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean</span></span>
-<span><span class="co">#&gt; 192       lq          0.1                    0                   0.0769</span></span>
-<span><span class="co">#&gt; 219       lq          0.1                    0                   0.0962</span></span>
-<span><span class="co">#&gt;         dAIC Parameters</span></span>
-<span><span class="co">#&gt; 192 0.000000          6</span></span>
-<span><span class="co">#&gt; 219 1.179293          7</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC</span></span>
+<span><span class="co">#&gt; 1      lqp          0.5                    0                   0.1038    0</span></span>
+<span><span class="co">#&gt;   Parameters</span></span>
+<span><span class="co">#&gt; 1         12</span></span></code></pre></div>
 <p><br></p>
 <p>This object contains the results of candidate models calibrated using
 the <code>maxnet</code> algorithm. The package also provides a similar
@@ -194,20 +190,22 @@ want to explore it.</p>
 <span><span class="va">calib_results_glm</span></span>
 <span><span class="co">#&gt; calibration_results object summary (glm)</span></span>
 <span><span class="co">#&gt; =============================================================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
-<span><span class="co">#&gt; Number of candidate models: 122 </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
+<span><span class="co">#&gt; Number of candidate models: 12 </span></span>
 <span><span class="co">#&gt;   - Models removed because they failed to fit: 0 </span></span>
-<span><span class="co">#&gt;   - Models identified with concave curves: 18 </span></span>
-<span><span class="co">#&gt;   - Model with concave curves not removed </span></span>
-<span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 0 </span></span>
-<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 101 </span></span>
-<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 20 </span></span>
+<span><span class="co">#&gt;   - Models identified with concave curves: 5 </span></span>
+<span><span class="co">#&gt;   - Model with concave curves removed </span></span>
+<span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 6 </span></span>
+<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 0 </span></span>
+<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 0 </span></span>
 <span><span class="co">#&gt; Selected models: 1 </span></span>
 <span><span class="co">#&gt;   - Up to 5 printed here:</span></span>
-<span><span class="co">#&gt;    ID                                                        Formulas Features</span></span>
-<span><span class="co">#&gt; 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq</span></span>
-<span><span class="co">#&gt;    pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters</span></span>
-<span><span class="co">#&gt; 85                    0                   0.0904    0          6</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                 Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)</span></span>
+<span><span class="co">#&gt;   Features pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters</span></span>
+<span><span class="co">#&gt; 1       lq                    0                   0.1088    0          8</span></span></code></pre></div>
 <p><br></p>
 <p>Note that the <code>calibration_results</code> object stores only the
 information related to the calibration process and model evaluation, it
@@ -238,16 +236,15 @@ steps.</p>
 by indexing its elements. For example, the fitted <code>maxnet</code>
 (or <code>glm</code>) model objects are stored within the
 <code>Models</code> element. Note that <code>Models</code> is a nested
-list: for each selected model (in this case, models 192 and 219), it
-includes both the replicates (if fitted with replicates) and the full
-model.</p>
+list: for each selected model (in this case, only Model_1), it includes
+both the replicates (if fitted with replicates) and the full model.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># See names of selected models</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Model_192" "Model_219"</span></span>
+<span><span class="co">#&gt; [1] "Model_1"</span></span>
 <span></span>
-<span><span class="co"># See models inside Model 192</span></span>
-<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">$</span><span class="va">Model_192</span><span class="op">)</span></span>
+<span><span class="co"># See models inside Model </span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">[[</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Replicate_1" "Replicate_2" "Replicate_3" "Replicate_4" "Full_model"</span></span></code></pre></div>
 <p><br></p>
 <p>The <code>fitted_models</code> object also stores the thresholds that
@@ -270,28 +267,20 @@ replicates for each model, and the consensus mean and median across all
 selected models (when more than one model is selected):</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fm</span><span class="op">$</span><span class="va">thresholds</span></span>
-<span><span class="co">#&gt; $Model_192</span></span>
-<span><span class="co">#&gt; $Model_192$mean</span></span>
-<span><span class="co">#&gt; [1] 0.2449115</span></span>
+<span><span class="co">#&gt; $Model_1</span></span>
+<span><span class="co">#&gt; $Model_1$mean</span></span>
+<span><span class="co">#&gt; [1] 0.3384239</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $Model_192$median</span></span>
-<span><span class="co">#&gt; [1] 0.266498</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $Model_219</span></span>
-<span><span class="co">#&gt; $Model_219$mean</span></span>
-<span><span class="co">#&gt; [1] 0.260294</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $Model_219$median</span></span>
-<span><span class="co">#&gt; [1] 0.2695625</span></span>
+<span><span class="co">#&gt; $Model_1$median</span></span>
+<span><span class="co">#&gt; [1] 0.3355752</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $consensus</span></span>
 <span><span class="co">#&gt; $consensus$mean</span></span>
-<span><span class="co">#&gt; [1] 0.2526028</span></span>
+<span><span class="co">#&gt; [1] 0.3384239</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $consensus$median</span></span>
-<span><span class="co">#&gt; [1] 0.2674515</span></span>
+<span><span class="co">#&gt; [1] 0.3355752</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $type</span></span>
@@ -337,21 +326,21 @@ argument <code>show_lines</code> can be set to <code>TRUE</code>.</p>
 independently, the argument <code>model_ID</code> can be used. The plot
 will show variable response curves for the full model.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># All response curves for model 219</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_219"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># All response curves for model 1</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/all%20var%20resps2-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>To get a view of variability in response curves for a model produced
 with replicates, use <code>show_variability = TRUE</code>. Both, the GAM
 or the multiple-line approaches can be used to show variability.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># All response curves for model 219 (GAM for variability)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_219"</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># All response curves for model 1 (GAM for variability)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/all%20var%20resps3-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="co"># All response curves for model 219 (each curve is a replicate)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_219"</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span>, </span>
+<span><span class="co"># All response curves for model 1 (each curve is a replicate)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">all_response_curves</a></span><span class="op">(</span><span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                    show_lines <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/all%20var%20resps3-2.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
@@ -367,13 +356,12 @@ by examining the coefficients of the full models:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Get variables with non-zero coefficients in the models</span></span>
 <span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span>  <span class="co"># From the first model selected</span></span>
-<span><span class="co">#&gt;        bio_1        bio_7       bio_15   I(bio_1^2)   I(bio_7^2)  I(bio_15^2) </span></span>
-<span><span class="co">#&gt; 11.572321659  0.215970079  0.369077970 -0.356605446 -0.020306099 -0.006200151</span></span>
-<span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span>  <span class="co"># From the second model selected</span></span>
-<span><span class="co">#&gt;         bio_1        bio_12        bio_15    I(bio_1^2)    I(bio_7^2) </span></span>
-<span><span class="co">#&gt;  1.178814e+01  1.638570e-02  3.406100e-01 -3.625405e-01 -1.440450e-02 </span></span>
-<span><span class="co">#&gt;   I(bio_12^2)   I(bio_15^2) </span></span>
-<span><span class="co">#&gt; -5.261860e-06 -5.623987e-03</span></span></code></pre></div>
+<span><span class="co">#&gt;         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) </span></span>
+<span><span class="co">#&gt;  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 </span></span>
+<span><span class="co">#&gt;   I(bio_15^2)   bio_1:bio_7  bio_1:bio_12  bio_1:bio_15  bio_7:bio_12 </span></span>
+<span><span class="co">#&gt; -4.282078e-04  6.829190e-03  2.262417e-04 -3.288988e-03  1.516429e-04 </span></span>
+<span><span class="co">#&gt;  bio_7:bio_15 bio_12:bio_15 </span></span>
+<span><span class="co">#&gt;  3.206273e-04 -2.828878e-05</span></span></code></pre></div>
 <p><br></p>
 <p>The variables <code>bio_1</code>, <code>bio_7</code>,
 <code>bio_12</code> and <code>bio_15</code>have non-zero coefficient
@@ -393,14 +381,14 @@ This time let’s change the margins and labels for each plot</p>
 generate the response curves:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_192"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_192"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_219"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_219"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_192"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_192"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_219"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_219"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               main <span class="op">=</span> <span class="st">"Model_"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/response%20ID-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>By default, the response curve extends beyond the range of model
@@ -471,20 +459,17 @@ terms. Let’s see an example below:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># First, let's check the terms in the models fitted</span></span>
 <span><span class="co">## Model 192</span></span>
-<span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">$</span><span class="va">Model_192</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span></span>
-<span><span class="co">#&gt;        bio_1        bio_7       bio_15   I(bio_1^2)   I(bio_7^2)  I(bio_15^2) </span></span>
-<span><span class="co">#&gt; 11.572321659  0.215970079  0.369077970 -0.356605446 -0.020306099 -0.006200151</span></span>
-<span></span>
-<span><span class="co">## Model 219</span></span>
-<span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">$</span><span class="va">Model_219</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span></span>
-<span><span class="co">#&gt;         bio_1        bio_12        bio_15    I(bio_1^2)    I(bio_7^2) </span></span>
-<span><span class="co">#&gt;  1.178814e+01  1.638570e-02  3.406100e-01 -3.625405e-01 -1.440450e-02 </span></span>
-<span><span class="co">#&gt;   I(bio_12^2)   I(bio_15^2) </span></span>
-<span><span class="co">#&gt; -5.261860e-06 -5.623987e-03</span></span>
+<span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">$</span><span class="va">Model_1</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span></span>
+<span><span class="co">#&gt;         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) </span></span>
+<span><span class="co">#&gt;  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 </span></span>
+<span><span class="co">#&gt;   I(bio_15^2)   bio_1:bio_7  bio_1:bio_12  bio_1:bio_15  bio_7:bio_12 </span></span>
+<span><span class="co">#&gt; -4.282078e-04  6.829190e-03  2.262417e-04 -3.288988e-03  1.516429e-04 </span></span>
+<span><span class="co">#&gt;  bio_7:bio_15 bio_12:bio_15 </span></span>
+<span><span class="co">#&gt;  3.206273e-04 -2.828878e-05</span></span>
 <span></span>
 <span><span class="co"># Example of a bivariate response plot </span></span>
 <span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_15"</span>, </span>
-<span>                   modelID <span class="op">=</span> <span class="st">"Model_192"</span><span class="op">)</span></span></code></pre></div>
+<span>                   modelID <span class="op">=</span> <span class="st">"Model_1"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/bivariate-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>In the previous plot, the dashed lines represent the limits of the
@@ -497,21 +482,13 @@ single plot if the suitability bar legend is not used.</p>
 <span></span>
 <span><span class="co"># Bivariate response model 192 </span></span>
 <span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_15"</span>, </span>
-<span>                   modelID <span class="op">=</span> <span class="st">"Model_192"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 192"</span><span class="op">)</span></span>
+<span>                   modelID <span class="op">=</span> <span class="st">"Model_1"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 1"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Bivariate response model 219 </span></span>
-<span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_15"</span>, </span>
-<span>                   modelID <span class="op">=</span> <span class="st">"Model_219"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 219"</span>, </span>
+<span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_12"</span>, </span>
+<span>                   modelID <span class="op">=</span> <span class="st">"Model_1"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 1"</span>, </span>
 <span>                   ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/bivariate1-1.png" class="r-plt" alt="" width="672"></p>
-<p><br></p>
-<p>These two models look very similar, the only noticeable difference is
-that suitability values above the threshold extend farther on variable
-bio_15 for model 219. More noticeable effects can be seen in bivariate
-representations when fitted models include or not product terms.
-However, as in this example, even a small variation on the number or
-type of terms included in a model can change how predictions look
-like.</p>
 <p><br></p>
 </div>
 </div>
@@ -551,66 +528,50 @@ contribution of each variable. If multiple models are included in the
 model.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">imp</span></span>
-<span><span class="co">#&gt;   predictor contribution    Models</span></span>
-<span><span class="co">#&gt; 1     bio_1  0.567815429 Model_192</span></span>
-<span><span class="co">#&gt; 2    bio_15  0.219231619 Model_192</span></span>
-<span><span class="co">#&gt; 3     bio_7  0.212952953 Model_192</span></span>
-<span><span class="co">#&gt; 4     bio_1  0.721574882 Model_219</span></span>
-<span><span class="co">#&gt; 5    bio_15  0.248819713 Model_219</span></span>
-<span><span class="co">#&gt; 6    bio_12  0.025950948 Model_219</span></span>
-<span><span class="co">#&gt; 7     bio_7  0.003654457 Model_219</span></span></code></pre></div>
+<span><span class="co">#&gt;   predictor contribution  Models</span></span>
+<span><span class="co">#&gt; 1     bio_1   0.77170109 Model_1</span></span>
+<span><span class="co">#&gt; 2    bio_15   0.10007434 Model_1</span></span>
+<span><span class="co">#&gt; 3    bio_12   0.09453927 Model_1</span></span>
+<span><span class="co">#&gt; 4     bio_7   0.03368530 Model_1</span></span></code></pre></div>
 <p><br></p>
 <p>We can visualize variable importance using the
-<code><a href="../reference/plot_importance.html">plot_importance()</a></code> function. When the
-<code>fitted_models</code> object contains more than one selected model,
-contributions are displayed as a boxplot, along with the mean
-contribution, and the number (N) of fitted models with that
-predictor.</p>
+<code><a href="../reference/plot_importance.html">plot_importance()</a></code> function.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_importance.html">plot_importance</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/plot%20importance-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
-<p>If variable importance is computed for a single model, the plot
-displays a bars instead of boxes:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Calculate variable importance for a specific selected Model</span></span>
-<span><span class="va">imp_192</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/variable_importance.html">variable_importance</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, modelID <span class="op">=</span> <span class="st">"Model_192"</span>, </span>
-<span>                               progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Plot variable contribution for model 192</span></span>
-<span><span class="fu"><a href="../reference/plot_importance.html">plot_importance</a></span><span class="op">(</span><span class="va">imp_192</span>, main <span class="op">=</span> <span class="st">"Variable importance: Model 192"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="model_exploration_files/figure-html/one%20model%20importance-1.png" class="r-plt" alt="" width="672"></p>
+<p>When the <code>fitted_models</code> object contains more than one
+selected model, contributions are displayed as a boxplot, along with the
+mean contribution, and the number (N) of fitted models with that
+predictor.</p>
 <p><br></p>
 <p>The previous examples show how important are variables by checking
 the change in models if we remove a variable completely from the
 equation. To compute contribution of all variable terms (i.e., how
 important is to keep distinct terms of the same variable) set
 <code>by_terms = TRUE</code>:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate variable importance for a specific selected Model</span></span>
 <span><span class="va">imp_terms</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/variable_importance.html">variable_importance</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, by_terms <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                                 progress_bar <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Calculating variable contribution for model 1 of 2</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Calculating variable contribution for model 2 of 2</span></span>
+<span><span class="co">#&gt; Calculating variable contribution for model 1 of 1</span></span>
 <span></span>
 <span><span class="co"># Check results</span></span>
 <span><span class="va">imp_terms</span></span>
-<span><span class="co">#&gt;      predictor contribution    Models</span></span>
-<span><span class="co">#&gt; 1   I(bio_1^2)  0.330546900 Model_192</span></span>
-<span><span class="co">#&gt; 2        bio_1  0.295001412 Model_192</span></span>
-<span><span class="co">#&gt; 3       bio_15  0.209668355 Model_192</span></span>
-<span><span class="co">#&gt; 4  I(bio_15^2)  0.156926301 Model_192</span></span>
-<span><span class="co">#&gt; 5   I(bio_7^2)  0.006279520 Model_192</span></span>
-<span><span class="co">#&gt; 6        bio_7  0.001577512 Model_192</span></span>
-<span><span class="co">#&gt; 7   I(bio_1^2)  0.368476226 Model_219</span></span>
-<span><span class="co">#&gt; 8        bio_1  0.332782286 Model_219</span></span>
-<span><span class="co">#&gt; 9       bio_15  0.155708606 Model_219</span></span>
-<span><span class="co">#&gt; 10 I(bio_15^2)  0.095186390 Model_219</span></span>
-<span><span class="co">#&gt; 11 I(bio_12^2)  0.022722557 Model_219</span></span>
-<span><span class="co">#&gt; 12      bio_12  0.021793617 Model_219</span></span>
-<span><span class="co">#&gt; 13  I(bio_7^2)  0.003330318 Model_219</span></span>
+<span><span class="co">#&gt;        predictor contribution  Models</span></span>
+<span><span class="co">#&gt; 1     I(bio_1^2) 0.2194278394 Model_1</span></span>
+<span><span class="co">#&gt; 2    I(bio_15^2) 0.1613321359 Model_1</span></span>
+<span><span class="co">#&gt; 3    I(bio_12^2) 0.1541440367 Model_1</span></span>
+<span><span class="co">#&gt; 4         bio_15 0.1160728077 Model_1</span></span>
+<span><span class="co">#&gt; 5  bio_12:bio_15 0.0745054566 Model_1</span></span>
+<span><span class="co">#&gt; 6   bio_1:bio_15 0.0733761976 Model_1</span></span>
+<span><span class="co">#&gt; 7   bio_1:bio_12 0.0712952614 Model_1</span></span>
+<span><span class="co">#&gt; 8   bio_7:bio_12 0.0653847525 Model_1</span></span>
+<span><span class="co">#&gt; 9     I(bio_7^2) 0.0359093004 Model_1</span></span>
+<span><span class="co">#&gt; 10         bio_1 0.0250984861 Model_1</span></span>
+<span><span class="co">#&gt; 11  bio_7:bio_15 0.0027863905 Model_1</span></span>
+<span><span class="co">#&gt; 12   bio_1:bio_7 0.0006673352 Model_1</span></span>
 <span></span>
 <span><span class="co"># Plot variable contribution for model 192</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex <span class="op">=</span> <span class="fl">0.7</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
@@ -636,25 +597,24 @@ under which models were fit using the mobility oriented-parity metric
 et al. 2024</a>).</p>
 <p>Let’s use the <code>new_occ</code> as an example of independent data
 (provided in the package). This dataset contains coordinates of
-<em>Myrcia hatschbachii</em> sourced from NeotropicTree (<a href="http://www.neotroptree.info/" class="external-link">Oliveira-Filho, 2017</a>), and they
+<em>Araucaria angustifolia</em> sourced from NeotropicTree (<a href="http://www.neotroptree.info/" class="external-link">Oliveira-Filho, 2017</a>), and they
 were not part of the data used to fit the models.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Import independent records</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"new_occ"</span>, package <span class="op">=</span> <span class="st">"kuenm2"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># See data structure</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">new_occ</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Classes 'data.table' and 'data.frame':   82 obs. of  3 variables:</span></span>
-<span><span class="co">#&gt;  $ species: chr  "Myrcia hatschbachii" "Myrcia hatschbachii" "Myrcia hatschbachii" "Myrcia hatschbachii" ...</span></span>
-<span><span class="co">#&gt;  $ x      : num  -48.3 -49.1 -49.9 -49.4 -49.9 ...</span></span>
-<span><span class="co">#&gt;  $ y      : num  -25.2 -25 -24.5 -24.5 -24.8 ...</span></span>
-<span><span class="co">#&gt;  - attr(*, ".internal.selfref")=&lt;pointer: (nil)&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; 'data.frame':    229 obs. of  3 variables:</span></span>
+<span><span class="co">#&gt;  $ species: chr  "Araucaria angustifolia" "Araucaria angustifolia" "Araucaria angustifolia" "Araucaria angustifolia" ...</span></span>
+<span><span class="co">#&gt;  $ x      : num  -41.7 -43.5 -44.5 -45.4 -43.9 ...</span></span>
+<span><span class="co">#&gt;  $ y      : num  -20.5 -20.4 -22.2 -22.5 -21.7 ...</span></span></code></pre></div>
 <p><br></p>
 <p>In order to evaluate predictive ability of models and how analogous
 conditions in independent data are to fitting conditions, environmental
 values need to be extracted to these new records. Let’s import the
 raster variables and extract values for <code>new_occ</code>:</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Import raster layers</span></span>
 <span><span class="va">var</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"Current_variables.tif"</span>,</span>
 <span>                               package <span class="op">=</span> <span class="st">"kuenm2"</span><span class="op">)</span><span class="op">)</span></span>
@@ -665,15 +625,15 @@ raster variables and extract values for <code>new_occ</code>:</p>
 <span></span>
 <span><span class="co"># See data structure</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">new_data</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 'data.frame':    82 obs. of  8 variables:</span></span>
+<span><span class="co">#&gt; 'data.frame':    229 obs. of  8 variables:</span></span>
 <span><span class="co">#&gt;  $ pr_bg   : num  1 1 1 1 1 1 1 1 1 1 ...</span></span>
-<span><span class="co">#&gt;  $ x       : num  -48.3 -49.1 -49.9 -49.4 -49.9 ...</span></span>
-<span><span class="co">#&gt;  $ y       : num  -25.2 -25 -24.5 -24.5 -24.8 ...</span></span>
-<span><span class="co">#&gt;  $ bio_1   : num  20.2 18 16.6 17.8 16.7 ...</span></span>
-<span><span class="co">#&gt;  $ bio_7   : num  16.7 18.2 19.9 19.4 20.1 ...</span></span>
-<span><span class="co">#&gt;  $ bio_12  : num  2015 1456 1526 1414 1578 ...</span></span>
-<span><span class="co">#&gt;  $ bio_15  : num  43.8 33.7 29.1 32.2 26.5 ...</span></span>
-<span><span class="co">#&gt;  $ SoilType: num  6 6 6 6 6 10 10 10 10 10 ...</span></span></code></pre></div>
+<span><span class="co">#&gt;  $ x       : num  -41.7 -43.5 -44.5 -45.4 -43.9 ...</span></span>
+<span><span class="co">#&gt;  $ y       : num  -20.5 -20.4 -22.2 -22.5 -21.7 ...</span></span>
+<span><span class="co">#&gt;  $ bio_1   : num  15.6 19 15.6 15.7 18.3 ...</span></span>
+<span><span class="co">#&gt;  $ bio_7   : num  18.5 18.2 20.1 21.8 17.4 ...</span></span>
+<span><span class="co">#&gt;  $ bio_12  : num  1402 1446 1749 1697 1505 ...</span></span>
+<span><span class="co">#&gt;  $ bio_15  : num  65.6 80.3 74.5 69.4 77.8 ...</span></span>
+<span><span class="co">#&gt;  $ SoilType: num  10 10 6 10 6 10 10 10 6 6 ...</span></span></code></pre></div>
 <p><br></p>
 <p>Finding non-analogous conditions in independent records is not
 uncommon, especially in regions outside model calibration areas. To
@@ -681,14 +641,14 @@ better illustrate this case, let’s add three fake records, in which some
 variables have non-analogous values, either higher than the upper limit
 or lower than the lower limit observed in the data used to fit
 models.</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add some fake data beyond the limits of calibration ranges</span></span>
 <span><span class="va">fake_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="st">"pr_bg"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>                        <span class="st">"x"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
 <span>                        <span class="st">"y"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
 <span>                        <span class="st">"bio_1"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">23</span><span class="op">)</span>,</span>
-<span>                        <span class="st">"bio_7"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">16</span>, <span class="fl">20</span><span class="op">)</span>,</span>
-<span>                        <span class="st">"bio_12"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2300</span>, <span class="fl">2000</span>, <span class="fl">1000</span><span class="op">)</span>,</span>
+<span>                        <span class="st">"bio_7"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">16</span>, <span class="fl">20</span><span class="op">)</span>,</span>
+<span>                        <span class="st">"bio_12"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2300</span>, <span class="fl">3000</span>, <span class="fl">1000</span><span class="op">)</span>,</span>
 <span>                        <span class="st">"bio_15"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">40</span>, <span class="fl">50</span><span class="op">)</span>,</span>
 <span>                        <span class="st">"SoilType"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -697,7 +657,7 @@ models.</p>
 <p><br></p>
 <p>Now, let’s evaluate models with this independent dataset (keep in
 mind that the last three records are fake):</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Evaluate models with independent data</span></span>
 <span><span class="va">res_ind</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/independent_evaluation.html">independent_evaluation</a></span><span class="op">(</span>fitted_models <span class="op">=</span> <span class="va">fm</span>, new_data <span class="op">=</span> <span class="va">new_data</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning in predict_selected(models = fitted_models, new_variables = new_data[,</span></span>
@@ -721,19 +681,17 @@ for each of the independent records (the default;
 <code>return_predictions = TRUE</code>). In addition, MOP results are
 included for all the records.</li>
 </ol>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_ind</span><span class="op">$</span><span class="va">evaluation</span></span>
 <span><span class="co">#&gt;               Model consensus Omission_rate_at_10 Mean_AUC_ratio pval_pROC</span></span>
-<span><span class="co">#&gt; 1         Model_192    median           0.3764706       1.171702         0</span></span>
-<span><span class="co">#&gt; 2         Model_192      mean           0.3647059       1.170694         0</span></span>
-<span><span class="co">#&gt; 3         Model_219    median           0.3764706       1.143630         0</span></span>
-<span><span class="co">#&gt; 4         Model_219      mean           0.3882353       1.146110         0</span></span>
-<span><span class="co">#&gt; 5 General_consensus    median           0.3882353       1.163761         0</span></span>
-<span><span class="co">#&gt; 6 General_consensus      mean           0.3764706       1.157164         0</span></span></code></pre></div>
+<span><span class="co">#&gt; 1           Model_1    median          0.04310345       1.446865         0</span></span>
+<span><span class="co">#&gt; 2           Model_1      mean          0.04310345       1.450278         0</span></span>
+<span><span class="co">#&gt; 3 General_consensus    median          0.04310345       1.447025         0</span></span>
+<span><span class="co">#&gt; 4 General_consensus      mean          0.04310345       1.449296         0</span></span></code></pre></div>
 <p><br></p>
-<p>All selected models have significant pROC values, but show higher
+<p>All selected models have significant pROC values and show lower
 omission rates than expected based on the 10% omission threshold used
-for calibration (~35% of the independent records are predicted as
+for calibration (~4% of the independent records are predicted as
 unsuitable) .</p>
 <p>For each records, the following MOP results are provided:</p>
 <ul>
@@ -755,60 +713,59 @@ lower than the minimum observed in the model fitting data.</li>
 <strong>towards_high</strong>: the names of variables with values
 higher than the maximum observed in the model fitting data.</li>
 </ul>
-<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Show the mop results for the last 5 independent records</span></span>
-<span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">continuous</span><span class="op">[</span><span class="fl">81</span><span class="op">:</span><span class="fl">85</span> , <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mop_distance"</span>, <span class="st">"inside_range"</span>, </span>
+<span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">continuous</span><span class="op">[</span><span class="fl">228</span><span class="op">:</span><span class="fl">232</span> , <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mop_distance"</span>, <span class="st">"inside_range"</span>, </span>
 <span>                                         <span class="st">"n_var_out"</span>, <span class="st">"towards_low"</span>, </span>
 <span>                                         <span class="st">"towards_high"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    mop_distance inside_range n_var_out  towards_low towards_high</span></span>
-<span><span class="co">#&gt; 81     7.753558         TRUE         0         &lt;NA&gt;         &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 82     6.622770         TRUE         0         &lt;NA&gt;         &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 83   157.782905        FALSE         3 bio_1, bio_7       bio_12</span></span>
-<span><span class="co">#&gt; 84    21.045482         TRUE         0         &lt;NA&gt;         &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 85   183.905420        FALSE         2       bio_12        bio_1</span></span></code></pre></div>
+<span><span class="co">#&gt;     mop_distance inside_range n_var_out  towards_low towards_high</span></span>
+<span><span class="co">#&gt; 228    12.454212         TRUE         0         &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 229     9.062323         TRUE         0         &lt;NA&gt;         &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 230   100.071227        FALSE         3 bio_1, bio_7         &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 231   573.163903        FALSE         2         &lt;NA&gt;       bio_12</span></span>
+<span><span class="co">#&gt; 232    30.309861        FALSE         1         &lt;NA&gt;         &lt;NA&gt;</span></span></code></pre></div>
 <p><br></p>
 <p>Note that two of the three fake records we added to
 <code>new_data</code> have non-analogous environmental conditions. One
 of them falls in a location where <em>bio_7</em> and <em>bio_1</em> have
-values lower than the minimum observed in the model fitting data,
-whereas <em>bio_12</em> has a value higher than the maximum. Another
-record is in a location where <em>bio_12</em> is below the model fitting
-range, and <em>bio_1</em> exceeds the upper limit.</p>
+values lower than the minimum observed in the model fitting data.
+Another record is in a location where <em>bio_12</em> is above the model
+fitting range.</p>
 <p><br></p>
 <p>When we set <code>return_predictions = TRUE</code> (the default), the
 function also returns the predictions for each selected model and for
 the general consensus:</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Show the continuous predictions for the last 5 independent records</span></span>
 <span><span class="co"># Round to two decimal places</span></span>
-<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">continuous</span><span class="op">[</span><span class="fl">81</span><span class="op">:</span><span class="fl">85</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    Model_192.median Model_192.mean Model_219.median Model_219.mean</span></span>
-<span><span class="co">#&gt; 81             0.48           0.49             0.51           0.52</span></span>
-<span><span class="co">#&gt; 82             0.44           0.44             0.42           0.45</span></span>
-<span><span class="co">#&gt; 83             0.00           0.00             0.00           0.00</span></span>
-<span><span class="co">#&gt; 84             0.96           0.95             0.78           0.76</span></span>
-<span><span class="co">#&gt; 85             0.00           0.00             0.00           0.00</span></span>
-<span><span class="co">#&gt;    General_consensus.median General_consensus.mean</span></span>
-<span><span class="co">#&gt; 81                     0.50                   0.50</span></span>
-<span><span class="co">#&gt; 82                     0.44                   0.44</span></span>
-<span><span class="co">#&gt; 83                     0.00                   0.00</span></span>
-<span><span class="co">#&gt; 84                     0.94                   0.85</span></span>
-<span><span class="co">#&gt; 85                     0.00                   0.00</span></span>
+<span><span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">continuous</span><span class="op">[</span><span class="fl">228</span><span class="op">:</span><span class="fl">232</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     Model_1.median Model_1.mean General_consensus.median General_consensus.mean</span></span>
+<span><span class="co">#&gt; 228           0.63         0.63                     0.63                   0.63</span></span>
+<span><span class="co">#&gt; 229           0.64         0.65                     0.64                   0.65</span></span>
+<span><span class="co">#&gt; 230           0.21         0.25                     0.21                   0.25</span></span>
+<span><span class="co">#&gt; 231           0.22         0.19                     0.22                   0.19</span></span>
+<span><span class="co">#&gt; 232           0.02         0.02                     0.02                   0.02</span></span>
+<span><span class="co">#&gt;     mop_distance inside_range</span></span>
+<span><span class="co">#&gt; 228        12.45            1</span></span>
+<span><span class="co">#&gt; 229         9.06            1</span></span>
+<span><span class="co">#&gt; 230       100.07            0</span></span>
+<span><span class="co">#&gt; 231       573.16            0</span></span>
+<span><span class="co">#&gt; 232        30.31            0</span></span>
 <span></span>
 <span><span class="co"># Show the binary predictions for the last 5 independent records</span></span>
-<span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">binary</span><span class="op">[</span><span class="fl">81</span><span class="op">:</span><span class="fl">85</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    Model_192.mean Model_192.median Model_219.mean Model_219.median</span></span>
-<span><span class="co">#&gt; 81              1                1              1                1</span></span>
-<span><span class="co">#&gt; 82              1                1              1                1</span></span>
-<span><span class="co">#&gt; 83              0                0              0                0</span></span>
-<span><span class="co">#&gt; 84              1                1              1                1</span></span>
-<span><span class="co">#&gt; 85              0                0              0                0</span></span>
-<span><span class="co">#&gt;    General_consensus.mean General_consensus.median</span></span>
-<span><span class="co">#&gt; 81                      1                        1</span></span>
-<span><span class="co">#&gt; 82                      1                        1</span></span>
-<span><span class="co">#&gt; 83                      0                        0</span></span>
-<span><span class="co">#&gt; 84                      1                        1</span></span>
-<span><span class="co">#&gt; 85                      0                        0</span></span></code></pre></div>
+<span><span class="va">res_ind</span><span class="op">$</span><span class="va">predictions</span><span class="op">$</span><span class="va">binary</span><span class="op">[</span><span class="fl">228</span><span class="op">:</span><span class="fl">232</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
+<span><span class="co">#&gt;     Model_1.mean Model_1.median General_consensus.mean General_consensus.median</span></span>
+<span><span class="co">#&gt; 228            1              1                      1                        1</span></span>
+<span><span class="co">#&gt; 229            1              1                      1                        1</span></span>
+<span><span class="co">#&gt; 230            0              0                      0                        0</span></span>
+<span><span class="co">#&gt; 231            0              0                      0                        0</span></span>
+<span><span class="co">#&gt; 232            0              0                      0                        0</span></span>
+<span><span class="co">#&gt;     mop_distance inside_range</span></span>
+<span><span class="co">#&gt; 228    12.454212         TRUE</span></span>
+<span><span class="co">#&gt; 229     9.062323         TRUE</span></span>
+<span><span class="co">#&gt; 230   100.071227        FALSE</span></span>
+<span><span class="co">#&gt; 231   573.163903        FALSE</span></span>
+<span><span class="co">#&gt; 232    30.309861        FALSE</span></span></code></pre></div>
 <p><br></p>
 <p>These results can help determine whether independent data should be
 incorporated into the calibration dataset to re-run models. If omission
@@ -817,7 +774,7 @@ non-significant, or most of the records show non-analogous environmental
 conditions, it might be a good idea to re-run the models including
 independent records.</p>
 <p><br></p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reset plotting parameters</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">original_par</span><span class="op">)</span> </span></code></pre></div>
 <p><br></p>
@@ -831,7 +788,7 @@ single or multiple scenarios. As this object is essentially a list,
 users can save it to a local directory using <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">saveRDS()</a></code>.
 Saving the object facilitates loading it back into your R session later
 using <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS()</a></code>. See an example below:</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Set directory to save (here, in a temporary directory)</span></span>
 <span><span class="va">dir_to_save</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>

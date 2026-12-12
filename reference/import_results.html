@@ -197,17 +197,13 @@ containing the computed variability.</p></li>
 <span class="r-in"><span>                          name_format <span class="op">=</span> <span class="st">"bio_"</span>, static_variables <span class="op">=</span> <span class="va">var</span><span class="op">$</span><span class="va">SoilType</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Variables successfully organized in directory:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0/Future_raw2</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX/Future_raw2</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Step 3: Prepare data to run multiple projections</span></span></span>
 <span class="r-in"><span><span class="co">## An example with maxnet models</span></span></span>
@@ -218,7 +214,7 @@ containing the computed variability.</p></li>
 <span class="r-in"><span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="prepare_projection.html">prepare_projection</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span></span>
 <span class="r-in"><span>                         present_dir <span class="op">=</span> <span class="va">out_dir_current</span>,</span></span>
 <span class="r-in"><span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,</span></span>
-<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="st">"2041-2060"</span>,</span></span>
+<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="st">"2081-2100"</span>,</span></span>
 <span class="r-in"><span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         raster_pattern <span class="op">=</span> <span class="st">".tif*"</span><span class="op">)</span></span></span>
@@ -233,11 +229,11 @@ containing the computed variability.</p></li>
 <span class="r-in"><span>                      out_dir <span class="op">=</span> <span class="va">out_dir</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |++++++++++                                        | 20% ~01s          
-  |++++++++++++++++++++                              | 40% ~01s          
+  |++++++++++                                        | 20% ~02s          
+  |++++++++++++++++++++                              | 40% ~02s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  </span>
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=03s  </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Use import_results to import results:</span></span></span>
 <span class="r-in"><span><span class="va">raster_p</span> <span class="op">&lt;-</span> <span class="fu">import_results</span><span class="op">(</span>projection <span class="op">=</span> <span class="va">p</span>, consensus <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span></span></span>

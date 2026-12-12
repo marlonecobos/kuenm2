@@ -79,9 +79,9 @@ data("fitted_model_maxnet", package = "kuenm2")
 fitted_model_maxnet
 #> fitted_models object summary
 #> ============================
-#> Species: Myrcia hatschbachii 
+#> Species: Araucaria angustifolia 
 #> Algortihm: maxnet 
-#> Number of fitted models: 2 
+#> Number of fitted models: 1 
 #> Models fitted with 4 replicates
 ```
 
@@ -130,8 +130,8 @@ original files to work properly.
 
 The package also provides an example of raw variables downloaded from
 WorldClim 2.1. This example includes bioclimatic predictions for the
-periods “2041-2060” and “2081-2100”, for two SSPs (125 and 585) and two
-GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.
+period “2081-2100”, for two SSPs (125 and 585) and two GCMs (ACCESS-CM2
+and MIROC6), at 10 arc-minutes resolution.
 
 ``` r
 
@@ -141,24 +141,17 @@ in_dir <- system.file("extdata", package = "kuenm2")
 list.files(in_dir)
 #>  [1] "bias_file.tif"                                 
 #>  [2] "CHELSA_LGM_CCSM4.tif"                          
-#>  [3] "CHELSA_LGM_CNRM-CM5.tif"                       
-#>  [4] "CHELSA_LGM_FGOALS-g2.tif"                      
-#>  [5] "CHELSA_LGM_IPSL-CM5A-LR.tif"                   
-#>  [6] "CHELSA_LGM_MIROC-ESM.tif"                      
-#>  [7] "CHELSA_LGM_MPI-ESM-P.tif"                      
-#>  [8] "CHELSA_LGM_MRI-CGCM3.tif"                      
-#>  [9] "Current_CHELSA.tif"                            
-#> [10] "Current_variables.tif"                         
-#> [11] "m.gpkg"                                        
-#> [12] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif"
-#> [13] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"
-#> [14] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif"
-#> [15] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"
-#> [16] "wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif"    
-#> [17] "wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    
-#> [18] "wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif"    
-#> [19] "wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif"    
-#> [20] "world.gpkg"
+#>  [3] "CHELSA_LGM_MIROC-ESM.tif"                      
+#>  [4] "CHELSA_LGM_MPI-ESM-P.tif"                      
+#>  [5] "CHELSA_LGM_MRI-CGCM3.tif"                      
+#>  [6] "Current_CHELSA.tif"                            
+#>  [7] "Current_variables.tif"                         
+#>  [8] "m.gpkg"                                        
+#>  [9] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"
+#> [10] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"
+#> [11] "wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    
+#> [12] "wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif"    
+#> [13] "world.gpkg"
 ```
 
   
@@ -186,7 +179,7 @@ dir.create(geodata_dir)
 # Define GCMs, SSPs and time periods
 gcms <- c("ACCESS-CM2", "MIROC6")
 ssps <- c("126", "585")
-periods <- c("2041-2060", "2061-2080")
+periods <- "2081-2100"
 
 # Create a grid of combination of periods, ssps and gcms
 g <- expand.grid("period" = periods, "ssps" = ssps, "gcms" = gcms)
@@ -209,14 +202,10 @@ Let’s check the variables inside the “geodata_dir” folder:
 ``` r
 
 list.files(geodata_dir, recursive = TRUE)
-#> [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif"
-#> [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2061-2080.tif"
-#> [3] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif"
-#> [4] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2061-2080.tif"
-#> [5] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif"    
-#> [6] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2061-2080.tif"    
-#> [7] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif"    
-#> [8] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2061-2080.tif" 
+#> [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"
+#> [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"
+#> [3] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    
+#> [4] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif" 
 #> 
 #> #Set climate as input directory
 #> in_dir <- file.path(geodata_dir, "climate")
@@ -305,18 +294,14 @@ organize_future_worldclim(input_dir = in_dir,  # Path to variables from WorldCli
                           static_variables = var$SoilType)  # Static variables
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpnWPfsQ/Future_raw
+#> /tmp/RtmpM52tNH/Future_raw
 
 # Check files organized
 dir(out_dir_future, recursive = TRUE)
-#> [1] "2041-2060/ssp126/ACCESS-CM2/Variables.tif"
-#> [2] "2041-2060/ssp126/MIROC6/Variables.tif"    
-#> [3] "2041-2060/ssp585/ACCESS-CM2/Variables.tif"
-#> [4] "2041-2060/ssp585/MIROC6/Variables.tif"    
-#> [5] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"
-#> [6] "2081-2100/ssp126/MIROC6/Variables.tif"    
-#> [7] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"
-#> [8] "2081-2100/ssp585/MIROC6/Variables.tif"
+#> [1] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"
+#> [2] "2081-2100/ssp126/MIROC6/Variables.tif"    
+#> [3] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"
+#> [4] "2081-2100/ssp585/MIROC6/Variables.tif"
 ```
 
   
@@ -334,17 +319,6 @@ if (!require("fs")) {
 
 dir_tree(out_dir_future)
 #> Temp\RtmpkhmGWN/Future_raw
-#> ├── 2041-2060
-#> │   ├── ssp126
-#> │   │   ├── ACCESS-CM2
-#> │   │   │   └── Variables.tif
-#> │   │   └── MIROC6
-#> │   │       └── Variables.tif
-#> │   └── ssp585
-#> │       ├── ACCESS-CM2
-#> │       │   └── Variables.tif
-#> │       └── MIROC6
-#> │           └── Variables.tif
 #> └── 2081-2100
 #>     ├── ssp126
 #>     │   ├── ACCESS-CM2
@@ -423,7 +397,7 @@ pr <- prepare_projection(models = fitted_model_maxnet,
                          past_period = NULL,  # NULL because we won't project to the past
                          past_gcm = NULL,  # NULL because we won't project to the past
                          future_dir = out_dir_future,  # Directory with future variables
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = "2081-2100",
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"))
 ```
@@ -441,11 +415,11 @@ pr
 #> =============================
 #> Variables prepared to project models for Present and Future 
 #> Future projections contain the following periods, scenarios and GCMs:
-#>   - Periods: 2041-2060 | 2081-2100 
+#>   - Periods: 2081-2100 
 #>   - Scenarios: ssp126 | ssp585 
 #>   - GCMs: ACCESS-CM2 | MIROC6 
 #> All variables are located in the following root directory:
-#> /tmp/RtmpnWPfsQ
+#> /tmp/RtmpM52tNH
 ```
 
   
@@ -504,11 +478,11 @@ print(p)
 #> ================================
 #> Models projected for Present and Future 
 #> Future projections contain the following periods, scenarios and GCMs:
-#>   - Periods: 2041-2060 | 2081-2100 
+#>   - Periods: 2081-2100 
 #>   - Scenarios:  
 #>   - GCMs: ACCESS-CM2 | MIROC6 
 #> All raster files containing the projection results are located in the following root directory:
-#>  /tmp/RtmpnWPfsQ/Projection_results/maxnet
+#>  /tmp/RtmpM52tNH/Projection_results/maxnet
 ```
 
   
@@ -525,67 +499,30 @@ function.
 dir_tree(out_dir)
 #> Temp\Projection_results/maxnet
 #> ├── Future
-#> │   ├── 2041-2060
-#> │   │   ├── ssp126
-#> │   │   │   ├── ACCESS-CM2
-#> │   │   │   │   ├── General_consensus.tif
-#> │   │   │   │   ├── Model_192_consensus.tif
-#> │   │   │   │   ├── Model_192_replicates.tif
-#> │   │   │   │   ├── Model_219_consensus.tif
-#> │   │   │   │   └── Model_219_replicates.tif
-#> │   │   │   └── MIROC6
-#> │   │   │       ├── General_consensus.tif
-#> │   │   │       ├── Model_192_consensus.tif
-#> │   │   │       ├── Model_192_replicates.tif
-#> │   │   │       ├── Model_219_consensus.tif
-#> │   │   │       └── Model_219_replicates.tif
-#> │   │   └── ssp585
-#> │   │       ├── ACCESS-CM2
-#> │   │       │   ├── General_consensus.tif
-#> │   │       │   ├── Model_192_consensus.tif
-#> │   │       │   ├── Model_192_replicates.tif
-#> │   │       │   ├── Model_219_consensus.tif
-#> │   │       │   └── Model_219_replicates.tif
-#> │   │       └── MIROC6
-#> │   │           ├── General_consensus.tif
-#> │   │           ├── Model_192_consensus.tif
-#> │   │           ├── Model_192_replicates.tif
-#> │   │           ├── Model_219_consensus.tif
-#> │   │           └── Model_219_replicates.tif
 #> │   └── 2081-2100
 #> │       ├── ssp126
 #> │       │   ├── ACCESS-CM2
 #> │       │   │   ├── General_consensus.tif
-#> │       │   │   ├── Model_192_consensus.tif
-#> │       │   │   ├── Model_192_replicates.tif
-#> │       │   │   ├── Model_219_consensus.tif
-#> │       │   │   └── Model_219_replicates.tif
+#> │       │   │   ├── Model_1_consensus.tif
+#> │       │   │   ├── Model_1_replicates.tif
 #> │       │   └── MIROC6
 #> │       │       ├── General_consensus.tif
-#> │       │       ├── Model_192_consensus.tif
-#> │       │       ├── Model_192_replicates.tif
-#> │       │       ├── Model_219_consensus.tif
-#> │       │       └── Model_219_replicates.tif
+#> │       │       ├── Model_1_consensus.tif
+#> │       │       ├── Model_1_replicates.tif
 #> │       └── ssp585
 #> │           ├── ACCESS-CM2
 #> │           │   ├── General_consensus.tif
-#> │           │   ├── Model_192_consensus.tif
-#> │           │   ├── Model_192_replicates.tif
-#> │           │   ├── Model_219_consensus.tif
-#> │           │   └── Model_219_replicates.tif
+#> │           │   ├── Model_1_consensus.tif
+#> │           │   ├── Model_1_replicates.tif
 #> │           └── MIROC6
 #> │               ├── General_consensus.tif
-#> │               ├── Model_192_consensus.tif
-#> │               ├── Model_192_replicates.tif
-#> │               ├── Model_219_consensus.tif
-#> │               └── Model_219_replicates.tif
+#> │               ├── Model_1_consensus.tif
+#> │               ├── Model_1_replicates.tif
 #> ├── Present
 #> │   └── Present
 #> │       ├── General_consensus.tif
-#> │       ├── Model_192_consensus.tif
-#> │       ├── Model_192_replicates.tif
-#> │       ├── Model_219_consensus.tif
-#> │       └── Model_219_replicates.tif
+#> │       ├── Model_1_consensus.tif
+#> │       ├── Model_1_replicates.tif
 #> └── Projection_paths.RDS
 ```
 
@@ -639,19 +576,19 @@ terra::plot(p_mean, cex.main = 0.8)
   
 
 Alternatively, we can import results from specific scenarios. For
-example, let’s import the results only for the “2041-2060” time period
+example, let’s import the results only for the “2081-2100” time period
 under the SSP 126:
 
 ``` r
 
 # Importing
-p_2060_ssp126 <- import_results(projection = p, consensus = "mean", 
+p_2100_ssp126 <- import_results(projection = p, consensus = "mean", 
                                 present = FALSE,  # Do not import present projections
-                                future_period = "2041-2060",
+                                future_period = "2081-2100",
                                 future_pscen = "ssp126")
 
 # Plot all scenarios
-terra::plot(p_2060_ssp126, cex.main = 0.8)
+terra::plot(p_2100_ssp126, cex.main = 0.8)
 ```
 
 ![](model_projections_files/figure-html/specific%20scen-1.png)
@@ -786,8 +723,8 @@ terra::plot(changes_col$Results_by_gcm, cex.main = 0.8)
 
 ``` r
 
-# Results by change for the scenario of 2041-2060 (ssp126)
-terra::plot(changes_col$Results_by_change$`Future_2041-2060_ssp126`)
+# Results by change for the scenario of 2081-2100 (ssp126)
+terra::plot(changes_col$Results_by_change$`Future_2081-2100_ssp126`)
 ```
 
 ![](model_projections_files/figure-html/Results_by_change-1.png)
@@ -823,14 +760,14 @@ can also be used as input to
 [`colors_for_changes()`](https://marlonecobos.github.io/kuenm2/reference/colors_for_changes.md)
 to customize the colors used for plotting.
 
-For example, below we import only the general summary for the 2041–2060
+For example, below we import only the general summary for the 2081-2100
 period under the SSP5-8.5 scenario:
 
 ``` r
 
-# Import changes detected for 2041–2060 SSP5-8.5 
+# Import changes detected for 2081-2100 SSP5-8.5 
 general_changes <- import_results(projection = changes, 
-                                  future_period = "2041-2060", 
+                                  future_period = "2081-2100", # It could be c("2041-2060", "2081-2100")
                                   future_pscen = "ssp585",
                                   change_types = "summary")
 

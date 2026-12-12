@@ -244,7 +244,7 @@ sp_swd <- prepare_data(algorithm = "maxnet", occ = occ_data,
                        x = "x", y = "y",
                        raster_variables = var,
                        species = occ_data[1, 1],
-                       n_background = 100,
+                       n_background = 50,
                        features = c("l", "lq"),
                        r_multiplier = 1,
                        partition_method = "kfolds")
@@ -257,13 +257,13 @@ m <- calibration(data = sp_swd, error_considered = 10)
   |+++++                                             | 9 % ~01s          
   |+++++++                                           | 14% ~01s          
   |++++++++++                                        | 18% ~01s          
-  |++++++++++++                                      | 23% ~00s          
-  |++++++++++++++                                    | 27% ~00s          
-  |++++++++++++++++                                  | 32% ~00s          
-  |+++++++++++++++++++                               | 36% ~00s          
-  |+++++++++++++++++++++                             | 41% ~00s          
-  |+++++++++++++++++++++++                           | 45% ~00s          
-  |+++++++++++++++++++++++++                         | 50% ~00s          
+  |++++++++++++                                      | 23% ~01s          
+  |++++++++++++++                                    | 27% ~01s          
+  |++++++++++++++++                                  | 32% ~01s          
+  |+++++++++++++++++++                               | 36% ~01s          
+  |+++++++++++++++++++++                             | 41% ~01s          
+  |+++++++++++++++++++++++                           | 45% ~01s          
+  |+++++++++++++++++++++++++                         | 50% ~01s          
   |++++++++++++++++++++++++++++                      | 55% ~00s          
   |++++++++++++++++++++++++++++++                    | 59% ~00s          
   |++++++++++++++++++++++++++++++++                  | 64% ~00s          
@@ -284,107 +284,38 @@ m <- calibration(data = sp_swd, error_considered = 10)
 #> Filtering 22 models.
 #> Removing 0 model(s) because they failed to fit.
 #> 3 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
+#> Selecting 3 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
   |                                                  | 0 % ~calculating  
+  |+++++++++++++++++                                 | 33% ~00s          
+  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> All selected models have significant pROC values.
 m
 #> calibration_results object summary (maxnet)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
+#> Species: Araucaria angustifolia 
 #> Number of candidate models: 22 
 #>   - Models removed because they failed to fit: 0 
 #>   - Models identified with concave curves: 0 
 #>   - Model with concave curves not removed 
 #>   - Models removed with non-significant values of pROC: 0 
 #>   - Models removed with omission error > 10%: 19 
-#>   - Models removed with delta AIC > 2: 2 
-#> Selected models: 1 
+#>   - Models removed with delta AIC > 2: 0 
+#> Selected models: 3 
 #>   - Up to 5 printed here:
-#>   ID           Formulas Features R_multiplier pval_pROC_at_10.mean
-#> 2  2 ~bio_1 + bio_12 -1        l            1                    0
-#>   Omission_rate_at_10.mean dAIC Parameters
-#> 2                   0.0978    0          2
-
-# Prepare data for glm model
-sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
-                           x = "x", y = "y",
-                           raster_variables = var,
-                           species = occ_data[1, 1],
-                           n_background = 100,
-                           features = c("l", "lq"),
-                           partition_method = "kfolds")
-m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
-#> Task 1/1: fitting and evaluating models:
-#> 
-  |                                                  | 0 % ~calculating  
-  |+++                                               | 5 % ~00s          
-  |+++++                                             | 9 % ~00s          
-  |+++++++                                           | 14% ~00s          
-  |++++++++++                                        | 18% ~00s          
-  |++++++++++++                                      | 23% ~00s          
-  |++++++++++++++                                    | 27% ~00s          
-  |++++++++++++++++                                  | 32% ~00s          
-  |+++++++++++++++++++                               | 36% ~00s          
-  |+++++++++++++++++++++                             | 41% ~00s          
-  |+++++++++++++++++++++++                           | 45% ~00s          
-  |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++                      | 55% ~00s          
-  |++++++++++++++++++++++++++++++                    | 59% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 64% ~00s          
-  |+++++++++++++++++++++++++++++++++++               | 68% ~00s          
-  |+++++++++++++++++++++++++++++++++++++             | 73% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++           | 77% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++++         | 82% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 86% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++    | 91% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++  | 95% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> 
-#> Model selection step:
-#> Selecting best among 22 models.
-#> Calculating pROC...
-#> 
-#> Filtering 22 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 6 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-  |                                                  | 0 % ~calculating  
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> Some of the selected models have non-significant pROC values. Re-selecting models...
-#> 
-#> Filtering 21 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 5 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-  |                                                  | 0 % ~calculating  
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> All selected models have significant pROC values.
-m_glm
-#> calibration_results object summary (glm)
-#> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 22 
-#>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 2 
-#>   - Model with concave curves not removed 
-#>   - Models removed with non-significant values of pROC: 1 
-#>   - Models removed with omission error > 10%: 16 
-#>   - Models removed with delta AIC > 2: 4 
-#> Selected models: 1 
-#>   - Up to 5 printed here:
-#>   ID        Formulas Features pval_pROC_at_10.mean Omission_rate_at_10.mean
-#> 4  4 ~bio_7 + bio_12        l                    0                   0.0978
-#>   dAIC Parameters
-#> 4    0          2
+#>    ID                                                           Formulas
+#> 1   1                                                  ~bio_1 + bio_7 -1
+#> 12 12                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1
+#> 19 19 ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1
+#>    Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean     dAIC
+#> 1         l            1                    0                   0.0937 1.644865
+#> 12       lq            1                    0                   0.0963 0.000000
+#> 19       lq            1                    0                   0.0963 1.934427
+#>    Parameters
+#> 1           2
+#> 12          2
+#> 19          3
 ```

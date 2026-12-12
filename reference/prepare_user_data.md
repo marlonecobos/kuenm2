@@ -253,9 +253,9 @@ maxnet_swd_user
 #> prepared_data object summary
 #> ============================
 #> Species: Myrcia hatschbachii 
-#> Number of Records: 527 
-#>   - Presence: 51 
-#>   - Background: 476 
+#> Number of Records: 1349 
+#>   - Presence: 394 
+#>   - Background: 955 
 #> Partition Method: kfolds 
 #>   - Number of kfolds: 4 
 #> Continuous Variables:
@@ -280,9 +280,9 @@ glm_swd_user
 #> prepared_data object summary
 #> ============================
 #> Species: Myrcia hatschbachii 
-#> Number of Records: 527 
-#>   - Presence: 51 
-#>   - Background: 476 
+#> Number of Records: 1349 
+#>   - Presence: 394 
+#>   - Background: 955 
 #> Partition Method: kfolds 
 #>   - Number of kfolds: 4 
 #> Continuous Variables:

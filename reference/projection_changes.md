@@ -198,17 +198,13 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
                           name_format = "bio_", static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpkL13A0/Future_raw3
+#> /tmp/RtmpuJTSqX/Future_raw3
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -235,8 +231,8 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
 #> 
   |                                                  | 0 % ~calculating  
   |+++++++++++++++++                                 | 33% ~01s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+  |++++++++++++++++++++++++++++++++++                | 67% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
 
 # Step 5: Identify areas of change in projections
 ## Contraction, expansion and stability
@@ -250,9 +246,9 @@ terra::plot(changes$Results_by_gcm)  # SpatRaster with changes by GCM
 changes$Results_by_change  # List of SpatRaster(s) by changes with GCM agreement
 #> $`Future_2081-2100_ssp585`
 #> class       : SpatRaster
-#> size        : 52, 40, 3  (nrow, ncol, nlyr)
+#> size        : 133, 123, 3  (nrow, ncol, nlyr)
 #> resolution  : 0.1666667, 0.1666667  (x, y)
-#> extent      : -53.5, -46.83333, -30.83333, -22.16667  (xmin, xmax, ymin, ymax)
+#> extent      : -59.5, -39, -35, -12.83333  (xmin, xmax, ymin, ymax)
 #> coord. ref. : lon/lat WGS 84 (EPSG:4326)
 #> source(s)   : memory
 #> names       :           Stable unsuitable,           Loss,           Stable suitable

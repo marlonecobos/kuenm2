@@ -109,8 +109,8 @@ variables representing future scenarios for projection. Default is NULL.</p></dd
 
 <dt id="arg-future-period">future_period<a class="anchor" aria-label="anchor" href="#arg-future-period"></a></dt>
 <dd><p>(character) names of the subfolders within <code>future_dir</code>,
-representing specific time periods (e.g., '2041-2060' or '2081-2100').
-Default is NULL.</p></dd>
+representing specific time periods (e.g., c('2041-2060','2081-2100') or
+'LGM'). Default is NULL.</p></dd>
 
 
 <dt id="arg-future-pscen">future_pscen<a class="anchor" aria-label="anchor" href="#arg-future-pscen"></a></dt>
@@ -197,17 +197,13 @@ be returned. See <code>?stats::prcomp()</code> for details.</p></li>
 <span class="r-in"><span>                          overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Variables successfully organized in directory:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0/Future_raw</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX/Future_raw</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Prepare projections using fitted models to check variables</span></span></span>
 <span class="r-in"><span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu">prepare_projection</span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span></span>
@@ -216,7 +212,7 @@ be returned. See <code>?stats::prcomp()</code> for details.</p></li>
 <span class="r-in"><span>                         past_period <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                         past_gcm <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,</span></span>
-<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         write_file <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
@@ -227,11 +223,11 @@ be returned. See <code>?stats::prcomp()</code> for details.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> =============================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Variables prepared to project models for Present and Future </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Future projections contain the following periods, scenarios and GCMs:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Periods: 2041-2060 | 2081-2100 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Periods: 2081-2100 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Scenarios: ssp126 | ssp585 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - GCMs: ACCESS-CM2 | MIROC6 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All variables are located in the following root directory:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Prepare projections using variables names</span></span></span>
 <span class="r-in"><span><span class="va">pr_b</span> <span class="op">&lt;-</span> <span class="fu">prepare_projection</span><span class="op">(</span>models <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
@@ -241,7 +237,7 @@ be returned. See <code>?stats::prcomp()</code> for details.</p></li>
 <span class="r-in"><span>                           past_period <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                           past_gcm <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
 <span class="r-in"><span>                           future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,</span></span>
-<span class="r-in"><span>                           future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                           future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                           future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                           future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                           write_file <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
@@ -252,11 +248,11 @@ be returned. See <code>?stats::prcomp()</code> for details.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> =============================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Variables prepared to project models for Present and Future </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Future projections contain the following periods, scenarios and GCMs:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   - Periods: 2041-2060 | 2081-2100 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   - Periods: 2081-2100 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - Scenarios: ssp126 | ssp585 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   - GCMs: ACCESS-CM2 | MIROC6 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> All variables are located in the following root directory:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

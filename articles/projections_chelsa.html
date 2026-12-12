@@ -130,16 +130,6 @@ scenarios available in different sources. We will use variables from
 CHELSA representing scenarios for the <em>Last Glacial Maximum</em>
 (LGM, ~21,000 year ago).</p>
 <p><br></p>
-<p style="color:red;">
-<strong>WARNING:</strong> In November 2025, CHELSA updated its website
-and LGM variables have not been listed the way they were before. We keep
-this example because the layers are still available to download using
-the code below, and users can still see how the function handles past
-projections. Please be aware that the download links for these variables
-might change in the future, and the code will stop working.
-</p>
-<p><br></p>
-<p><br></p>
 </div>
 <div class="section level2">
 <h2 id="getting-ready">Getting ready<a class="anchor" aria-label="anchor" href="#getting-ready"></a>
@@ -198,8 +188,7 @@ create below, or following the script.</p>
 <span><span class="va">var_to_use</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIO_01"</span>, <span class="st">"BIO_07"</span>, <span class="st">"BIO_12"</span>, <span class="st">"BIO_15"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Define GCMs</span></span>
-<span><span class="va">gcms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"CNRM-CM5"</span>, <span class="st">"FGOALS-g2"</span>, <span class="st">"IPSL-CM5A-LR"</span>, <span class="st">"MIROC-ESM"</span>,</span>
-<span>          <span class="st">"MPI-ESM-P"</span>, <span class="st">"MRI-CGCM3"</span><span class="op">)</span></span>
+<span><span class="va">gcms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"MIROC-ESM"</span>, <span class="st">"MPI-ESM-P"</span>, <span class="st">"MRI-CGCM3"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create a grid combining variables and GCMs</span></span>
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span><span class="st">"gcm"</span> <span class="op">=</span> <span class="va">gcms</span>, <span class="st">"var"</span> <span class="op">=</span> <span class="va">var_to_use</span><span class="op">)</span></span>
@@ -211,12 +200,12 @@ create below, or following the script.</p>
 <span></span>
 <span><span class="co"># See links</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">l</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_01.tif"       </span></span>
-<span><span class="co">#&gt; [2] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CNRM-CM5_BIO_01.tif"    </span></span>
-<span><span class="co">#&gt; [3] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   </span></span>
-<span><span class="co">#&gt; [4] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif"</span></span>
-<span><span class="co">#&gt; [5] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_01.tif"   </span></span>
-<span><span class="co">#&gt; [6] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"</span></span>
+<span><span class="co">#&gt; [1] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_01.tif"    </span></span>
+<span><span class="co">#&gt; [2] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_01.tif"</span></span>
+<span><span class="co">#&gt; [3] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"</span></span>
+<span><span class="co">#&gt; [4] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"</span></span>
+<span><span class="co">#&gt; [5] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_07.tif"    </span></span>
+<span><span class="co">#&gt; [6] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_07.tif"</span></span>
 <span></span>
 <span><span class="co"># Create a directory to save the raw variables</span></span>
 <span><span class="va">raw_past_chelsa</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"Raw_past"</span><span class="op">)</span>  <span class="co"># Here, in a temporary directory</span></span>
@@ -235,20 +224,16 @@ create below, or following the script.</p>
 <span></span>
 <span><span class="co">#Check the files in the Raw_past</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">raw_past_chelsa</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [3] "CHELSA_PMIP_CCSM4_BIO_12.tif"        "CHELSA_PMIP_CCSM4_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [5] "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [9] "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [11] "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [15] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [17] "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [21] "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [23] "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"</span></span>
-<span><span class="co">#&gt; [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"</span></span>
-<span><span class="co">#&gt; [27] "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"        "CHELSA_PMIP_CCSM4_BIO_12.tif"       </span></span>
+<span><span class="co">#&gt;  [4] "CHELSA_PMIP_CCSM4_BIO_15.tif"        "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"    </span></span>
+<span><span class="co">#&gt;  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"     "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   </span></span>
+<span><span class="co">#&gt; [10] "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"   </span></span>
+<span><span class="co">#&gt; [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif"</span></span>
+<span><span class="co">#&gt; [16] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif" "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"   </span></span>
+<span><span class="co">#&gt; [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"   </span></span>
+<span><span class="co">#&gt; [22] "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"   </span></span>
+<span><span class="co">#&gt; [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"   </span></span>
+<span><span class="co">#&gt; [28] "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"   </span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level3">
@@ -433,7 +418,7 @@ scenario:</p>
 <span>  <span class="va">filename_i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"CHELSA_LGM_"</span>, <span class="va">i</span>, <span class="st">".tif"</span><span class="op">)</span> </span>
 <span>  </span>
 <span>  <span class="co"># Write Raster</span></span>
-<span>  <span class="fu"><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">writeRaster</a></span><span class="op">(</span><span class="va">r_i</span>, filename <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir_lgm</span>, <span class="va">filename_i</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rspatial.github.io/terra/reference/writeRaster.html" class="external-link">writeRaster</a></span><span class="op">(</span><span class="va">r_i</span>, filename <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir_lgm</span>, <span class="va">filename_i</span><span class="op">)</span>, overwrite <span class="op">=</span> <span class="cn">T</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 <p><br></p>
 </div>
@@ -528,14 +513,13 @@ to the variables of each scenario:</p>
 <span>                        present_file <span class="op">=</span> <span class="va">present_list</span>, </span>
 <span>                        past_files <span class="op">=</span> <span class="va">lgm_list</span>, </span>
 <span>                        past_period <span class="op">=</span> <span class="st">"LGM"</span>, </span>
-<span>                        past_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"CNRM-CM5"</span>, <span class="st">"FGOALS-g2"</span>, </span>
-<span>                                     <span class="st">"IPSL-CM5A-LR"</span>, <span class="st">"MIROC-ESM"</span>, <span class="st">"MPI-ESM-P"</span>,</span>
+<span>                        past_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"MIROC-ESM"</span>, <span class="st">"MPI-ESM-P"</span>,</span>
 <span>                                     <span class="st">"MRI-CGCM3"</span><span class="op">)</span>,</span>
 <span>                        resample_to_present <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                        overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variables successfully organized in directory:</span></span>
-<span><span class="co">#&gt; /tmp/Rtmpb8Szde/Projection_variables</span></span></code></pre></div>
+<span><span class="co">#&gt; /tmp/RtmperXyI0/Projection_variables</span></span></code></pre></div>
 <p><br></p>
 <p>We can check the files structured hierarchically in nested folders
 using the <code><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree()</a></code> function from the <code>fs</code>
@@ -547,16 +531,10 @@ package:</p>
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="va">out_dir</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Local\Temp\Projection_variables</span></span>
+<span><span class="co">#&gt; Projection_variables</span></span>
 <span><span class="co">#&gt; ├── Past</span></span>
 <span><span class="co">#&gt; │   └── LGM</span></span>
 <span><span class="co">#&gt; │       ├── CCSM4</span></span>
-<span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
-<span><span class="co">#&gt; │       ├── CNRM-CM5</span></span>
-<span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
-<span><span class="co">#&gt; │       ├── FGOALS-g2</span></span>
-<span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
-<span><span class="co">#&gt; │       ├── IPSL-CM5A-LR</span></span>
 <span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
 <span><span class="co">#&gt; │       ├── MIROC-ESM</span></span>
 <span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
@@ -603,9 +581,7 @@ periods, SSPs, and GCMs (no SSPs in this example).</p>
 <span>                         present_dir <span class="op">=</span> <span class="va">in_dir_present</span>,  <span class="co"># Directory with present variables</span></span>
 <span>                         past_dir <span class="op">=</span> <span class="va">in_dir_past</span>, </span>
 <span>                         past_period <span class="op">=</span> <span class="st">"LGM"</span>, </span>
-<span>                         past_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"CNRM-CM5"</span>, <span class="st">"FGOALS-g2"</span>, </span>
-<span>                                      <span class="st">"IPSL-CM5A-LR"</span>, <span class="st">"MIROC-ESM"</span>, <span class="st">"MPI-ESM-P"</span>,</span>
-<span>                                      <span class="st">"MRI-CGCM3"</span><span class="op">)</span>, </span>
+<span>                         past_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CCSM4"</span>, <span class="st">"MIROC-ESM"</span>, <span class="st">"MPI-ESM-P"</span>, <span class="st">"MRI-CGCM3"</span><span class="op">)</span>, </span>
 <span>                         future_dir <span class="op">=</span> <span class="cn">NULL</span>,  <span class="co"># NULL because we won't project to the Future</span></span>
 <span>                         future_period <span class="op">=</span> <span class="cn">NULL</span>, </span>
 <span>                         future_pscen <span class="op">=</span> <span class="cn">NULL</span>,  </span>
@@ -617,13 +593,13 @@ files are stored:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pr</span></span>
 <span><span class="co">#&gt; projection_data object summary</span></span>
-<span><span class="co">#&gt; ==============================</span></span>
+<span><span class="co">#&gt; =============================</span></span>
 <span><span class="co">#&gt; Variables prepared to project models for Present and Past </span></span>
 <span><span class="co">#&gt; Past projections contain the following periods and GCMs:</span></span>
 <span><span class="co">#&gt;   - Periods: LGM </span></span>
-<span><span class="co">#&gt;   - GCMs: CCSM4 | CNRM-CM5 | FGOALS-g2 | IPSL-CM5A-LR | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 </span></span>
+<span><span class="co">#&gt;   - GCMs: CCSM4 | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 </span></span>
 <span><span class="co">#&gt; All variables are located in the following root directory:</span></span>
-<span><span class="co">#&gt; Local/Temp/Projection_variables</span></span></code></pre></div>
+<span><span class="co">#&gt; C:/Users/wever/AppData/Local/Temp/RtmpIb6ySG/Projection_variables</span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level2">
@@ -715,9 +691,11 @@ conditions.</p>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">summary_with_colors</span><span class="op">$</span><span class="va">Summary_changes</span><span class="op">)</span></span></code></pre></div>
 <p><img src="projections_chelsa_files/figure-html/changes-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
-<p>In this example, we can see that the species has lost a lot of its
-suitable area when comparing LGM to present-day conditions. This is
-supported by the high agreement among GCMs.</p>
+<p>In this example, we can see that the species has lost a substantial
+portion of its suitable area in the northern part of its distribution
+since the LGM, while gaining a small amount of suitable area in the
+south. This pattern is supported by the high level of agreement among
+GCMs.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

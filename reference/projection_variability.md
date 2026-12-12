@@ -144,17 +144,13 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
                           name_format = "bio_", static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpkL13A0/Future_raw5
+#> /tmp/RtmpuJTSqX/Future_raw5
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -165,7 +161,7 @@ data(fitted_model_maxnet, package = "kuenm2")
 pr <- prepare_projection(models = fitted_model_maxnet,
                          present_dir = out_dir_current,
                          future_dir = out_dir_future,
-                         future_period = "2041-2060",
+                         future_period = "2081-2100",
                          future_pscen = "ssp126",
                          future_gcm = c("ACCESS-CM2", "MIROC6"),
                          raster_pattern = ".tif*")
@@ -181,8 +177,8 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
 #> 
   |                                                  | 0 % ~calculating  
   |+++++++++++++++++                                 | 33% ~01s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+  |++++++++++++++++++++++++++++++++++                | 67% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
 
 # Step 5: Compute variance from distinct sources
 v <- projection_variability(model_projections = p, from_replicates = FALSE)
@@ -192,7 +188,7 @@ v <- projection_variability(model_projections = p, from_replicates = FALSE)
 
 terra::plot(v$Present$from_parameters)  # From models with distinct parameters
 
-terra::plot(v$`Future_2041-2060_ssp126`$from_parameters)  # From models
+terra::plot(v$`Future_2081-2100_ssp126`$from_parameters)  # From models
 
-terra::plot(v$`Future_2041-2060_ssp126`$from_gcms)  # From GCMs
+terra::plot(v$`Future_2081-2100_ssp126`$from_gcms)  # From GCMs
 ```

@@ -79,7 +79,7 @@ d_maxnet <- prepare_data(algorithm = "maxnet",
                          occ = occ_data,
                          x = "x", y = "y",
                          raster_variables = var,
-                         species = "Myrcia hatschbachii",
+                         species = "Araucaria angustifolia",
                          categorical_variables = "SoilType", 
                          partition_method = "kfolds", 
                          n_partitions = 4,
@@ -92,7 +92,7 @@ d_glm <- prepare_data(algorithm = "glm",
                       occ = occ_data,
                       x = "x", y = "y",
                       raster_variables = var,
-                      species = "Myrcia hatschbachii",
+                      species = "Araucaria angustifolia",
                       categorical_variables = "SoilType", 
                       partition_method = "bootstrap", 
                       n_partitions = 10, 
@@ -200,12 +200,12 @@ indexing them. All evaluation metrics are stored within the
 head(m_maxnet$calibration_results$Summary[, c("ID", "Omission_rate_at_10.mean", 
                                               "AICc", "Is_concave")])
 #>   ID Omission_rate_at_10.mean     AICc Is_concave
-#> 1  1                   0.0978 665.8779      FALSE
-#> 2  2                   0.0978 665.9493      FALSE
-#> 3  3                   0.0978 665.8956      FALSE
-#> 4  4                   0.1378 678.2084      FALSE
-#> 5  5                   0.1378 678.1407      FALSE
-#> 6  6                   0.1170 678.1182      FALSE
+#> 1  1                   0.1038 5276.495      FALSE
+#> 2  2                   0.1216 5295.586      FALSE
+#> 3  3                   0.1013 5322.802      FALSE
+#> 4  4                   0.1216 5294.585      FALSE
+#> 5  5                   0.1114 5309.752      FALSE
+#> 6  6                   0.1114 5323.462      FALSE
 ```
 
   
@@ -217,15 +217,12 @@ We can also examine the details of the selected models:
 # See first rows of the summary of calibration results
 m_maxnet$selected_models[, c("ID", "Formulas", "R_multiplier",
                              "Omission_rate_at_10.mean", "AICc", "Is_concave")]
-#>      ID
-#> 192 192
-#> 219 219
-#>                                                                                      Formulas
-#> 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1
-#> 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1
-#>     R_multiplier Omission_rate_at_10.mean     AICc Is_concave
-#> 192          0.1                   0.0769 608.8669      FALSE
-#> 219          0.1                   0.0962 610.0462      FALSE
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   R_multiplier Omission_rate_at_10.mean     AICc Is_concave
+#> 1          0.5                   0.1038 5276.495      FALSE
 ```
 
   
@@ -244,28 +241,24 @@ metrics for up to five selected models is presented.
 print(m_maxnet)
 #> calibration_results object summary (maxnet)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 300 
+#> Species: Araucaria angustifolia 
+#> Number of candidate models: 18 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 39 
-#>   - Model with concave curves not removed 
+#>   - Models identified with concave curves: 0 
+#>   - Model with concave curves removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 165 
-#>   - Models removed with delta AIC > 2: 133 
-#> Selected models: 2 
+#>   - Models removed with omission error > 10%: 12 
+#>   - Models removed with delta AIC > 2: 5 
+#> Selected models: 1 
 #>   - Up to 5 printed here:
-#>      ID
-#> 192 192
-#> 219 219
-#>                                                                                      Formulas
-#> 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1
-#> 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1
-#>     Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean
-#> 192       lq          0.1                    0                   0.0769
-#> 219       lq          0.1                    0                   0.0962
-#>         dAIC Parameters
-#> 192 0.000000          6
-#> 219 1.179293          7
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC
+#> 1      lqp          0.5                    0                   0.1038    0
+#>   Parameters
+#> 1         12
 ```
 
   
@@ -313,20 +306,22 @@ Now, instead of two selected models, we have only one:
 m_glm
 #> calibration_results object summary (glm)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 122 
+#> Species: Araucaria angustifolia 
+#> Number of candidate models: 12 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 18 
-#>   - Model with concave curves not removed 
-#>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 101 
-#>   - Models removed with delta AIC > 2: 20 
+#>   - Models identified with concave curves: 5 
+#>   - Model with concave curves removed 
+#>   - Models removed with non-significant values of pROC: 6 
+#>   - Models removed with omission error > 10%: 0 
+#>   - Models removed with delta AIC > 2: 0 
 #> Selected models: 1 
 #>   - Up to 5 printed here:
-#>    ID                                                        Formulas Features
-#> 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq
-#>    pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters
-#> 85                    0                   0.0904    0          6
+#>   ID
+#> 1  1
+#>                                                                                 Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)
+#>   Features pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters
+#> 1       lq                    0                   0.1088    0          8
 ```
 
   
@@ -358,22 +353,21 @@ responses, but the GLM selected had at least one concave response:
 
 #Selected maxnet models
 m_maxnet$selected_models[, c("ID", "Formulas", "Is_concave")]
-#>      ID
-#> 192 192
-#> 219 219
-#>                                                                                      Formulas
-#> 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1
-#> 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1
-#>     Is_concave
-#> 192      FALSE
-#> 219      FALSE
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   Is_concave
+#> 1      FALSE
 
 #Selected glm models
 m_glm$selected_models[, c("ID", "Formulas", "Is_concave")]
-#>    ID                                                        Formulas
-#> 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)
-#>    Is_concave
-#> 85       TRUE
+#>   ID
+#> 1  1
+#>                                                                                 Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)
+#>   Is_concave
+#> 1      FALSE
 ```
 
   
@@ -458,9 +452,8 @@ head(m_maxnet$calibration_results$Summary[, c("ID", "Mean_AUC_ratio_at_10.mean",
 # See pROC values of selected models
 m_maxnet$selected_models[, c("ID", "Mean_AUC_ratio_at_10.mean", 
                              "pval_pROC_at_10.mean")]
-#>      ID Mean_AUC_ratio_at_10.mean pval_pROC_at_10.mean
-#> 192 192                  1.497376                    0
-#> 219 219                  1.502309                    0
+#>   ID Mean_AUC_ratio_at_10.mean pval_pROC_at_10.mean
+#> 1  1                  1.334616                    0
 ```
 
   
@@ -477,13 +470,15 @@ applying an omission rate of 5% instead 10%:
 new_m_maxnet <- select_models(calibration_results = m_maxnet, 
                               compute_proc = TRUE, 
                               omission_rate = 5)  # New omission rate
-#> Selecting best among 300 models.
+#> Selecting best among 18 models.
 #> Calculating pROC...
 #> 
-#> Filtering 300 models.
+#> Filtering 18 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 116 model(s) were selected with omission rate below 5%.
-#> Selecting 2 final model(s) with delta AIC <2.
+#> 0 model(s) were selected with omission rate below 5%.
+#> Minimum value of omission rate (5.6%) is above the selected threshold (5%).
+#> Applying tolerance and selecting 8 models with omission rate <5.58%.
+#> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
 #> All selected models have significant pROC values.
@@ -491,25 +486,24 @@ new_m_maxnet <- select_models(calibration_results = m_maxnet,
 print(new_m_maxnet)
 #> calibration_results object summary (maxnet)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 300 
+#> Species: Araucaria angustifolia 
+#> Number of candidate models: 18 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 39 
+#>   - Models identified with concave curves: 0 
 #>   - Model with concave curves not removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 5%: 184 
-#>   - Models removed with delta AIC > 2: 114 
-#> Selected models: 2 
+#>   - Models removed with omission error > 5%: 10 
+#>   - Models removed with delta AIC > 2: 7 
+#> Selected models: 1 
 #>   - Up to 5 printed here:
-#>      ID                                                           Formulas
-#> 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1
-#> 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1
-#>     Features R_multiplier pval_pROC_at_5.mean Omission_rate_at_5.mean      dAIC
-#> 159       lq          0.1                   0                  0.0192 0.8581936
-#> 189       lq          0.1                   0                  0.0192 0.0000000
-#>     Parameters
-#> 159          4
-#> 189          6
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   Features R_multiplier pval_pROC_at_5.mean Omission_rate_at_5.mean dAIC
+#> 1      lqp          0.5                   0                  0.0633    0
+#>   Parameters
+#> 1         12
 ```
 
   
@@ -526,15 +520,14 @@ new_m_maxnet$selected_models[,c("ID", "Formulas", "R_multiplier",
                                 "Omission_rate_at_5.mean", 
                                 "Mean_AUC_ratio_at_5.mean",
                                 "AICc", "Is_concave")]
-#>      ID                                                           Formulas
-#> 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1
-#> 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1
-#>     R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 159          0.1                  0.0192                 1.454892 622.7677
-#> 189          0.1                  0.0192                 1.467337 621.9095
-#>     Is_concave
-#> 159      FALSE
-#> 189      FALSE
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
+#> 1          0.5                  0.0633                 1.285975 5276.495
+#>   Is_concave
+#> 1      FALSE
 ```
 
   
@@ -555,13 +548,15 @@ new_summary <- select_models(candidate_models = m_maxnet$calibration_results$Sum
                              data = d_maxnet,  # Needed to compute pROC
                              compute_proc = TRUE, 
                              omission_rate = 5)
-#> Selecting best among 300 models.
+#> Selecting best among 18 models.
 #> Calculating pROC...
 #> 
-#> Filtering 300 models.
+#> Filtering 18 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 116 model(s) were selected with omission rate below 5%.
-#> Selecting 2 final model(s) with delta AIC <2.
+#> 0 model(s) were selected with omission rate below 5%.
+#> Minimum value of omission rate (5.6%) is above the selected threshold (5%).
+#> Applying tolerance and selecting 8 models with omission rate <5.58%.
+#> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
 #> All selected models have significant pROC values.
@@ -575,15 +570,14 @@ new_summary$selected_models[, c("ID", "Formulas", "R_multiplier",
                                 "Omission_rate_at_5.mean", 
                                 "Mean_AUC_ratio_at_5.mean",
                                 "AICc", "Is_concave")]
-#>      ID                                                           Formulas
-#> 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1
-#> 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1
-#>     R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 159          0.1                  0.0192                 1.452704 622.7677
-#> 189          0.1                  0.0192                 1.466869 621.9095
-#>     Is_concave
-#> 159      FALSE
-#> 189      FALSE
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
+#> 1          0.5                  0.0633                 1.285707 5276.495
+#>   Is_concave
+#> 1      FALSE
 ```
 
   
@@ -607,10 +601,10 @@ selected models in the `calibration_results` object.
 
 # ID of models that were selected
 m_maxnet$selected_models$ID
-#> [1] 192 219
+#> [1] 1
 
 # Response curves for model 192
-partition_response_curves(calibration_results = m_maxnet, modelID = 192)
+partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID[[1]])
 ```
 
 ![](model_calibration_files/figure-html/extrap_partitions-1.png)
@@ -633,7 +627,7 @@ for the second model selected in this example.
 ``` r
 
 # Response curves for model 219
-partition_response_curves(calibration_results = m_maxnet, modelID = 219)
+partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID)
 ```
 
 ![](model_calibration_files/figure-html/extrap_partitions1-1.png)

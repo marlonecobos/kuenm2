@@ -162,13 +162,11 @@ p_present <- predict_selected(models = fitted_model_maxnet,
                               new_variables = present_var)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 p_future <- predict_selected(models = fitted_model_maxnet,
                              new_variables = future_var)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 
 

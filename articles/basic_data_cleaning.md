@@ -71,7 +71,8 @@ original_par <- par(no.readonly = TRUE)
 
 We will use occurrence records provided within the `kuenm` package. Most
 example data sets in the package were derived from [Trindade & Marques
-(2024)](https://doi.org/10.1111/ddi.13931). The `occ_data_noclean`
+(2024)](https://doi.org/10.1111/ddi.13931) and [Trindade et
+al. (2025)](https://doi.org/10.1111/jbi.70103). The `occ_data_noclean`
 object contains 51 valid occurrences of *Myrcia hatschbachii* (a tree
 endemic to Southern Brazil) and a group of erroneous records to
 demonstrate cleaning steps.

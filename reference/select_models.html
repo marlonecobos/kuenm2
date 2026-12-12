@@ -214,22 +214,55 @@ values above the threshold, and the selected models.</p></li>
 <span class="r-in"><span><span class="va">new_best_model</span> <span class="op">&lt;-</span> <span class="fu">select_models</span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">calib_results_glm</span>,</span></span>
 <span class="r-in"><span>                                algorithm <span class="op">=</span> <span class="st">"glm"</span>, compute_proc <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>                                omission_rate <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>  <span class="co"># Omission error of 10</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting best among 122 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting best among 12 models.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Calculating pROC...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 122 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 12 models.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 21 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 4 model(s) were selected with omission rate below 10%.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Some of the selected models have non-significant pROC values. Re-selecting models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 11 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 3 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Some of the selected models have non-significant pROC values. Re-selecting models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 10 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Some of the selected models have non-significant pROC values. Re-selecting models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 9 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 1 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Validating pROC of selected models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Some of the selected models have non-significant pROC values. Re-selecting models...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Filtering 8 models.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Removing 0 model(s) because they failed to fit.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 0 model(s) were selected with omission rate below 10%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Minimum value of omission rate (10.9%) is above the selected threshold (10%).</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Applying tolerance and selecting 3 models with omission rate &lt;10.89%.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selecting 1 final model(s) with delta AIC &lt;2.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> All selected models have significant pROC values.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Compare with best models selected previously</span></span></span>
 <span class="r-in"><span><span class="va">calib_results_glm</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">Selected</span>  <span class="co"># Model 86 selected</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 85</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-in"><span><span class="va">new_best_model</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">Selected</span>  <span class="co"># Models 64, 73 and 86 selected</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 85</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

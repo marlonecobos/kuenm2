@@ -21,9 +21,6 @@
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/calibration.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_current.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_ccsm4.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_cnrm_cm5.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_fgoals_g2.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_ipsl.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_miroc.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_mpi.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/chelsa_lgm_mri.html</loc></url>
@@ -39,13 +36,8 @@
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/fit_selected.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/fitted_model_chelsa.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/fitted_model_concave.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/fitted_model_glm.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/fitted_model_maxnet.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/flexsdm_block.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp126_access.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp126_miroc.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp585_access.html</loc></url>
-<url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2050_ssp585_miroc.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2100_ssp126_access.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2100_ssp126_miroc.html</loc></url>
 <url><loc>https://marlonecobos.github.io/kuenm2/reference/future_2100_ssp585_access.html</loc></url>

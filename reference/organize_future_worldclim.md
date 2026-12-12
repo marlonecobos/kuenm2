@@ -127,26 +127,18 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir,
                           static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpkL13A0/Future_raw
+#> /tmp/RtmpuJTSqX/Future_raw
 
 # Check files organized
 dir(out_dir, recursive = TRUE)
-#> [1] "2041-2060/ssp126/ACCESS-CM2/Variables.tif"
-#> [2] "2041-2060/ssp126/MIROC6/Variables.tif"    
-#> [3] "2041-2060/ssp585/ACCESS-CM2/Variables.tif"
-#> [4] "2041-2060/ssp585/MIROC6/Variables.tif"    
-#> [5] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"
-#> [6] "2081-2100/ssp126/MIROC6/Variables.tif"    
-#> [7] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"
-#> [8] "2081-2100/ssp585/MIROC6/Variables.tif"    
+#> [1] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"
+#> [2] "2081-2100/ssp126/MIROC6/Variables.tif"    
+#> [3] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"
+#> [4] "2081-2100/ssp585/MIROC6/Variables.tif"    
 ```

@@ -200,7 +200,7 @@ Scenarios”</a>.</p>
 <span>                          progress_bar <span class="op">=</span> <span class="cn">FALSE</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variables successfully organized in directory:</span></span>
-<span><span class="co">#&gt; /tmp/RtmpRXOyXE/Future_raw</span></span>
+<span><span class="co">#&gt; /tmp/RtmpFs8QCA/Future_raw</span></span>
 <span></span>
 <span><span class="co"># Create a "Current_raw" folder in a temporary directory</span></span>
 <span><span class="co"># and copy the rawvariables there.</span></span>
@@ -215,7 +215,7 @@ Scenarios”</a>.</p>
 <span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prepare_projection.html">prepare_projection</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>,</span>
 <span>                         present_dir <span class="op">=</span> <span class="va">out_dir_current</span>,  <span class="co"># Directory with present-day variables</span></span>
 <span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,  <span class="co"># Directory with future variables</span></span>
-<span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span>
+<span>                         future_period <span class="op">=</span> <span class="st">"2081-2100"</span>,</span>
 <span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span>
 <span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -265,19 +265,18 @@ list containing <code>SpatRaster</code> layers that represent the
 variance deriving from replicates, models, and GCMs for each scenario
 (including the present). These results can help detect areas where
 prediction variability is higher.</p>
-<p>For example, for the present time scenario, the variance mainly comes
-from differences among replicates.</p>
+<p>For example, in the present-day scenario, the variance is small and
+mainly reflects differences among replicates.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Variability for the present</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v</span><span class="op">$</span><span class="va">Present</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.15</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v</span><span class="op">$</span><span class="va">Present</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.02</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/plot%20variability%20present-1.png" class="r-plt" alt="" width="95%"></p>
 <p><br></p>
 <p>In the most pessimistic scenario (SSP5-8.5) for 2081–2100,
-variability is not too high and comes primarily from replicates and
-GCMs.</p>
+variability comes primarily from replicates and GCMs.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Variability for Future_2081-2100_ssp585 </span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585`</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585`</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/plot%20variability%20future-1.png" class="r-plt" alt="" width="95%"></p>
 <p><br></p>
 <div class="section level3">
@@ -293,18 +292,18 @@ needed.</p>
 <span><span class="va">v</span><span class="op">$</span><span class="va">root_directory</span></span>
 <span><span class="co">#&gt; [1] "Temp/Projection_results/maxnet/variance"</span></span></code></pre></div>
 <p><br></p>
-<p>As an example, we will import the results for the 2041–2060 period
+<p>As an example, we will import the results for the 2081-2100 period
 and the SSP1-2.6 scenario. In this scenario, the variability mainly
-originates from differences among the selected models (see below).</p>
+originates from differences among GCMs (see below).</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Importing results</span></span>
-<span><span class="va">v_2041_2060_ssp126</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">v</span>, </span>
-<span>                                     present <span class="op">=</span> <span class="cn">FALSE</span>,  <span class="co"># Do not import results from the present time</span></span>
-<span>                                     future_period <span class="op">=</span> <span class="st">"2041-2060"</span>, </span>
-<span>                                     future_pscen <span class="op">=</span> <span class="st">"ssp126"</span><span class="op">)</span></span>
+<span><span class="va">v_2100_ssp126</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">v</span>, </span>
+<span>                                present <span class="op">=</span> <span class="cn">FALSE</span>,  <span class="co"># Do not import results from the present time</span></span>
+<span>                                future_period <span class="op">=</span> <span class="st">"2081-2100"</span>, </span>
+<span>                                future_pscen <span class="op">=</span> <span class="st">"ssp126"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Plot</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v_2041_2060_ssp126</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">v_2100_ssp126</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/import%20variability_projections-1.png" class="r-plt" alt="" width="95%"></p>
 <p><br></p>
 </div>
@@ -344,10 +343,10 @@ to encounter conditions that are non-analogous to those used to train
 models.</p>
 <p>For example, the maximum annual mean temperature (bio_1) in our
 model’s calibration data was
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>22.7</mn><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">22.7^\circ C</annotation></semantics></math>:</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>25.5</mn><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">25.5^\circ C</annotation></semantics></math>:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">fitted_model_maxnet</span><span class="op">$</span><span class="va">calibration_data</span><span class="op">$</span><span class="va">bio_1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 22.6858</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 25.50059</span></span></code></pre></div>
 <p><br></p>
 <p>In contrast, in future scenarios, conditions are projected to become
 warmer. To illustrate this, let’s import environmental variables from
@@ -362,11 +361,11 @@ examine the maximum temperature:</p>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/minmax.html" class="external-link">minmax</a></span><span class="op">(</span><span class="va">future_ACCESS_CM2</span><span class="op">$</span><span class="va">bio_1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     bio_1</span></span>
 <span><span class="co">#&gt; min  17.8</span></span>
-<span><span class="co">#&gt; max  29.6</span></span>
+<span><span class="co">#&gt; max  33.0</span></span>
 <span></span>
 <span><span class="co"># Plot</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">future_ACCESS_CM2</span><span class="op">$</span><span class="va">bio_1</span>, </span>
-<span>            breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="cn">Inf</span>, <span class="fl">22.7</span>, <span class="cn">Inf</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Highlight regions with values above 22.7ºC</span></span></code></pre></div>
+<span>            breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="cn">Inf</span>, <span class="fl">25.5</span>, <span class="cn">Inf</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Highlight regions with values above 25.5ºC</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/Highlight%20non-analogous-1.png" class="r-plt" alt="" width="95%"></p>
 <p><br></p>
 <p>Note that temperatures are expected to exceed the current maximum
@@ -606,9 +605,9 @@ behaving under non-analogous conditions. Model response curves are of
 great help to check model behavior under distinct conditions.</p>
 <p>For example, consider a future scenario represented by the ACCESS-CM2
 GCM and the SSP5-8.5 for 2081–2100. Here, values of bio_1 (Annual Mean
-Temperature), bio_12 (Annual Precipitation), and bio_15 (Precipitation
-Seasonality) exceed the upper limits observed in training data (see
-below).</p>
+Temperature), bio_7 (Temperature Annual Range), bio_12 (Annual
+Precipitation), and bio_15 (Precipitation Seasonality) exceed the upper
+limits observed in training data (see below).</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Non-analogous conditions towards high values in the ACCESS-CM2 scenario</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mop_ssp585_2100</span><span class="op">$</span><span class="va">towards_high_combined</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585_ACCESS-CM2`</span><span class="op">)</span></span></code></pre></div>
@@ -620,8 +619,10 @@ future scenario, we can set the plotting limits using this scenario’s
 layers as <code>new_data</code>:</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Plotting response curves to check extrapolation towards the high end of variables</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set plot grid</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">4</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set plot grid</span></span>
 <span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, </span>
+<span>               new_data <span class="op">=</span> <span class="va">future_ACCESS_CM2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, </span>
 <span>               new_data <span class="op">=</span> <span class="va">future_ACCESS_CM2</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_12"</span>, </span>
 <span>               new_data <span class="op">=</span> <span class="va">future_ACCESS_CM2</span><span class="op">)</span></span>
@@ -629,34 +630,15 @@ layers as <code>new_data</code>:</p>
 <span>               new_data <span class="op">=</span> <span class="va">future_ACCESS_CM2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/response%20curves%20towards%20high-1.png" class="r-plt" alt="" width="95%"></p>
 <p><br></p>
-<p>In the response curves for bio_1, bio_12, and bio_15, higher values
-correspond to lower suitability, reaching zero near the upper limit of
+<p>In the response curves for all variables, lower and higher values
+correspond to lower suitability, decreasing near the upper limit of
 training data (indicated by a dashed line). Beyond this upper limit,
-suitability remains close to zero, thus, we are not concerned about
-extrapolation risks towards higher values for these variables.</p>
-<p>Next, let’s investigate the variables with values below the lower
-limit of training data:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Non-analogous conditions towards low values in the ACCESS-CM2 scenario</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mop_ssp585_2100</span><span class="op">$</span><span class="va">towards_low_combined</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585_ACCESS-CM2`</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## It's bio 7. Plot response curve:</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, </span>
-<span>               new_data <span class="op">=</span> <span class="va">future_ACCESS_CM2</span><span class="op">)</span></span></code></pre></div>
-<p><img src="variability_and_uncertainty_files/figure-html/plot%20towards%20low%20values-1.png" class="r-plt" alt="" width="95%"></p>
-<p><br></p>
-<p>In some regions of the projection scenario, <code>bio_7</code>
-(Temperature Annual Range) exhibits values <em>below the lower limit of
-the calibration data</em>. The response curve indicates that suitability
-continues to increase when extrapolating to these lower values. This is
-a situation of concern due to <em>extrapolation risks</em> because we
-are <em>uncertain</em> about when suitability should start to
-decrease.</p>
+suitability remains towards to zero, thus, we are not concerned about
+extrapolation risks for these variables.</p>
 <p>This example highlights why we strongly recommend interpreting MOP
 results alongside the response curves.</p>
 <p><br></p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reset plotting parameters</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">original_par</span><span class="op">)</span> </span></code></pre></div>
 <p><br></p>
@@ -668,7 +650,7 @@ results alongside the response curves.</p>
 <code>mop_projections</code> object as an RDS file in
 <code>out_dir</code>. You can load this object in R at any time using
 the <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS()</a></code> function:</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check for RDS files in the directory where we saved the MOP results</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span>path <span class="op">=</span> <span class="va">out_dir_mop</span>, pattern <span class="op">=</span> <span class="st">"rds"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "mop_projections.rds"</span></span>

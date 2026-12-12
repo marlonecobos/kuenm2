@@ -167,9 +167,9 @@ included as an example dataset within the package. Let’s load it.</p>
 <span><span class="va">fitted_model_maxnet</span></span>
 <span><span class="co">#&gt; fitted_models object summary</span></span>
 <span><span class="co">#&gt; ============================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
 <span><span class="co">#&gt; Algortihm: maxnet </span></span>
-<span><span class="co">#&gt; Number of fitted models: 2 </span></span>
+<span><span class="co">#&gt; Number of fitted models: 1 </span></span>
 <span><span class="co">#&gt; Models fitted with 4 replicates</span></span></code></pre></div>
 <p><br></p>
 </div>
@@ -215,8 +215,8 @@ the function relies on the patterns provided in the original files to
 work properly.</p>
 <p>The package also provides an example of raw variables downloaded from
 WorldClim 2.1. This example includes bioclimatic predictions for the
-periods “2041-2060” and “2081-2100”, for two SSPs (125 and 585) and two
-GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.</p>
+period “2081-2100”, for two SSPs (125 and 585) and two GCMs (ACCESS-CM2
+and MIROC6), at 10 arc-minutes resolution.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># See raster files with future variables provided as example</span></span>
 <span><span class="co"># The data is located in the "inst/extdata" folder.</span></span>
@@ -224,24 +224,17 @@ GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">in_dir</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "bias_file.tif"                                 </span></span>
 <span><span class="co">#&gt;  [2] "CHELSA_LGM_CCSM4.tif"                          </span></span>
-<span><span class="co">#&gt;  [3] "CHELSA_LGM_CNRM-CM5.tif"                       </span></span>
-<span><span class="co">#&gt;  [4] "CHELSA_LGM_FGOALS-g2.tif"                      </span></span>
-<span><span class="co">#&gt;  [5] "CHELSA_LGM_IPSL-CM5A-LR.tif"                   </span></span>
-<span><span class="co">#&gt;  [6] "CHELSA_LGM_MIROC-ESM.tif"                      </span></span>
-<span><span class="co">#&gt;  [7] "CHELSA_LGM_MPI-ESM-P.tif"                      </span></span>
-<span><span class="co">#&gt;  [8] "CHELSA_LGM_MRI-CGCM3.tif"                      </span></span>
-<span><span class="co">#&gt;  [9] "Current_CHELSA.tif"                            </span></span>
-<span><span class="co">#&gt; [10] "Current_variables.tif"                         </span></span>
-<span><span class="co">#&gt; [11] "m.gpkg"                                        </span></span>
-<span><span class="co">#&gt; [12] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif"</span></span>
-<span><span class="co">#&gt; [13] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"</span></span>
-<span><span class="co">#&gt; [14] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif"</span></span>
-<span><span class="co">#&gt; [15] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"</span></span>
-<span><span class="co">#&gt; [16] "wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif"    </span></span>
-<span><span class="co">#&gt; [17] "wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    </span></span>
-<span><span class="co">#&gt; [18] "wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif"    </span></span>
-<span><span class="co">#&gt; [19] "wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif"    </span></span>
-<span><span class="co">#&gt; [20] "world.gpkg"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [3] "CHELSA_LGM_MIROC-ESM.tif"                      </span></span>
+<span><span class="co">#&gt;  [4] "CHELSA_LGM_MPI-ESM-P.tif"                      </span></span>
+<span><span class="co">#&gt;  [5] "CHELSA_LGM_MRI-CGCM3.tif"                      </span></span>
+<span><span class="co">#&gt;  [6] "Current_CHELSA.tif"                            </span></span>
+<span><span class="co">#&gt;  [7] "Current_variables.tif"                         </span></span>
+<span><span class="co">#&gt;  [8] "m.gpkg"                                        </span></span>
+<span><span class="co">#&gt;  [9] "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"</span></span>
+<span><span class="co">#&gt; [10] "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"</span></span>
+<span><span class="co">#&gt; [11] "wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    </span></span>
+<span><span class="co">#&gt; [12] "wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif"    </span></span>
+<span><span class="co">#&gt; [13] "world.gpkg"</span></span></code></pre></div>
 <p><br></p>
 <p>Note that all variables are in the same folder and retain the
 original names provided by WorldClim. You can download these variables
@@ -265,7 +258,7 @@ below):</p>
 <span><span class="co"># Define GCMs, SSPs and time periods</span></span>
 <span><span class="va">gcms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span></span>
 <span><span class="va">ssps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"126"</span>, <span class="st">"585"</span><span class="op">)</span></span>
-<span><span class="va">periods</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2061-2080"</span><span class="op">)</span></span>
+<span><span class="va">periods</span> <span class="op">&lt;-</span> <span class="st">"2081-2100"</span></span>
 <span></span>
 <span><span class="co"># Create a grid of combination of periods, ssps and gcms</span></span>
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span><span class="st">"period"</span> <span class="op">=</span> <span class="va">periods</span>, <span class="st">"ssps"</span> <span class="op">=</span> <span class="va">ssps</span>, <span class="st">"gcms"</span> <span class="op">=</span> <span class="va">gcms</span><span class="op">)</span></span>
@@ -283,14 +276,10 @@ below):</p>
 <p>Let’s check the variables inside the “geodata_dir” folder:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">geodata_dir</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif"</span></span>
-<span><span class="co">#&gt; [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2061-2080.tif"</span></span>
-<span><span class="co">#&gt; [3] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif"</span></span>
-<span><span class="co">#&gt; [4] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2061-2080.tif"</span></span>
-<span><span class="co">#&gt; [5] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif"    </span></span>
-<span><span class="co">#&gt; [6] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2061-2080.tif"    </span></span>
-<span><span class="co">#&gt; [7] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif"    </span></span>
-<span><span class="co">#&gt; [8] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2061-2080.tif" </span></span>
+<span><span class="co">#&gt; [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"</span></span>
+<span><span class="co">#&gt; [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"</span></span>
+<span><span class="co">#&gt; [3] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    </span></span>
+<span><span class="co">#&gt; [4] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif" </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; #Set climate as input directory</span></span>
 <span><span class="co">#&gt; in_dir &lt;- file.path(geodata_dir, "climate")</span></span></code></pre></div>
@@ -374,18 +363,14 @@ will use it in a later step).</p>
 <span>                          static_variables <span class="op">=</span> <span class="va">var</span><span class="op">$</span><span class="va">SoilType</span><span class="op">)</span>  <span class="co"># Static variables</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variables successfully organized in directory:</span></span>
-<span><span class="co">#&gt; /tmp/RtmpnWPfsQ/Future_raw</span></span>
+<span><span class="co">#&gt; /tmp/RtmpM52tNH/Future_raw</span></span>
 <span></span>
 <span><span class="co"># Check files organized</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="va">out_dir_future</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "2041-2060/ssp126/ACCESS-CM2/Variables.tif"</span></span>
-<span><span class="co">#&gt; [2] "2041-2060/ssp126/MIROC6/Variables.tif"    </span></span>
-<span><span class="co">#&gt; [3] "2041-2060/ssp585/ACCESS-CM2/Variables.tif"</span></span>
-<span><span class="co">#&gt; [4] "2041-2060/ssp585/MIROC6/Variables.tif"    </span></span>
-<span><span class="co">#&gt; [5] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"</span></span>
-<span><span class="co">#&gt; [6] "2081-2100/ssp126/MIROC6/Variables.tif"    </span></span>
-<span><span class="co">#&gt; [7] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"</span></span>
-<span><span class="co">#&gt; [8] "2081-2100/ssp585/MIROC6/Variables.tif"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "2081-2100/ssp126/ACCESS-CM2/Variables.tif"</span></span>
+<span><span class="co">#&gt; [2] "2081-2100/ssp126/MIROC6/Variables.tif"    </span></span>
+<span><span class="co">#&gt; [3] "2081-2100/ssp585/ACCESS-CM2/Variables.tif"</span></span>
+<span><span class="co">#&gt; [4] "2081-2100/ssp585/MIROC6/Variables.tif"</span></span></code></pre></div>
 <p><br></p>
 <p>We can check the files structured hierarchically in nested folders
 using the <code><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree()</a></code> function from the <code>fs</code>
@@ -398,17 +383,6 @@ package:</p>
 <span></span>
 <span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="va">out_dir_future</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Temp\RtmpkhmGWN/Future_raw</span></span>
-<span><span class="co">#&gt; ├── 2041-2060</span></span>
-<span><span class="co">#&gt; │   ├── ssp126</span></span>
-<span><span class="co">#&gt; │   │   ├── ACCESS-CM2</span></span>
-<span><span class="co">#&gt; │   │   │   └── Variables.tif</span></span>
-<span><span class="co">#&gt; │   │   └── MIROC6</span></span>
-<span><span class="co">#&gt; │   │       └── Variables.tif</span></span>
-<span><span class="co">#&gt; │   └── ssp585</span></span>
-<span><span class="co">#&gt; │       ├── ACCESS-CM2</span></span>
-<span><span class="co">#&gt; │       │   └── Variables.tif</span></span>
-<span><span class="co">#&gt; │       └── MIROC6</span></span>
-<span><span class="co">#&gt; │           └── Variables.tif</span></span>
 <span><span class="co">#&gt; └── 2081-2100</span></span>
 <span><span class="co">#&gt;     ├── ssp126</span></span>
 <span><span class="co">#&gt;     │   ├── ACCESS-CM2</span></span>
@@ -473,7 +447,7 @@ information regarding time periods, SSPs, and GCMs.</p>
 <span>                         past_period <span class="op">=</span> <span class="cn">NULL</span>,  <span class="co"># NULL because we won't project to the past</span></span>
 <span>                         past_gcm <span class="op">=</span> <span class="cn">NULL</span>,  <span class="co"># NULL because we won't project to the past</span></span>
 <span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,  <span class="co"># Directory with future variables</span></span>
-<span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span>
+<span>                         future_period <span class="op">=</span> <span class="st">"2081-2100"</span>,</span>
 <span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span>
 <span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><br></p>
@@ -486,11 +460,11 @@ the variables are stored:</p>
 <span><span class="co">#&gt; =============================</span></span>
 <span><span class="co">#&gt; Variables prepared to project models for Present and Future </span></span>
 <span><span class="co">#&gt; Future projections contain the following periods, scenarios and GCMs:</span></span>
-<span><span class="co">#&gt;   - Periods: 2041-2060 | 2081-2100 </span></span>
+<span><span class="co">#&gt;   - Periods: 2081-2100 </span></span>
 <span><span class="co">#&gt;   - Scenarios: ssp126 | ssp585 </span></span>
 <span><span class="co">#&gt;   - GCMs: ACCESS-CM2 | MIROC6 </span></span>
 <span><span class="co">#&gt; All variables are located in the following root directory:</span></span>
-<span><span class="co">#&gt; /tmp/RtmpnWPfsQ</span></span></code></pre></div>
+<span><span class="co">#&gt; /tmp/RtmpM52tNH</span></span></code></pre></div>
 <p><br></p>
 <p>If we check the structure of the <code>prepared_projection</code>
 object, we can see it’s a list containing:</p>
@@ -538,11 +512,11 @@ were saved.</p>
 <span><span class="co">#&gt; ================================</span></span>
 <span><span class="co">#&gt; Models projected for Present and Future </span></span>
 <span><span class="co">#&gt; Future projections contain the following periods, scenarios and GCMs:</span></span>
-<span><span class="co">#&gt;   - Periods: 2041-2060 | 2081-2100 </span></span>
+<span><span class="co">#&gt;   - Periods: 2081-2100 </span></span>
 <span><span class="co">#&gt;   - Scenarios:  </span></span>
 <span><span class="co">#&gt;   - GCMs: ACCESS-CM2 | MIROC6 </span></span>
 <span><span class="co">#&gt; All raster files containing the projection results are located in the following root directory:</span></span>
-<span><span class="co">#&gt;  /tmp/RtmpnWPfsQ/Projection_results/maxnet</span></span></code></pre></div>
+<span><span class="co">#&gt;  /tmp/RtmpM52tNH/Projection_results/maxnet</span></span></code></pre></div>
 <p><br></p>
 <p>Note that results were saved hierarchically in nested subfolders,
 each representing a distinct scenario. In the base directory, the
@@ -553,67 +527,30 @@ R using the <code><a href="https://rspatial.github.io/terra/reference/serialize.
 <code class="sourceCode R"><span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="va">out_dir</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Temp\Projection_results/maxnet</span></span>
 <span><span class="co">#&gt; ├── Future</span></span>
-<span><span class="co">#&gt; │   ├── 2041-2060</span></span>
-<span><span class="co">#&gt; │   │   ├── ssp126</span></span>
-<span><span class="co">#&gt; │   │   │   ├── ACCESS-CM2</span></span>
-<span><span class="co">#&gt; │   │   │   │   ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │   │   ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │   │   ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │   │   │   ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │   │   └── Model_219_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │   │   └── MIROC6</span></span>
-<span><span class="co">#&gt; │   │   │       ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │       ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │       ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │   │       ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │   │       └── Model_219_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │   └── ssp585</span></span>
-<span><span class="co">#&gt; │   │       ├── ACCESS-CM2</span></span>
-<span><span class="co">#&gt; │   │       │   ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │       │   ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │       │   ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │       │   ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │       │   └── Model_219_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │       └── MIROC6</span></span>
-<span><span class="co">#&gt; │   │           ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │           ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │           ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │   │           ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │   │           └── Model_219_replicates.tif</span></span>
 <span><span class="co">#&gt; │   └── 2081-2100</span></span>
 <span><span class="co">#&gt; │       ├── ssp126</span></span>
 <span><span class="co">#&gt; │       │   ├── ACCESS-CM2</span></span>
 <span><span class="co">#&gt; │       │   │   ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │   │   ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │   │   ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │       │   │   ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │   │   └── Model_219_replicates.tif</span></span>
+<span><span class="co">#&gt; │       │   │   ├── Model_1_consensus.tif</span></span>
+<span><span class="co">#&gt; │       │   │   ├── Model_1_replicates.tif</span></span>
 <span><span class="co">#&gt; │       │   └── MIROC6</span></span>
 <span><span class="co">#&gt; │       │       ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │       ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │       ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │       │       ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │       │       └── Model_219_replicates.tif</span></span>
+<span><span class="co">#&gt; │       │       ├── Model_1_consensus.tif</span></span>
+<span><span class="co">#&gt; │       │       ├── Model_1_replicates.tif</span></span>
 <span><span class="co">#&gt; │       └── ssp585</span></span>
 <span><span class="co">#&gt; │           ├── ACCESS-CM2</span></span>
 <span><span class="co">#&gt; │           │   ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │           │   ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │           │   ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │           │   ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │           │   └── Model_219_replicates.tif</span></span>
+<span><span class="co">#&gt; │           │   ├── Model_1_consensus.tif</span></span>
+<span><span class="co">#&gt; │           │   ├── Model_1_replicates.tif</span></span>
 <span><span class="co">#&gt; │           └── MIROC6</span></span>
 <span><span class="co">#&gt; │               ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │               ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │               ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │               ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │               └── Model_219_replicates.tif</span></span>
+<span><span class="co">#&gt; │               ├── Model_1_consensus.tif</span></span>
+<span><span class="co">#&gt; │               ├── Model_1_replicates.tif</span></span>
 <span><span class="co">#&gt; ├── Present</span></span>
 <span><span class="co">#&gt; │   └── Present</span></span>
 <span><span class="co">#&gt; │       ├── General_consensus.tif</span></span>
-<span><span class="co">#&gt; │       ├── Model_192_consensus.tif</span></span>
-<span><span class="co">#&gt; │       ├── Model_192_replicates.tif</span></span>
-<span><span class="co">#&gt; │       ├── Model_219_consensus.tif</span></span>
-<span><span class="co">#&gt; │       └── Model_219_replicates.tif</span></span>
+<span><span class="co">#&gt; │       ├── Model_1_consensus.tif</span></span>
+<span><span class="co">#&gt; │       ├── Model_1_replicates.tif</span></span>
 <span><span class="co">#&gt; └── Projection_paths.RDS</span></span></code></pre></div>
 <p><br></p>
 <p>By default, separated by each scenario, the function computes
@@ -655,17 +592,17 @@ scenarios:</p>
 <p><img src="model_projections_files/figure-html/import%20mean-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>Alternatively, we can import results from specific scenarios. For
-example, let’s import the results only for the “2041-2060” time period
+example, let’s import the results only for the “2081-2100” time period
 under the SSP 126:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Importing</span></span>
-<span><span class="va">p_2060_ssp126</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">p</span>, consensus <span class="op">=</span> <span class="st">"mean"</span>, </span>
+<span><span class="va">p_2100_ssp126</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">p</span>, consensus <span class="op">=</span> <span class="st">"mean"</span>, </span>
 <span>                                present <span class="op">=</span> <span class="cn">FALSE</span>,  <span class="co"># Do not import present projections</span></span>
-<span>                                future_period <span class="op">=</span> <span class="st">"2041-2060"</span>,</span>
+<span>                                future_period <span class="op">=</span> <span class="st">"2081-2100"</span>,</span>
 <span>                                future_pscen <span class="op">=</span> <span class="st">"ssp126"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Plot all scenarios</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p_2060_ssp126</span>, cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">p_2100_ssp126</span>, cex.main <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_projections_files/figure-html/specific%20scen-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>With the <code>model_projections</code> object, we can compute
@@ -782,8 +719,8 @@ comparisons (gain, loss, stability) for each GCM individually.</li>
 gain, loss, stability) across all GCMs for a given scenario.</li>
 </ul>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Results by change for the scenario of 2041-2060 (ssp126)</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">changes_col</span><span class="op">$</span><span class="va">Results_by_change</span><span class="op">$</span><span class="va">`Future_2041-2060_ssp126`</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># Results by change for the scenario of 2081-2100 (ssp126)</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">changes_col</span><span class="op">$</span><span class="va">Results_by_change</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp126`</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_projections_files/figure-html/Results_by_change-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <ul>
@@ -813,11 +750,11 @@ and emission scenario.</p>
 <code><a href="../reference/colors_for_changes.html">colors_for_changes()</a></code> to customize the colors used for
 plotting.</p>
 <p>For example, below we import only the general summary for the
-2041–2060 period under the SSP5-8.5 scenario:</p>
+2081-2100 period under the SSP5-8.5 scenario:</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Import changes detected for 2041–2060 SSP5-8.5 </span></span>
+<code class="sourceCode R"><span><span class="co"># Import changes detected for 2081-2100 SSP5-8.5 </span></span>
 <span><span class="va">general_changes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/import_results.html">import_results</a></span><span class="op">(</span>projection <span class="op">=</span> <span class="va">changes</span>, </span>
-<span>                                  future_period <span class="op">=</span> <span class="st">"2041-2060"</span>, </span>
+<span>                                  future_period <span class="op">=</span> <span class="st">"2081-2100"</span>, <span class="co"># It could be c("2041-2060", "2081-2100")</span></span>
 <span>                                  future_pscen <span class="op">=</span> <span class="st">"ssp585"</span>,</span>
 <span>                                  change_types <span class="op">=</span> <span class="st">"summary"</span><span class="op">)</span></span>
 <span></span>

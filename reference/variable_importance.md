@@ -82,14 +82,7 @@ data(fitted_model_maxnet, package = "kuenm2")
 # Variable importance
 imp_maxnet <- variable_importance(models = fitted_model_maxnet)
 #> 
-#> Calculating variable contribution for model 1 of 2
-#> 
-  |                                                  | 0 % ~calculating  
-  |+++++++++++++++++                                 | 33% ~00s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
-#> 
-#> Calculating variable contribution for model 2 of 2
+#> Calculating variable contribution for model 1 of 1
 #> 
   |                                                  | 0 % ~calculating  
   |+++++++++++++                                     | 25% ~00s          
@@ -102,17 +95,33 @@ plot_importance(imp_maxnet)
 
 
 # Example with glm
-# Import example of fitted_models (output of fit_selected())
-data(fitted_model_glm, package = "kuenm2")
+data(calib_results_glm, package = "kuenm2")
+
+# Fit models
+fm_glm <- fit_selected(calibration_results = calib_results_glm,
+                       n_replicates = 4)
+#> Fitting replicates...
+#> 
+  |                                                  | 0 % ~calculating  
+  |+++++++++++++                                     | 25% ~00s          
+  |+++++++++++++++++++++++++                         | 50% ~00s          
+  |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
+#> 
+#> Fitting full models...
+#> 
+  |                                                  | 0 % ~calculating  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 
 # Variable importance
-imp_glm <- variable_importance(models = fitted_model_glm)
+imp_glm <- variable_importance(models = fm_glm)
 #> 
 #> Calculating variable contribution for model 1 of 1
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++                                 | 33% ~00s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~00s          
+  |+++++++++++++                                     | 25% ~00s          
+  |+++++++++++++++++++++++++                         | 50% ~00s          
+  |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 
 # Plot

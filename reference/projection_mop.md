@@ -217,17 +217,13 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
                           name_format = "bio_", static_variables = var$SoilType)
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpkL13A0/Future_raw4
+#> /tmp/RtmpuJTSqX/Future_raw4
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -238,7 +234,7 @@ data(fitted_model_maxnet, package = "kuenm2")
 pr <- prepare_projection(models = fitted_model_maxnet,
                          present_dir = out_dir_current,
                          future_dir = out_dir_future,
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = c("2081-2100"),
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"),
                          raster_pattern = ".tif*")
@@ -253,13 +249,13 @@ kmop <- projection_mop(data = fitted_model_maxnet, projection_data = pr,
                        out_dir = out_dir, type = "detailed")
 #> 
   |                                                  | 0 % ~calculating  
-  |++++++                                            | 11% ~02s          
-  |++++++++++++                                      | 22% ~01s          
-  |+++++++++++++++++                                 | 33% ~01s          
-  |+++++++++++++++++++++++                           | 44% ~01s          
-  |++++++++++++++++++++++++++++                      | 56% ~01s          
-  |++++++++++++++++++++++++++++++++++                | 67% ~01s          
-  |+++++++++++++++++++++++++++++++++++++++           | 78% ~00s          
-  |+++++++++++++++++++++++++++++++++++++++++++++     | 89% ~00s          
+  |++++++++++                                        | 20% ~01s          
+  |++++++++++++++++++++                              | 40% ~01s          
+  |++++++++++++++++++++++++++++++                    | 60% ~01s          
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+
+# Import one of the mop results
+mop_simple <- import_results(projection = kmop, mop_types = "simple")
+terra::plot(mop_simple$simple)
 ```

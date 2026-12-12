@@ -187,32 +187,32 @@ projected raster files for each scenario.</p></li>
 <span class="r-in"><span><span class="va">pca_var</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $env</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> class       : SpatRaster</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> size        : 52, 40, 5  (nrow, ncol, nlyr)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> size        : 133, 123, 5  (nrow, ncol, nlyr)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> resolution  : 0.1666667, 0.1666667  (x, y)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> extent      : -53.5, -46.83333, -30.83333, -22.16667  (xmin, xmax, ymin, ymax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> extent      : -59.5, -39, -35, -12.83333  (xmin, xmax, ymin, ymax)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> coord. ref. : lon/lat WGS 84 (EPSG:4326)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> sources     : memory (4 layers)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Current_variables.tif</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> varnames    : Current_variables</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Current_variables</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> names       :       PC1,       PC2,       PC3,       PC4, SoilType</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> min values  : -3.621362, -2.041276, -3.923471, -1.730859,        1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> max values  :  2.929786,  3.029667,  1.752452,  1.601162,       23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> names       :       PC1,       PC2,       PC3,      PC4, SoilType</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> min values  : -4.258067, -6.342901, -1.551387, -2.31835,        0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> max values  :  3.492427,  2.211295,  3.106051, 3.162035,       29</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $pca</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Standard deviations (1, .., p=4):</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.4574175 0.9290330 0.8020786 0.6078666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.4526854 0.8570859 0.8066385 0.7102415</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Rotation (n x k) = (4 x 4):</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>               PC1        PC2         PC3         PC4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bio_1  -0.5327531 -0.1500983 -0.66580466  0.50034864</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bio_7   0.3338164 -0.9359166 -0.09775690 -0.05541088</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bio_12  0.5032916  0.2775767 -0.73525490 -0.35923383</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bio_15 -0.5928223 -0.1564666 -0.08091963 -0.78583200</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               PC1         PC2        PC3         PC4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bio_1  -0.5144851 -0.02302364 -0.6937433  0.50348299</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bio_7   0.4917785  0.44455767 -0.6495969 -0.37221808</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bio_12  0.4446321 -0.85270498 -0.2709904  0.04196059</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bio_15 -0.5438394 -0.27337265 -0.1526704 -0.77858711</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $variance_explained_cumsum</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       PC1       PC2       PC3       PC4 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  53.10165  74.67920  90.76246 100.00000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  52.75738  71.12228  87.38892 100.00000 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $projection_directory</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
@@ -234,23 +234,19 @@ projected raster files for each scenario.</p></li>
 <span class="r-in"><span>                          name_format <span class="op">=</span> <span class="st">"bio_"</span>, static_variables <span class="op">=</span> <span class="va">var</span><span class="op">$</span><span class="va">SoilType</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~00s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Variables successfully organized in directory:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpkL13A0/Future_raw1</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpuJTSqX/Future_raw1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Prepare projections</span></span></span>
 <span class="r-in"><span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="prepare_projection.html">prepare_projection</a></span><span class="op">(</span>variable_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bio_1"</span>, <span class="st">"bio_7"</span>, <span class="st">"bio_12"</span>,</span></span>
 <span class="r-in"><span>                                            <span class="st">"bio_15"</span>, <span class="st">"SoilType"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_dir <span class="op">=</span> <span class="va">out_dir_future</span>,</span></span>
-<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2041-2060"</span>, <span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                         future_period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2081-2100"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_pscen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ssp126"</span>, <span class="st">"ssp585"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         future_gcm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ACCESS-CM2"</span>, <span class="st">"MIROC6"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                         raster_pattern <span class="op">=</span> <span class="st">".tif*"</span><span class="op">)</span></span></span>
@@ -265,7 +261,7 @@ projected raster files for each scenario.</p></li>
 <span class="r-in"><span>                        out_dir <span class="op">=</span> <span class="va">out_dir</span>, center <span class="op">=</span> <span class="cn">TRUE</span>, scale <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">proj_pca</span><span class="op">$</span><span class="va">projection_directory</span>  <span class="co"># Directory with projected PCA-variables</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpkL13A0/PCA_projections"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpuJTSqX/PCA_projections"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

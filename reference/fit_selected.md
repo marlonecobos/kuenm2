@@ -166,28 +166,23 @@ fm <- fit_selected(calibration_results = calib_results_maxnet,
 #> Fitting replicates...
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++                                           | 12% ~01s          
   |+++++++++++++                                     | 25% ~00s          
-  |+++++++++++++++++++                               | 38% ~00s          
   |+++++++++++++++++++++++++                         | 50% ~00s          
-  |++++++++++++++++++++++++++++++++                  | 62% ~00s          
   |++++++++++++++++++++++++++++++++++++++            | 75% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++      | 88% ~00s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=01s  
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Fitting full models...
 #> 
   |                                                  | 0 % ~calculating  
-  |+++++++++++++++++++++++++                         | 50% ~00s          
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 
 # Output the fitted models
 fm
 #> fitted_models object summary
 #> ============================
-#> Species: Myrcia hatschbachii 
+#> Species: Araucaria angustifolia 
 #> Algortihm: maxnet 
-#> Number of fitted models: 2 
+#> Number of fitted models: 1 
 #> Models fitted with 4 replicates
 
 # An example with GLMs
@@ -215,7 +210,7 @@ fm_glm <- fit_selected(calibration_results = calib_results_glm,
 fm_glm
 #> fitted_models object summary
 #> ============================
-#> Species: Myrcia hatschbachii 
+#> Species: Araucaria angustifolia 
 #> Algortihm: glm 
 #> Number of fitted models: 1 
 #> Models fitted with 5 replicates

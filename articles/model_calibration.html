@@ -161,7 +161,7 @@ using the maxnet as the algorithm, and another with GLMs:</p>
 <span>                         occ <span class="op">=</span> <span class="va">occ_data</span>,</span>
 <span>                         x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span>,</span>
 <span>                         raster_variables <span class="op">=</span> <span class="va">var</span>,</span>
-<span>                         species <span class="op">=</span> <span class="st">"Myrcia hatschbachii"</span>,</span>
+<span>                         species <span class="op">=</span> <span class="st">"Araucaria angustifolia"</span>,</span>
 <span>                         categorical_variables <span class="op">=</span> <span class="st">"SoilType"</span>, </span>
 <span>                         partition_method <span class="op">=</span> <span class="st">"kfolds"</span>, </span>
 <span>                         n_partitions <span class="op">=</span> <span class="fl">4</span>,</span>
@@ -174,7 +174,7 @@ using the maxnet as the algorithm, and another with GLMs:</p>
 <span>                      occ <span class="op">=</span> <span class="va">occ_data</span>,</span>
 <span>                      x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span>,</span>
 <span>                      raster_variables <span class="op">=</span> <span class="va">var</span>,</span>
-<span>                      species <span class="op">=</span> <span class="st">"Myrcia hatschbachii"</span>,</span>
+<span>                      species <span class="op">=</span> <span class="st">"Araucaria angustifolia"</span>,</span>
 <span>                      categorical_variables <span class="op">=</span> <span class="st">"SoilType"</span>, </span>
 <span>                      partition_method <span class="op">=</span> <span class="st">"bootstrap"</span>, </span>
 <span>                      n_partitions <span class="op">=</span> <span class="fl">10</span>, </span>
@@ -272,27 +272,24 @@ below:</p>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">calibration_results</span><span class="op">$</span><span class="va">Summary</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Omission_rate_at_10.mean"</span>, </span>
 <span>                                              <span class="st">"AICc"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   ID Omission_rate_at_10.mean     AICc Is_concave</span></span>
-<span><span class="co">#&gt; 1  1                   0.0978 665.8779      FALSE</span></span>
-<span><span class="co">#&gt; 2  2                   0.0978 665.9493      FALSE</span></span>
-<span><span class="co">#&gt; 3  3                   0.0978 665.8956      FALSE</span></span>
-<span><span class="co">#&gt; 4  4                   0.1378 678.2084      FALSE</span></span>
-<span><span class="co">#&gt; 5  5                   0.1378 678.1407      FALSE</span></span>
-<span><span class="co">#&gt; 6  6                   0.1170 678.1182      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  1                   0.1038 5276.495      FALSE</span></span>
+<span><span class="co">#&gt; 2  2                   0.1216 5295.586      FALSE</span></span>
+<span><span class="co">#&gt; 3  3                   0.1013 5322.802      FALSE</span></span>
+<span><span class="co">#&gt; 4  4                   0.1216 5294.585      FALSE</span></span>
+<span><span class="co">#&gt; 5  5                   0.1114 5309.752      FALSE</span></span>
+<span><span class="co">#&gt; 6  6                   0.1114 5323.462      FALSE</span></span></code></pre></div>
 <p><br></p>
 <p>We can also examine the details of the selected models:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># See first rows of the summary of calibration results</span></span>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Formulas"</span>, <span class="st">"R_multiplier"</span>,</span>
 <span>                             <span class="st">"Omission_rate_at_10.mean"</span>, <span class="st">"AICc"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      ID</span></span>
-<span><span class="co">#&gt; 192 192</span></span>
-<span><span class="co">#&gt; 219 219</span></span>
-<span><span class="co">#&gt;                                                                                      Formulas</span></span>
-<span><span class="co">#&gt; 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt; 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt;     R_multiplier Omission_rate_at_10.mean     AICc Is_concave</span></span>
-<span><span class="co">#&gt; 192          0.1                   0.0769 608.8669      FALSE</span></span>
-<span><span class="co">#&gt; 219          0.1                   0.0962 610.0462      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   R_multiplier Omission_rate_at_10.mean     AICc Is_concave</span></span>
+<span><span class="co">#&gt; 1          0.5                   0.1038 5276.495      FALSE</span></span></code></pre></div>
 <p><br></p>
 <p>When printed, the <code>calibration_results</code> object provides a
 summary of the model selection process. This includes the total number
@@ -306,28 +303,24 @@ summary of the metrics for up to five selected models is presented.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/print.html">print</a></span><span class="op">(</span><span class="va">m_maxnet</span><span class="op">)</span></span>
 <span><span class="co">#&gt; calibration_results object summary (maxnet)</span></span>
 <span><span class="co">#&gt; =============================================================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
-<span><span class="co">#&gt; Number of candidate models: 300 </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
+<span><span class="co">#&gt; Number of candidate models: 18 </span></span>
 <span><span class="co">#&gt;   - Models removed because they failed to fit: 0 </span></span>
-<span><span class="co">#&gt;   - Models identified with concave curves: 39 </span></span>
-<span><span class="co">#&gt;   - Model with concave curves not removed </span></span>
+<span><span class="co">#&gt;   - Models identified with concave curves: 0 </span></span>
+<span><span class="co">#&gt;   - Model with concave curves removed </span></span>
 <span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 0 </span></span>
-<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 165 </span></span>
-<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 133 </span></span>
-<span><span class="co">#&gt; Selected models: 2 </span></span>
+<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 12 </span></span>
+<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 5 </span></span>
+<span><span class="co">#&gt; Selected models: 1 </span></span>
 <span><span class="co">#&gt;   - Up to 5 printed here:</span></span>
-<span><span class="co">#&gt;      ID</span></span>
-<span><span class="co">#&gt; 192 192</span></span>
-<span><span class="co">#&gt; 219 219</span></span>
-<span><span class="co">#&gt;                                                                                      Formulas</span></span>
-<span><span class="co">#&gt; 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt; 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt;     Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean</span></span>
-<span><span class="co">#&gt; 192       lq          0.1                    0                   0.0769</span></span>
-<span><span class="co">#&gt; 219       lq          0.1                    0                   0.0962</span></span>
-<span><span class="co">#&gt;         dAIC Parameters</span></span>
-<span><span class="co">#&gt; 192 0.000000          6</span></span>
-<span><span class="co">#&gt; 219 1.179293          7</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC</span></span>
+<span><span class="co">#&gt; 1      lqp          0.5                    0                   0.1038    0</span></span>
+<span><span class="co">#&gt;   Parameters</span></span>
+<span><span class="co">#&gt; 1         12</span></span></code></pre></div>
 <p><br></p>
 <p>In this example, of the 300 candidate <strong>maxnet</strong> models
 fitted, two were selected based on a significant pROC value, a low
@@ -365,20 +358,22 @@ factors are selected with this algorithm:</p>
 <code class="sourceCode R"><span><span class="va">m_glm</span></span>
 <span><span class="co">#&gt; calibration_results object summary (glm)</span></span>
 <span><span class="co">#&gt; =============================================================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
-<span><span class="co">#&gt; Number of candidate models: 122 </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
+<span><span class="co">#&gt; Number of candidate models: 12 </span></span>
 <span><span class="co">#&gt;   - Models removed because they failed to fit: 0 </span></span>
-<span><span class="co">#&gt;   - Models identified with concave curves: 18 </span></span>
-<span><span class="co">#&gt;   - Model with concave curves not removed </span></span>
-<span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 0 </span></span>
-<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 101 </span></span>
-<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 20 </span></span>
+<span><span class="co">#&gt;   - Models identified with concave curves: 5 </span></span>
+<span><span class="co">#&gt;   - Model with concave curves removed </span></span>
+<span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 6 </span></span>
+<span><span class="co">#&gt;   - Models removed with omission error &gt; 10%: 0 </span></span>
+<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 0 </span></span>
 <span><span class="co">#&gt; Selected models: 1 </span></span>
 <span><span class="co">#&gt;   - Up to 5 printed here:</span></span>
-<span><span class="co">#&gt;    ID                                                        Formulas Features</span></span>
-<span><span class="co">#&gt; 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq</span></span>
-<span><span class="co">#&gt;    pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters</span></span>
-<span><span class="co">#&gt; 85                    0                   0.0904    0          6</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                 Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)</span></span>
+<span><span class="co">#&gt;   Features pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters</span></span>
+<span><span class="co">#&gt; 1       lq                    0                   0.1088    0          8</span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level3">
@@ -404,22 +399,21 @@ responses, but the GLM selected had at least one concave response:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#Selected maxnet models</span></span>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Formulas"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      ID</span></span>
-<span><span class="co">#&gt; 192 192</span></span>
-<span><span class="co">#&gt; 219 219</span></span>
-<span><span class="co">#&gt;                                                                                      Formulas</span></span>
-<span><span class="co">#&gt; 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt; 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1</span></span>
-<span><span class="co">#&gt;     Is_concave</span></span>
-<span><span class="co">#&gt; 192      FALSE</span></span>
-<span><span class="co">#&gt; 219      FALSE</span></span>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   Is_concave</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span>
 <span></span>
 <span><span class="co">#Selected glm models</span></span>
 <span><span class="va">m_glm</span><span class="op">$</span><span class="va">selected_models</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Formulas"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    ID                                                        Formulas</span></span>
-<span><span class="co">#&gt; 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)</span></span>
-<span><span class="co">#&gt;    Is_concave</span></span>
-<span><span class="co">#&gt; 85       TRUE</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                 Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)</span></span>
+<span><span class="co">#&gt;   Is_concave</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span></code></pre></div>
 <p><br></p>
 <p>This shows that a model with concave responses could be selected if
 it has low omission rate and AIC values. To <strong>ensure that none of
@@ -492,9 +486,8 @@ models that were not pre-selected are filled with <code>NA</code>.</p>
 <span><span class="co"># See pROC values of selected models</span></span>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Mean_AUC_ratio_at_10.mean"</span>, </span>
 <span>                             <span class="st">"pval_pROC_at_10.mean"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      ID Mean_AUC_ratio_at_10.mean pval_pROC_at_10.mean</span></span>
-<span><span class="co">#&gt; 192 192                  1.497376                    0</span></span>
-<span><span class="co">#&gt; 219 219                  1.502309                    0</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID Mean_AUC_ratio_at_10.mean pval_pROC_at_10.mean</span></span>
+<span><span class="co">#&gt; 1  1                  1.334616                    0</span></span></code></pre></div>
 <p><br></p>
 <p>When pROC is not calculated for all models during calibration, the
 <code><a href="../reference/select_models.html">select_models()</a></code> function requires to set
@@ -506,13 +499,15 @@ omission rate of 5% instead 10%:</p>
 <span><span class="va">new_m_maxnet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/select_models.html">select_models</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, </span>
 <span>                              compute_proc <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                              omission_rate <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>  <span class="co"># New omission rate</span></span>
-<span><span class="co">#&gt; Selecting best among 300 models.</span></span>
+<span><span class="co">#&gt; Selecting best among 18 models.</span></span>
 <span><span class="co">#&gt; Calculating pROC...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Filtering 300 models.</span></span>
+<span><span class="co">#&gt; Filtering 18 models.</span></span>
 <span><span class="co">#&gt; Removing 0 model(s) because they failed to fit.</span></span>
-<span><span class="co">#&gt; 116 model(s) were selected with omission rate below 5%.</span></span>
-<span><span class="co">#&gt; Selecting 2 final model(s) with delta AIC &lt;2.</span></span>
+<span><span class="co">#&gt; 0 model(s) were selected with omission rate below 5%.</span></span>
+<span><span class="co">#&gt; Minimum value of omission rate (5.6%) is above the selected threshold (5%).</span></span>
+<span><span class="co">#&gt; Applying tolerance and selecting 8 models with omission rate &lt;5.58%.</span></span>
+<span><span class="co">#&gt; Selecting 1 final model(s) with delta AIC &lt;2.</span></span>
 <span><span class="co">#&gt; Validating pROC of selected models...</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; All selected models have significant pROC values.</span></span>
@@ -520,25 +515,24 @@ omission rate of 5% instead 10%:</p>
 <span><span class="fu"><a href="../reference/print.html">print</a></span><span class="op">(</span><span class="va">new_m_maxnet</span><span class="op">)</span></span>
 <span><span class="co">#&gt; calibration_results object summary (maxnet)</span></span>
 <span><span class="co">#&gt; =============================================================</span></span>
-<span><span class="co">#&gt; Species: Myrcia hatschbachii </span></span>
-<span><span class="co">#&gt; Number of candidate models: 300 </span></span>
+<span><span class="co">#&gt; Species: Araucaria angustifolia </span></span>
+<span><span class="co">#&gt; Number of candidate models: 18 </span></span>
 <span><span class="co">#&gt;   - Models removed because they failed to fit: 0 </span></span>
-<span><span class="co">#&gt;   - Models identified with concave curves: 39 </span></span>
+<span><span class="co">#&gt;   - Models identified with concave curves: 0 </span></span>
 <span><span class="co">#&gt;   - Model with concave curves not removed </span></span>
 <span><span class="co">#&gt;   - Models removed with non-significant values of pROC: 0 </span></span>
-<span><span class="co">#&gt;   - Models removed with omission error &gt; 5%: 184 </span></span>
-<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 114 </span></span>
-<span><span class="co">#&gt; Selected models: 2 </span></span>
+<span><span class="co">#&gt;   - Models removed with omission error &gt; 5%: 10 </span></span>
+<span><span class="co">#&gt;   - Models removed with delta AIC &gt; 2: 7 </span></span>
+<span><span class="co">#&gt; Selected models: 1 </span></span>
 <span><span class="co">#&gt;   - Up to 5 printed here:</span></span>
-<span><span class="co">#&gt;      ID                                                           Formulas</span></span>
-<span><span class="co">#&gt; 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1</span></span>
-<span><span class="co">#&gt; 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1</span></span>
-<span><span class="co">#&gt;     Features R_multiplier pval_pROC_at_5.mean Omission_rate_at_5.mean      dAIC</span></span>
-<span><span class="co">#&gt; 159       lq          0.1                   0                  0.0192 0.8581936</span></span>
-<span><span class="co">#&gt; 189       lq          0.1                   0                  0.0192 0.0000000</span></span>
-<span><span class="co">#&gt;     Parameters</span></span>
-<span><span class="co">#&gt; 159          4</span></span>
-<span><span class="co">#&gt; 189          6</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   Features R_multiplier pval_pROC_at_5.mean Omission_rate_at_5.mean dAIC</span></span>
+<span><span class="co">#&gt; 1      lqp          0.5                   0                  0.0633    0</span></span>
+<span><span class="co">#&gt;   Parameters</span></span>
+<span><span class="co">#&gt; 1         12</span></span></code></pre></div>
 <p><br></p>
 <p>If a <code>calibration_results</code> object is provided,
 <code><a href="../reference/select_models.html">select_models()</a></code> will return a
@@ -550,15 +544,14 @@ the maxnet algorithm:</p>
 <span>                                <span class="st">"Omission_rate_at_5.mean"</span>, </span>
 <span>                                <span class="st">"Mean_AUC_ratio_at_5.mean"</span>,</span>
 <span>                                <span class="st">"AICc"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      ID                                                           Formulas</span></span>
-<span><span class="co">#&gt; 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1</span></span>
-<span><span class="co">#&gt; 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1</span></span>
-<span><span class="co">#&gt;     R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
-<span><span class="co">#&gt; 159          0.1                  0.0192                 1.454892 622.7677</span></span>
-<span><span class="co">#&gt; 189          0.1                  0.0192                 1.467337 621.9095</span></span>
-<span><span class="co">#&gt;     Is_concave</span></span>
-<span><span class="co">#&gt; 159      FALSE</span></span>
-<span><span class="co">#&gt; 189      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
+<span><span class="co">#&gt; 1          0.5                  0.0633                 1.285975 5276.495</span></span>
+<span><span class="co">#&gt;   Is_concave</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span></code></pre></div>
 <p><br></p>
 <p>You can also provide a <code>data.frame</code> containing the
 evaluation metrics for each candidate model directly to
@@ -573,13 +566,15 @@ summaries of the model selection process.</p>
 <span>                             data <span class="op">=</span> <span class="va">d_maxnet</span>,  <span class="co"># Needed to compute pROC</span></span>
 <span>                             compute_proc <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                             omission_rate <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Selecting best among 300 models.</span></span>
+<span><span class="co">#&gt; Selecting best among 18 models.</span></span>
 <span><span class="co">#&gt; Calculating pROC...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Filtering 300 models.</span></span>
+<span><span class="co">#&gt; Filtering 18 models.</span></span>
 <span><span class="co">#&gt; Removing 0 model(s) because they failed to fit.</span></span>
-<span><span class="co">#&gt; 116 model(s) were selected with omission rate below 5%.</span></span>
-<span><span class="co">#&gt; Selecting 2 final model(s) with delta AIC &lt;2.</span></span>
+<span><span class="co">#&gt; 0 model(s) were selected with omission rate below 5%.</span></span>
+<span><span class="co">#&gt; Minimum value of omission rate (5.6%) is above the selected threshold (5%).</span></span>
+<span><span class="co">#&gt; Applying tolerance and selecting 8 models with omission rate &lt;5.58%.</span></span>
+<span><span class="co">#&gt; Selecting 1 final model(s) with delta AIC &lt;2.</span></span>
 <span><span class="co">#&gt; Validating pROC of selected models...</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; All selected models have significant pROC values.</span></span>
@@ -593,15 +588,14 @@ summaries of the model selection process.</p>
 <span>                                <span class="st">"Omission_rate_at_5.mean"</span>, </span>
 <span>                                <span class="st">"Mean_AUC_ratio_at_5.mean"</span>,</span>
 <span>                                <span class="st">"AICc"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;      ID                                                           Formulas</span></span>
-<span><span class="co">#&gt; 159 159                        ~bio_1 + bio_7 + I(bio_1^2) + I(bio_7^2) -1</span></span>
-<span><span class="co">#&gt; 189 189 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) -1</span></span>
-<span><span class="co">#&gt;     R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
-<span><span class="co">#&gt; 159          0.1                  0.0192                 1.452704 622.7677</span></span>
-<span><span class="co">#&gt; 189          0.1                  0.0192                 1.466869 621.9095</span></span>
-<span><span class="co">#&gt;     Is_concave</span></span>
-<span><span class="co">#&gt; 159      FALSE</span></span>
-<span><span class="co">#&gt; 189      FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt;   ID</span></span>
+<span><span class="co">#&gt; 1  1</span></span>
+<span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
+<span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
+<span><span class="co">#&gt;   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
+<span><span class="co">#&gt; 1          0.5                  0.0633                 1.285707 5276.495</span></span>
+<span><span class="co">#&gt;   Is_concave</span></span>
+<span><span class="co">#&gt; 1      FALSE</span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level2">
@@ -620,10 +614,10 @@ in the <code>calibration_results</code> object.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ID of models that were selected</span></span>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span></span>
-<span><span class="co">#&gt; [1] 192 219</span></span>
+<span><span class="co">#&gt; [1] 1</span></span>
 <span></span>
 <span><span class="co"># Response curves for model 192</span></span>
-<span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="fl">192</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_calibration_files/figure-html/extrap_partitions-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>In the multi-panel plot produced above, we can see the response
@@ -641,7 +635,7 @@ the data used to fit models.</li>
 for the second model selected in this example.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Response curves for model 219</span></span>
-<span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="fl">219</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_calibration_files/figure-html/extrap_partitions1-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">

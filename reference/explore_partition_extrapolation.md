@@ -121,7 +121,7 @@ sp_swd <- prepare_data(algorithm = "maxnet", occ = occ_data,
                        features = c("l", "lq"),
                        r_multiplier = 1,
                        partition_method = "kfolds")
-#> Warning: 3 rows were excluded from database because NAs were found.
+#> Warning: 5 rows were excluded from database because NAs were found.
 
 # Analysis of extrapolation risks in partitions
 res <- explore_partition_extrapolation(data = sp_swd)

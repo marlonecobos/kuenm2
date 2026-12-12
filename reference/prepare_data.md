@@ -269,14 +269,14 @@ sp_swd <- prepare_data(algorithm = "maxnet", occ = occ_data,
                        bias_effect = "direct",
                        features = c("l", "q", "p", "lq", "lqp"),
                        r_multiplier = c(0.1, 1, 2, 3, 5))
-#> Warning: 27 rows were excluded from database because NAs were found.
+#> Warning: 38 rows were excluded from database because NAs were found.
 print(sp_swd)
 #> prepared_data object summary
 #> ============================
-#> Species: Myrcia hatschbachii 
-#> Number of Records: 524 
-#>   - Presence: 51 
-#>   - Background: 473 
+#> Species: Araucaria angustifolia 
+#> Number of Records: 856 
+#>   - Presence: 394 
+#>   - Background: 462 
 #> Partition Method: kfolds 
 #>   - Number of kfolds: 4 
 #> Continuous Variables:
@@ -300,14 +300,14 @@ sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
                            n_background = 500, bias_file = bias,
                            bias_effect = "direct",
                            features = c("l", "q", "p", "lq", "lqp"))
-#> Warning: 27 rows were excluded from database because NAs were found.
+#> Warning: 38 rows were excluded from database because NAs were found.
 print(sp_swd_glm)
 #> prepared_data object summary
 #> ============================
-#> Species: Myrcia hatschbachii 
-#> Number of Records: 524 
-#>   - Presence: 51 
-#>   - Background: 473 
+#> Species: Araucaria angustifolia 
+#> Number of Records: 856 
+#>   - Presence: 394 
+#>   - Background: 462 
 #> Partition Method: kfolds 
 #>   - Number of kfolds: 4 
 #> Continuous Variables:

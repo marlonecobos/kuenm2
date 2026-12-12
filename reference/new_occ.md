@@ -1,9 +1,10 @@
 # Independent Species Occurrence
 
-A `data.frame` containing the coordinates of 82 occurrences of *Myrcia
-hatschbachii* (a tree endemic to southern Brazil). The valid occurrences
-were sourced from NeotropicTree (Oliveira-Filho, 2017) and were used as
-independent data to test the models fitted with the `occ_data`.
+A `data.frame` containing the coordinates of 229 occurrences of
+*Araucaria angustifolia* (a critically endangered species of conifer).
+The valid occurrences were sourced from NeotropicTree (Oliveira-Filho,
+2017) and were used as independent data to test the models fitted with
+the `occ_data`.
 
 ## Usage
 

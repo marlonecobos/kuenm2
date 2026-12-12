@@ -73,28 +73,24 @@ data("calib_results_maxnet", package = "kuenm2")
 calib_results_maxnet
 #> calibration_results object summary (maxnet)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 300 
+#> Species: Araucaria angustifolia 
+#> Number of candidate models: 18 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 39 
-#>   - Model with concave curves not removed 
+#>   - Models identified with concave curves: 0 
+#>   - Model with concave curves removed 
 #>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 165 
-#>   - Models removed with delta AIC > 2: 133 
-#> Selected models: 2 
+#>   - Models removed with omission error > 10%: 12 
+#>   - Models removed with delta AIC > 2: 5 
+#> Selected models: 1 
 #>   - Up to 5 printed here:
-#>      ID
-#> 192 192
-#> 219 219
-#>                                                                                      Formulas
-#> 192                        ~bio_1 + bio_7 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_15^2) -1
-#> 219 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) -1
-#>     Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean
-#> 192       lq          0.1                    0                   0.0769
-#> 219       lq          0.1                    0                   0.0962
-#>         dAIC Parameters
-#> 192 0.000000          6
-#> 219 1.179293          7
+#>   ID
+#> 1  1
+#>                                                                                                                                                                              Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
+#>   Features R_multiplier pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC
+#> 1      lqp          0.5                    0                   0.1038    0
+#>   Parameters
+#> 1         12
 ```
 
   
@@ -113,20 +109,22 @@ data("calib_results_glm", package = "kuenm2")
 calib_results_glm
 #> calibration_results object summary (glm)
 #> =============================================================
-#> Species: Myrcia hatschbachii 
-#> Number of candidate models: 122 
+#> Species: Araucaria angustifolia 
+#> Number of candidate models: 12 
 #>   - Models removed because they failed to fit: 0 
-#>   - Models identified with concave curves: 18 
-#>   - Model with concave curves not removed 
-#>   - Models removed with non-significant values of pROC: 0 
-#>   - Models removed with omission error > 10%: 101 
-#>   - Models removed with delta AIC > 2: 20 
+#>   - Models identified with concave curves: 5 
+#>   - Model with concave curves removed 
+#>   - Models removed with non-significant values of pROC: 6 
+#>   - Models removed with omission error > 10%: 0 
+#>   - Models removed with delta AIC > 2: 0 
 #> Selected models: 1 
 #>   - Up to 5 printed here:
-#>    ID                                                        Formulas Features
-#> 85 85 ~bio_1 + bio_7 + bio_12 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2)       lq
-#>    pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters
-#> 85                    0                   0.0904    0          6
+#>   ID
+#> 1  1
+#>                                                                                 Formulas
+#> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2)
+#>   Features pval_pROC_at_10.mean Omission_rate_at_10.mean dAIC Parameters
+#> 1       lq                    0                   0.1088    0          8
 ```
 
   
@@ -169,18 +167,17 @@ subsequent steps.
 You can explore the contents of the `fitted_models` object by indexing
 its elements. For example, the fitted `maxnet` (or `glm`) model objects
 are stored within the `Models` element. Note that `Models` is a nested
-list: for each selected model (in this case, models 192 and 219), it
-includes both the replicates (if fitted with replicates) and the full
-model.
+list: for each selected model (in this case, only Model_1), it includes
+both the replicates (if fitted with replicates) and the full model.
 
 ``` r
 
 # See names of selected models
 names(fm$Models)
-#> [1] "Model_192" "Model_219"
+#> [1] "Model_1"
 
-# See models inside Model 192
-names(fm$Models$Model_192)
+# See models inside Model 
+names(fm$Models[[names(fm$Models)]])
 #> [1] "Replicate_1" "Replicate_2" "Replicate_3" "Replicate_4" "Full_model"
 ```
 
@@ -215,28 +212,20 @@ selected models (when more than one model is selected):
 ``` r
 
 fm$thresholds
-#> $Model_192
-#> $Model_192$mean
-#> [1] 0.2449115
+#> $Model_1
+#> $Model_1$mean
+#> [1] 0.3384239
 #> 
-#> $Model_192$median
-#> [1] 0.266498
-#> 
-#> 
-#> $Model_219
-#> $Model_219$mean
-#> [1] 0.260294
-#> 
-#> $Model_219$median
-#> [1] 0.2695625
+#> $Model_1$median
+#> [1] 0.3355752
 #> 
 #> 
 #> $consensus
 #> $consensus$mean
-#> [1] 0.2526028
+#> [1] 0.3384239
 #> 
 #> $consensus$median
-#> [1] 0.2674515
+#> [1] 0.3355752
 #> 
 #> 
 #> $type
@@ -297,8 +286,8 @@ variable response curves for the full model.
 
 ``` r
 
-# All response curves for model 219
-all_response_curves(fm, modelID = "Model_219")
+# All response curves for model 1
+all_response_curves(fm, modelID = "Model_1")
 ```
 
 ![](model_exploration_files/figure-html/all%20var%20resps2-1.png)
@@ -311,8 +300,8 @@ multiple-line approaches can be used to show variability.
 
 ``` r
 
-# All response curves for model 219 (GAM for variability)
-all_response_curves(fm, modelID = "Model_219", show_variability = TRUE)
+# All response curves for model 1 (GAM for variability)
+all_response_curves(fm, modelID = "Model_1", show_variability = TRUE)
 ```
 
 ![](model_exploration_files/figure-html/all%20var%20resps3-1.png)
@@ -320,8 +309,8 @@ all_response_curves(fm, modelID = "Model_219", show_variability = TRUE)
 ``` r
 
 
-# All response curves for model 219 (each curve is a replicate)
-all_response_curves(fm, modelID = "Model_219", show_variability = TRUE, 
+# All response curves for model 1 (each curve is a replicate)
+all_response_curves(fm, modelID = "Model_1", show_variability = TRUE, 
                     show_lines = TRUE)
 ```
 
@@ -341,13 +330,12 @@ examining the coefficients of the full models:
 
 # Get variables with non-zero coefficients in the models
 fm$Models[[1]]$Full_model$betas  # From the first model selected
-#>        bio_1        bio_7       bio_15   I(bio_1^2)   I(bio_7^2)  I(bio_15^2) 
-#> 11.572321659  0.215970079  0.369077970 -0.356605446 -0.020306099 -0.006200151
-fm$Models[[2]]$Full_model$betas  # From the second model selected
-#>         bio_1        bio_12        bio_15    I(bio_1^2)    I(bio_7^2) 
-#>  1.178814e+01  1.638570e-02  3.406100e-01 -3.625405e-01 -1.440450e-02 
-#>   I(bio_12^2)   I(bio_15^2) 
-#> -5.261860e-06 -5.623987e-03
+#>         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) 
+#>  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 
+#>   I(bio_15^2)   bio_1:bio_7  bio_1:bio_12  bio_1:bio_15  bio_7:bio_12 
+#> -4.282078e-04  6.829190e-03  2.262417e-04 -3.288988e-03  1.516429e-04 
+#>  bio_7:bio_15 bio_12:bio_15 
+#>  3.206273e-04 -2.828878e-05
 ```
 
   
@@ -378,14 +366,14 @@ generate the response curves:
 ``` r
 
 par(mfrow = c(2, 2), mar = c(4, 4, 2.5, 0.5))  # Set grid of plot
-response_curve(models = fm, variable = "bio_1", modelID = "Model_192", 
-               main = "Model_192", las = 1)
-response_curve(models = fm, variable = "bio_1", modelID = "Model_219", 
-               main = "Model_219", ylab = "", las = 1)
-response_curve(models = fm, variable = "bio_7", modelID = "Model_192", 
-               main = "Model_192", las = 1)
-response_curve(models = fm, variable = "bio_7", modelID = "Model_219", 
-               main = "Model_219", ylab = "", las = 1)
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               main = "Model_1", las = 1)
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               main = "Model_", ylab = "", las = 1)
+response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
+               main = "Model_1", las = 1)
+response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
+               main = "Model_1", ylab = "", las = 1)
 ```
 
 ![](model_exploration_files/figure-html/response%20ID-1.png)
@@ -485,20 +473,17 @@ an example below:
 
 # First, let's check the terms in the models fitted
 ## Model 192
-fm$Models$Model_192$Full_model$betas
-#>        bio_1        bio_7       bio_15   I(bio_1^2)   I(bio_7^2)  I(bio_15^2) 
-#> 11.572321659  0.215970079  0.369077970 -0.356605446 -0.020306099 -0.006200151
-
-## Model 219
-fm$Models$Model_219$Full_model$betas
-#>         bio_1        bio_12        bio_15    I(bio_1^2)    I(bio_7^2) 
-#>  1.178814e+01  1.638570e-02  3.406100e-01 -3.625405e-01 -1.440450e-02 
-#>   I(bio_12^2)   I(bio_15^2) 
-#> -5.261860e-06 -5.623987e-03
+fm$Models$Model_1$Full_model$betas
+#>         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) 
+#>  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 
+#>   I(bio_15^2)   bio_1:bio_7  bio_1:bio_12  bio_1:bio_15  bio_7:bio_12 
+#> -4.282078e-04  6.829190e-03  2.262417e-04 -3.288988e-03  1.516429e-04 
+#>  bio_7:bio_15 bio_12:bio_15 
+#>  3.206273e-04 -2.828878e-05
 
 # Example of a bivariate response plot 
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15", 
-                   modelID = "Model_192")
+                   modelID = "Model_1")
 ```
 
 ![](model_exploration_files/figure-html/bivariate-1.png)
@@ -517,24 +502,15 @@ par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))
 
 # Bivariate response model 192 
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15", 
-                   modelID = "Model_192", add_bar = FALSE, main = "Model 192")
+                   modelID = "Model_1", add_bar = FALSE, main = "Model 1")
 
 # Bivariate response model 219 
-bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15", 
-                   modelID = "Model_219", add_bar = FALSE, main = "Model 219", 
+bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12", 
+                   modelID = "Model_1", add_bar = FALSE, main = "Model 1", 
                    ylab = "")
 ```
 
 ![](model_exploration_files/figure-html/bivariate1-1.png)
-
-  
-
-These two models look very similar, the only noticeable difference is
-that suitability values above the threshold extend farther on variable
-bio_15 for model 219. More noticeable effects can be seen in bivariate
-representations when fitted models include or not product terms.
-However, as in this example, even a small variation on the number or
-type of terms included in a model can change how predictions look like.
 
   
 
@@ -578,24 +554,18 @@ an additional column identifies each model.
 ``` r
 
 imp
-#>   predictor contribution    Models
-#> 1     bio_1  0.567815429 Model_192
-#> 2    bio_15  0.219231619 Model_192
-#> 3     bio_7  0.212952953 Model_192
-#> 4     bio_1  0.721574882 Model_219
-#> 5    bio_15  0.248819713 Model_219
-#> 6    bio_12  0.025950948 Model_219
-#> 7     bio_7  0.003654457 Model_219
+#>   predictor contribution  Models
+#> 1     bio_1   0.77170109 Model_1
+#> 2    bio_15   0.10007434 Model_1
+#> 3    bio_12   0.09453927 Model_1
+#> 4     bio_7   0.03368530 Model_1
 ```
 
   
 
 We can visualize variable importance using the
 [`plot_importance()`](https://marlonecobos.github.io/kuenm2/reference/plot_importance.md)
-function. When the `fitted_models` object contains more than one
-selected model, contributions are displayed as a boxplot, along with the
-mean contribution, and the number (N) of fitted models with that
-predictor.
+function.
 
 ``` r
 
@@ -606,20 +576,9 @@ plot_importance(imp)
 
   
 
-If variable importance is computed for a single model, the plot displays
-a bars instead of boxes:
-
-``` r
-
-# Calculate variable importance for a specific selected Model
-imp_192 <- variable_importance(models = fm, modelID = "Model_192", 
-                               progress_bar = FALSE)
-
-# Plot variable contribution for model 192
-plot_importance(imp_192, main = "Variable importance: Model 192")
-```
-
-![](model_exploration_files/figure-html/one%20model%20importance-1.png)
+When the `fitted_models` object contains more than one selected model,
+contributions are displayed as a boxplot, along with the mean
+contribution, and the number (N) of fitted models with that predictor.
 
   
 
@@ -634,26 +593,23 @@ keep distinct terms of the same variable) set `by_terms = TRUE`:
 imp_terms <- variable_importance(models = fm, by_terms = TRUE, 
                                  progress_bar = FALSE)
 #> 
-#> Calculating variable contribution for model 1 of 2
-#> 
-#> Calculating variable contribution for model 2 of 2
+#> Calculating variable contribution for model 1 of 1
 
 # Check results
 imp_terms
-#>      predictor contribution    Models
-#> 1   I(bio_1^2)  0.330546900 Model_192
-#> 2        bio_1  0.295001412 Model_192
-#> 3       bio_15  0.209668355 Model_192
-#> 4  I(bio_15^2)  0.156926301 Model_192
-#> 5   I(bio_7^2)  0.006279520 Model_192
-#> 6        bio_7  0.001577512 Model_192
-#> 7   I(bio_1^2)  0.368476226 Model_219
-#> 8        bio_1  0.332782286 Model_219
-#> 9       bio_15  0.155708606 Model_219
-#> 10 I(bio_15^2)  0.095186390 Model_219
-#> 11 I(bio_12^2)  0.022722557 Model_219
-#> 12      bio_12  0.021793617 Model_219
-#> 13  I(bio_7^2)  0.003330318 Model_219
+#>        predictor contribution  Models
+#> 1     I(bio_1^2) 0.2194278394 Model_1
+#> 2    I(bio_15^2) 0.1613321359 Model_1
+#> 3    I(bio_12^2) 0.1541440367 Model_1
+#> 4         bio_15 0.1160728077 Model_1
+#> 5  bio_12:bio_15 0.0745054566 Model_1
+#> 6   bio_1:bio_15 0.0733761976 Model_1
+#> 7   bio_1:bio_12 0.0712952614 Model_1
+#> 8   bio_7:bio_12 0.0653847525 Model_1
+#> 9     I(bio_7^2) 0.0359093004 Model_1
+#> 10         bio_1 0.0250984861 Model_1
+#> 11  bio_7:bio_15 0.0027863905 Model_1
+#> 12   bio_1:bio_7 0.0006673352 Model_1
 
 # Plot variable contribution for model 192
 par(cex = 0.7, mar = c(3, 4, 2.5, 0.5))  # Set grid of plot
@@ -682,8 +638,8 @@ the mobility oriented-parity metric (MOP; [Cobos et
 al. 2024](https://biogeography.pensoft.net/article/132916/)).
 
 Let’s use the `new_occ` as an example of independent data (provided in
-the package). This dataset contains coordinates of *Myrcia hatschbachii*
-sourced from NeotropicTree ([Oliveira-Filho,
+the package). This dataset contains coordinates of *Araucaria
+angustifolia* sourced from NeotropicTree ([Oliveira-Filho,
 2017](http://www.neotroptree.info/)), and they were not part of the data
 used to fit the models.
 
@@ -694,11 +650,10 @@ data("new_occ", package = "kuenm2")
 
 # See data structure
 str(new_occ)
-#> Classes 'data.table' and 'data.frame':   82 obs. of  3 variables:
-#>  $ species: chr  "Myrcia hatschbachii" "Myrcia hatschbachii" "Myrcia hatschbachii" "Myrcia hatschbachii" ...
-#>  $ x      : num  -48.3 -49.1 -49.9 -49.4 -49.9 ...
-#>  $ y      : num  -25.2 -25 -24.5 -24.5 -24.8 ...
-#>  - attr(*, ".internal.selfref")=<pointer: (nil)>
+#> 'data.frame':    229 obs. of  3 variables:
+#>  $ species: chr  "Araucaria angustifolia" "Araucaria angustifolia" "Araucaria angustifolia" "Araucaria angustifolia" ...
+#>  $ x      : num  -41.7 -43.5 -44.5 -45.4 -43.9 ...
+#>  $ y      : num  -20.5 -20.4 -22.2 -22.5 -21.7 ...
 ```
 
   
@@ -720,15 +675,15 @@ new_data <- extract_occurrence_variables(occ = new_occ, x = "x", y = "y",
 
 # See data structure
 str(new_data)
-#> 'data.frame':    82 obs. of  8 variables:
+#> 'data.frame':    229 obs. of  8 variables:
 #>  $ pr_bg   : num  1 1 1 1 1 1 1 1 1 1 ...
-#>  $ x       : num  -48.3 -49.1 -49.9 -49.4 -49.9 ...
-#>  $ y       : num  -25.2 -25 -24.5 -24.5 -24.8 ...
-#>  $ bio_1   : num  20.2 18 16.6 17.8 16.7 ...
-#>  $ bio_7   : num  16.7 18.2 19.9 19.4 20.1 ...
-#>  $ bio_12  : num  2015 1456 1526 1414 1578 ...
-#>  $ bio_15  : num  43.8 33.7 29.1 32.2 26.5 ...
-#>  $ SoilType: num  6 6 6 6 6 10 10 10 10 10 ...
+#>  $ x       : num  -41.7 -43.5 -44.5 -45.4 -43.9 ...
+#>  $ y       : num  -20.5 -20.4 -22.2 -22.5 -21.7 ...
+#>  $ bio_1   : num  15.6 19 15.6 15.7 18.3 ...
+#>  $ bio_7   : num  18.5 18.2 20.1 21.8 17.4 ...
+#>  $ bio_12  : num  1402 1446 1749 1697 1505 ...
+#>  $ bio_15  : num  65.6 80.3 74.5 69.4 77.8 ...
+#>  $ SoilType: num  10 10 6 10 6 10 10 10 6 6 ...
 ```
 
   
@@ -746,8 +701,8 @@ fake_data <- data.frame("pr_bg" = c(1, 1, 1),
                         "x" = c(NA, NA, NA),
                         "y" = c(NA, NA, NA),
                         "bio_1" = c(10, 15, 23),
-                        "bio_7" = c(12, 16, 20),
-                        "bio_12" = c(2300, 2000, 1000),
+                        "bio_7" = c(8, 16, 20),
+                        "bio_12" = c(2300, 3000, 1000),
                         "bio_15" = c(30, 40, 50),
                         "SoilType" = c(1, 1, 1))
 
@@ -788,20 +743,18 @@ The output is a list with three elements:
 
 res_ind$evaluation
 #>               Model consensus Omission_rate_at_10 Mean_AUC_ratio pval_pROC
-#> 1         Model_192    median           0.3764706       1.171702         0
-#> 2         Model_192      mean           0.3647059       1.170694         0
-#> 3         Model_219    median           0.3764706       1.143630         0
-#> 4         Model_219      mean           0.3882353       1.146110         0
-#> 5 General_consensus    median           0.3882353       1.163761         0
-#> 6 General_consensus      mean           0.3764706       1.157164         0
+#> 1           Model_1    median          0.04310345       1.446865         0
+#> 2           Model_1      mean          0.04310345       1.450278         0
+#> 3 General_consensus    median          0.04310345       1.447025         0
+#> 4 General_consensus      mean          0.04310345       1.449296         0
 ```
 
   
 
-All selected models have significant pROC values, but show higher
-omission rates than expected based on the 10% omission threshold used
-for calibration (~35% of the independent records are predicted as
-unsuitable) .
+All selected models have significant pROC values and show lower omission
+rates than expected based on the 10% omission threshold used for
+calibration (~4% of the independent records are predicted as unsuitable)
+.
 
 For each records, the following MOP results are provided:
 
@@ -820,15 +773,15 @@ For each records, the following MOP results are provided:
 ``` r
 
 # Show the mop results for the last 5 independent records
-res_ind$predictions$continuous[81:85 , c("mop_distance", "inside_range", 
+res_ind$predictions$continuous[228:232 , c("mop_distance", "inside_range", 
                                          "n_var_out", "towards_low", 
                                          "towards_high")]
-#>    mop_distance inside_range n_var_out  towards_low towards_high
-#> 81     7.753558         TRUE         0         <NA>         <NA>
-#> 82     6.622770         TRUE         0         <NA>         <NA>
-#> 83   157.782905        FALSE         3 bio_1, bio_7       bio_12
-#> 84    21.045482         TRUE         0         <NA>         <NA>
-#> 85   183.905420        FALSE         2       bio_12        bio_1
+#>     mop_distance inside_range n_var_out  towards_low towards_high
+#> 228    12.454212         TRUE         0         <NA>         <NA>
+#> 229     9.062323         TRUE         0         <NA>         <NA>
+#> 230   100.071227        FALSE         3 bio_1, bio_7         <NA>
+#> 231   573.163903        FALSE         2         <NA>       bio_12
+#> 232    30.309861        FALSE         1         <NA>         <NA>
 ```
 
   
@@ -836,9 +789,8 @@ res_ind$predictions$continuous[81:85 , c("mop_distance", "inside_range",
 Note that two of the three fake records we added to `new_data` have
 non-analogous environmental conditions. One of them falls in a location
 where *bio_7* and *bio_1* have values lower than the minimum observed in
-the model fitting data, whereas *bio_12* has a value higher than the
-maximum. Another record is in a location where *bio_12* is below the
-model fitting range, and *bio_1* exceeds the upper limit.
+the model fitting data. Another record is in a location where *bio_12*
+is above the model fitting range.
 
   
 
@@ -850,34 +802,34 @@ consensus:
 
 # Show the continuous predictions for the last 5 independent records
 # Round to two decimal places
-round(res_ind$predictions$continuous[81:85, 1:6], 2)
-#>    Model_192.median Model_192.mean Model_219.median Model_219.mean
-#> 81             0.48           0.49             0.51           0.52
-#> 82             0.44           0.44             0.42           0.45
-#> 83             0.00           0.00             0.00           0.00
-#> 84             0.96           0.95             0.78           0.76
-#> 85             0.00           0.00             0.00           0.00
-#>    General_consensus.median General_consensus.mean
-#> 81                     0.50                   0.50
-#> 82                     0.44                   0.44
-#> 83                     0.00                   0.00
-#> 84                     0.94                   0.85
-#> 85                     0.00                   0.00
+round(res_ind$predictions$continuous[228:232, 1:6], 2)
+#>     Model_1.median Model_1.mean General_consensus.median General_consensus.mean
+#> 228           0.63         0.63                     0.63                   0.63
+#> 229           0.64         0.65                     0.64                   0.65
+#> 230           0.21         0.25                     0.21                   0.25
+#> 231           0.22         0.19                     0.22                   0.19
+#> 232           0.02         0.02                     0.02                   0.02
+#>     mop_distance inside_range
+#> 228        12.45            1
+#> 229         9.06            1
+#> 230       100.07            0
+#> 231       573.16            0
+#> 232        30.31            0
 
 # Show the binary predictions for the last 5 independent records
-res_ind$predictions$binary[81:85, 1:6]
-#>    Model_192.mean Model_192.median Model_219.mean Model_219.median
-#> 81              1                1              1                1
-#> 82              1                1              1                1
-#> 83              0                0              0                0
-#> 84              1                1              1                1
-#> 85              0                0              0                0
-#>    General_consensus.mean General_consensus.median
-#> 81                      1                        1
-#> 82                      1                        1
-#> 83                      0                        0
-#> 84                      1                        1
-#> 85                      0                        0
+res_ind$predictions$binary[228:232, 1:6]
+#>     Model_1.mean Model_1.median General_consensus.mean General_consensus.median
+#> 228            1              1                      1                        1
+#> 229            1              1                      1                        1
+#> 230            0              0                      0                        0
+#> 231            0              0                      0                        0
+#> 232            0              0                      0                        0
+#>     mop_distance inside_range
+#> 228    12.454212         TRUE
+#> 229     9.062323         TRUE
+#> 230   100.071227        FALSE
+#> 231   573.163903        FALSE
+#> 232    30.309861        FALSE
 ```
 
   
