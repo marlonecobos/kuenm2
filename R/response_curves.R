@@ -736,7 +736,7 @@ response <- function(model, data, variable, type = "cloglog", n = 100,
   m$predicted <- if (inherits(model, "glmnet")) {
     predict.glmnet_mx(model, m, type = type)
   } else if (inherits(model, "glm")) {
-    predict.glm(model, newdata = m, type = "response")
+    predict_glm_mx(model, newdata = m, type = type)
   }
 
   return(m[, c(variable, "predicted")])

@@ -44,7 +44,7 @@
 #'
 #' @export
 #'
-#' @importFrom stats predict coef
+#' @importFrom stats coef
 #' @importFrom graphics filled.contour par title rect axis mtext abline plot.new
 #' @importFrom graphics plot.window par
 #' @importFrom terra minmax
@@ -235,7 +235,7 @@ bivariate_response <- function(models,
   predicted <- if (inherits(model, "glmnet")) {
     predict.glmnet_mx(model, m, type = "cloglog")
   } else {
-    predict(model, newdata = m, type = "response")
+    predict_glm_mx(model, newdata = m, type = "cloglog")
   }
 
   # Threshold calculation
@@ -244,7 +244,8 @@ bivariate_response <- function(models,
   p_occ <- if (inherits(model, "glmnet")) {
     predict.glmnet_mx(model, models$calibration_data[pres, -1], type = "cloglog")
   } else {
-    predict(model, newdata = models$calibration_data[pres, -1], type = "response")
+    predict_glm_mx(model, newdata = models$calibration_data[pres, -1],
+                   type = "cloglog")
   }
 
   thres <- calc_thr(occ_suitability = p_occ, thr = models$omission_rate / 100)
