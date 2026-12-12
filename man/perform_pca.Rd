@@ -120,7 +120,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
 pr <- prepare_projection(variable_names = c("bio_1", "bio_7", "bio_12",
                                             "bio_15", "SoilType"),
                          future_dir = out_dir_future,
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = c("2081-2100"),
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"),
                          raster_pattern = ".tif*")

@@ -59,11 +59,14 @@ imp_maxnet <- variable_importance(models = fitted_model_maxnet)
 plot_importance(imp_maxnet)
 
 # Example with glm
-# Import example of fitted_models (output of fit_selected())
-data(fitted_model_glm, package = "kuenm2")
+data(calib_results_glm, package = "kuenm2")
+
+# Fit models
+fm_glm <- fit_selected(calibration_results = calib_results_glm,
+                       n_replicates = 4)
 
 # Variable importance
-imp_glm <- variable_importance(models = fitted_model_glm)
+imp_glm <- variable_importance(models = fm_glm)
 
 # Plot
 plot_importance(imp_glm)

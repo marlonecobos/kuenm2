@@ -11,8 +11,9 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  fig.width = 7,
-  fig.height = 6
+  fig.width = 6.5, 
+  fig.height = 4.2, 
+  dpi = 70
 )
 ```
 
@@ -77,12 +78,15 @@ fitted_model_maxnet
 
 <br> 
 
-To compare the results, let's import a `fitted_models` object generated using the GLM algorithm:
+To compare the results, let's obtain a `fitted_models` object generated using the GLM algorithm:
 
 ```{r import glm calib, warning=FALSE}
-# Import fitted_model_glm
-data("fitted_model_glm", package = "kuenm2")
+# Get calib_results_glm
+data(calib_results_glm, package = "kuenm2")
 
+# Fit models
+fitted_model_glm <- fit_selected(calibration_results = calib_results_glm,
+                                 n_replicates = 4)
 # Print fitted models
 fitted_model_glm
 ```
@@ -150,11 +154,11 @@ terra::plot(p_maxnet$General_consensus)
 We can also plot the results for each replicate and the consensus for each model:
 
 ```{r plot models maxnet}
-# Predictions for each replicate from model 192
-terra::plot(p_maxnet$Model_192$Replicates)
+# Predictions for each replicate from model 1
+terra::plot(p_maxnet$Model_1$Replicates)
 
-# Consensus across each replicate from model 192
-terra::plot(p_maxnet$Model_192$Model_consensus)
+# Consensus across each replicate from model 1
+terra::plot(p_maxnet$Model_1$Model_consensus)
 ```
 
 <br>
@@ -172,7 +176,7 @@ names(p_glm)
 # Compare general consensus (mean) between maxnet and glm
 par(mfrow = c(1, 2))  # Set grid to plot
 terra::plot(p_maxnet$General_consensus$mean, main = "Maxnet")
-terra::plot(p_glm$General_consensus, main = "GLM")
+terra::plot(p_glm$General_consensus$mean, main = "GLM")
 
 ```
 
@@ -202,11 +206,11 @@ p_df <- predict_selected(models = fitted_model_maxnet,
 Now, instead of `SpatRaster` objects, the function returns `data.frame` objects with the predictions:
 
 ```{r predict df results}
-# Results by replicate of the model 192
-head(p_df$Model_192$Replicates)
+# Results by replicate of the model 1
+head(p_df$Model_1$Replicates)
 
-# Consensus across replicates of the model 192
-head(p_df$Model_192$Model_consensus)
+# Consensus across replicates of the model 1
+head(p_df$Model_1$Model_consensus)
 
 # General consensus across all replicates of all models
 head(p_df$General_consensus)
@@ -294,41 +298,54 @@ terra::plot(p_raw$General_consensus$mean, main = "Raw", zlim = c(0, 1))
 
 ## Clamping variables
 
-By default, predictions are performed with free extrapolation (`extrapolation_type = "E"`). This can be problematic when the peak of suitability occurs at the extremes of a variable's range. For example, let's examine the response curve of the Maxnet model for `bio_7` (Temperature Annual Range):
+By default, predictions are performed with free extrapolation (`extrapolation_type = "E"`). This can be problematic when the peak of suitability occurs at the extremes of a variable's range. For example, let's examine the response curve of the Maxnet model for `bio_1` (Annual Mean Temperature):
 
 ```{r response bio_7}
-response_curve(models = fitted_model_maxnet, variable = "bio_7", 
+response_curve(models = fitted_model_maxnet, variable = "bio_1", 
                extrapolation_factor = 1)
 ```
 
 <br> 
 
-Note that higher suitability occurs at low values of the temperature range. However, the lower limit of the calibration data used to fit the models (dashed line) is at 15.7ºC. The premise that suitability will increase and stabilize at lower values of `bio_7` is an extrapolation of the model (the area to the left of the dashed line). It's possible that suitability decreases at extremely low values, but training data is insufficient for the model to predict this.
+Note that higher suitability occurs at low values of the temperature range. However, the lower limit of the calibration data used to fit the models (dashed line) is at 13.1ºC. The assumption that suitability will remain stable and then decrease at lower values of `bio_1` is based on model extrapolation (the area to the left of the dashed line). Suitability may decrease only at extremely low values, but the training data are insufficient for the model to reliably predict this pattern.
 
-One way to address this is by clamping the variables. This means that all prediction values outside the training range (both below the lower value and above the upper value) are set to the prediction values found at the limits of the range. For example, in the calibration data for the Maxnet models, the lower and upper limits for `bio_7` are 15.7ºC and 23.3ºC, respectively:
+One way to address this is by clamping the variables. This means that all prediction values outside the training range (both below the lower value and above the upper value) are set to the prediction values found at the limits of the range. For example, in the calibration data for the Maxnet models, the lower and upper limits for `bio_1` are 13.1ºC and 25.5ºC, respectively:
 
 ```{r check lower and upper limits}
-range(fitted_model_maxnet$calibration_data$bio_7)
+range(fitted_model_maxnet$calibration_data$bio_1)
 ```
 
 <br> 
 
-To observe the effect of clamping this variable, let's create a hypothetical scenario where `bio_7` has very low values:
+To observe the effect of clamping this variable, let's create a hypothetical scenario where `bio_1` has very low values:
 
 ```{r create scenario, fig.width = 7, fig.height = 4}
-# From bio_7, reduce values
-new_bio7 <- var$bio_7 - 3
+# From bio_1, reduce values
+new_bio1 <- var$bio_1 - 5
 
 # Create new scenario
 new_var <- var
 
-# Replace bio_7 with new_bio7 in this scenario
-new_var$bio_7 <- new_bio7
+# Replace bio_1 with new_bio7 in this scenario
+new_var$bio_1 <- new_bio1
 
 # Plot the differences
 par(mfrow = c(1, 2))
-terra::plot(var$bio_7, main = "Original bio_7", range = c(5, 25))
-terra::plot(new_var$bio_7, main = "New bio_7", range = c(5, 25))
+brks <- seq(8, 26, by = 2)
+
+terra::plot(
+  var$bio_1,
+  main = "Original bio_1",
+  type = "interval",
+  breaks = brks
+)
+
+terra::plot(
+  new_var$bio_1,
+  main = "New bio_1",
+  type = "interval",
+  breaks = brks
+)
 ```
 
 <br> 
@@ -360,12 +377,12 @@ terra::plot(p_free_extrapolation$General_consensus$mean,
 terra::plot(p_clamping$General_consensus$mean, main = "Clamping",
              zlim = c(0, 1))
 terra::plot(p_difference, main = "Difference")
-terra::plot(new_bio7, main = "Hypothetical bio_7", type = "interval")
+terra::plot(new_bio1, main = "Hypothetical bio_1", type = "interval")
 ```
 
 <br> 
 
-Note that when we clamp the variables, regions with extremely low values of (the hypothetical) `bio_7` exhibit lower predicted suitability values compared to when free extrapolation is allowed.
+Note that when we clamp the variables, regions with extremely low values of (the hypothetical) `bio_1` exhibit lower predicted suitability values compared to when free extrapolation is allowed.
 
 By default, when `extrapolation_type = "EC"` is set, all variables are clamped. You can specify which variables to clamp using the `var_to_restrict` argument.
 
@@ -390,12 +407,12 @@ terra::plot(p_clamping$General_consensus$mean, main = "Clamping",
             zlim = c(0, 1))
 terra::plot(p_no_extrapolation$General_consensus$mean, main = "No extrapolation",
             zlim = c(0, 1))
-terra::plot(new_bio7, main = "Hypothetical bio_7", type = "interval")
+terra::plot(new_bio1, main = "Hypothetical bio_1", type = "interval")
 ```
 
 <br> 
 
-In this example, a large portion of the predicted area shows zero suitability. This is because, in this hypothetical scenario, much of the region has `bio_7` values lower than those in the training data, which has a minimum of 15ºC. Suitability values greater than zero are only in areas where `bio_7` falls within the training range.
+In this example, a large portion of the predicted area shows zero suitability. This is because, in this hypothetical scenario, much of the region has temperature (bio_1) values lower than those in the training data, which has a minimum of 13.1ºC. Suitability values greater than zero are only in areas where `bio_1` falls within the training range.
 
 By default, when `extrapolation_type = "NE"` is set, all variables are considered for this process. You can specify a subset of variables to be considered for extrapolation using the `var_to_restrict` argument.
 
@@ -441,7 +458,7 @@ thr_mean_glm <- fitted_model_glm$thresholds$consensus$mean  # glm
 
 # Binarize models
 mean_maxnet_bin <- (p_maxnet$General_consensus$mean >= thr_mean_maxnet) * 1
-mean_glm_bin <- (p_glm$General_consensus >= thr_mean_glm) * 1
+mean_glm_bin <- (p_glm$General_consensus$mean >= thr_mean_glm) * 1
 
 # Compare results
 par(mfrow = c(1, 2))  # Set grid to plot
@@ -495,9 +512,6 @@ As an example, we will project the fitted model to a **single GCM** representing
 future_var <- terra::rast(system.file("extdata",
                                       "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif",
                                       package = "kuenm2"))
-
-# Plot future layers
-terra::plot(future_var)
 ```
 
 <br> 

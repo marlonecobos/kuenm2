@@ -1,14 +1,15 @@
 AICc
 Alkishe
+Araucaria
 BCC
 Binarize
 Binarized
 Bioclimatic
+Biogeography
 CCSM
 CGCM
 CHELSA
 CMD
-CNRM
 CSM
 ChatGPT
 Cloglog
@@ -31,7 +32,6 @@ Gerais
 Giraldo
 Hastie
 Hotspot
-IPSL
 Kass
 Kawano
 LGM
@@ -80,8 +80,10 @@ Velazco
 Weverton
 WorldClim
 Yoshiyuki
+Zwiener
 addsamplestobackground
 al
+angustifolia
 arbórea
 banco
 bg
@@ -117,6 +119,7 @@ glm
 glmnet
 glms
 grey
+grinnell
 groundcover
 hatschbachii
 holocene

@@ -65,17 +65,24 @@ prediction response based on two variables.
 # Import example of fitted_models (output of fit_selected())
 data(fitted_model_maxnet, package = "kuenm2")
 
+# Get model ID
+model_id <- names(fitted_model_maxnet$Models)[1]
+
 # Response curve (notice response affected by covariance)
-bivariate_response(models = fitted_model_maxnet, modelID = "Model_219",
+bivariate_response(models = fitted_model_maxnet, modelID = model_id,
                    variable1 = "bio_1", variable2 = "bio_12")
 
 # Example with glm
-# Import example of fitted_models (output of fit_selected())
-data(fitted_model_glm, package = "kuenm2")
+data(calib_results_glm, package = "kuenm2")
 
+# Fit models
+fm_glm <- fit_selected(calibration_results = calib_results_glm,
+                       n_replicates = 4)
+# Get model ID
+model_id <- names(fm_glm$Models)[1]
 # Response curve
-bivariate_response(models = fitted_model_glm, modelID = "Model_85",
-                   variable1 = "bio_1", variable2 = "bio_7")
+bivariate_response(models = fm_glm, modelID = model_id,
+                   variable1 = "bio_1", variable2 = "bio_12")
 }
 \seealso{
 \code{\link[=response_curve]{response_curve()}}

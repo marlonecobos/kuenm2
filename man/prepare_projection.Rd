@@ -35,8 +35,8 @@ folders, representing specific General Circulation Models (GCMs).}
 variables representing future scenarios for projection. Default is NULL.}
 
 \item{future_period}{(character) names of the subfolders within \code{future_dir},
-representing specific time periods (e.g., '2041-2060' or '2081-2100').
-Default is NULL.}
+representing specific time periods (e.g., c('2041-2060','2081-2100') or
+'LGM'). Default is NULL.}
 
 \item{future_pscen}{(character) names of the subfolders within
 \code{future_period}, representing specific emission scenarios (e.g., 'ssp126' or
@@ -118,7 +118,7 @@ pr <- prepare_projection(models = fitted_model_maxnet,
                          past_period = NULL,
                          past_gcm = NULL,
                          future_dir = out_dir_future,
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = c("2081-2100"),
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"),
                          write_file = FALSE,
@@ -134,7 +134,7 @@ pr_b <- prepare_projection(models = NULL,
                            past_period = NULL,
                            past_gcm = NULL,
                            future_dir = out_dir_future,
-                           future_period = c("2041-2060", "2081-2100"),
+                           future_period = c("2081-2100"),
                            future_pscen = c("ssp126", "ssp585"),
                            future_gcm = c("ACCESS-CM2", "MIROC6"),
                            write_file = FALSE,

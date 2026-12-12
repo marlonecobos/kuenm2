@@ -102,35 +102,6 @@
 #'   }
 "fitted_model_chelsa"
 
-
-#' Fitted model with glm algorithm
-#'
-#' @description
-#' A glm `fitted_models` object resulting from \code{fit_selected()} using calibration data with based on WorldClim variables.
-#'
-#' @usage data("fitted_model_glm")
-#'
-#' @format A \code{fitted_models} with the following elements:
-#' \describe{
-#'   \item{species}{Species names}
-#'   \item{Models}{A \code{list} with the fitted maxnet models (replicates and full models)}
-#'   \item{calibration_data}{A \code{data.frame} containing the variables extracted for presence and background points}
-#'   \item{continuous_variables}{A \code{character} indicating the names of the continuous variables}
-#'   \item{categorical_variables}{A \code{character} indicating the names of the categorical variables}
-#'   \item{selected_models}{A \code{data.frame} with formulas and evaluation metrics for each selected model}
-#'   \item{weights}{A \code{numeric} vector specifying weights for the occurrence records. \code{NULL} if no weights were set.}
-#'   \item{pca}{A \code{prcomp} object containing PCA results. \code{NULL} if PCA was not performed.}
-#'   \item{addsamplestobackground}{A \code{logical} value indicating whether to add any presence point not already included to the background.}
-#'   \item{omission_rate}{A \code{numeric} value indicating the omission rate used to evaluate models.}
-#'   \item{thresholds}{A \code{numeric} vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in \code{calibration()}.}
-#'   \item{algorithm}{A \code{character} string indicating the algorithm used (glm).}
-#'   \item{partition_method}{A \code{character} string indicating the partitioning method used.}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or folds.}
-#'   \item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used for training when the partition method is 'subsample' or 'bootstrap'.}
-#'   }
-"fitted_model_glm"
-
-
 #' Fitted model with maxnet algorithm
 #'
 #' @description
@@ -211,8 +182,10 @@
 #' Species Occurrence
 #'
 #' @description
-#' A \code{data.frame} containing the coordinates of 51 valid occurrences of *Myrcia hatschbachii* (a tree endemic to southern Brazil). The valid occurrences were sourced from Trindade & Marques (2024) and contains only the records retrieved
-#' from GBIF and SpeciesLink.
+#' A \code{data.frame} containing the coordinates of 51 valid occurrences of
+#' *Araucaria angustifolia* (a critically endangered species of conifer in South
+#' America). The valid occurrences were sourced from Trindade et al. (2025) and
+#' contains only the records retrieved from GBIF and SpeciesLink.
 #'
 #' @usage data("occ_data")
 #'
@@ -223,7 +196,7 @@
 #'   \item{y}{Latitude.}
 #' }
 #' @references
-#' Trindade, W.C.F., Marques, M.C.M., 2023. The Invisible Species: Big Data Unveil Coverage Gaps in the Atlantic Forest Hotspot. Diversity and Distributions 30, e13931. https://doi.org/10.1111/ddi.13931
+#' Trindade, W. C. F., Zwiener, V., Peterson, A. T., & Marques, M. C. (2025). Life‐History Strategies Drive Plant Species Richness Patterns in the Atlantic Forest Hotspot. Journal of Biogeography, 52(12), e70103.
 "occ_data"
 
 #' Prepared Data for glm models
@@ -335,9 +308,10 @@
 #' Independent Species Occurrence
 #'
 #' @description
-#' A \code{data.frame} containing the coordinates of 82 occurrences of *Myrcia hatschbachii* (a tree endemic to southern Brazil). The valid occurrences were
-#' sourced from NeotropicTree (Oliveira-Filho, 2017) and were used as
-#' independent data to test the models fitted with the `occ_data`.
+#' A \code{data.frame} containing the coordinates of 229 occurrences of
+#' *Araucaria angustifolia* (a critically endangered species of conifer). The
+#' valid occurrences were sourced from NeotropicTree (Oliveira-Filho, 2017) and
+#' were used as independent data to test the models fitted with the `occ_data`.
 #'
 #' @usage data("new_occ")
 #'
@@ -392,69 +366,6 @@ NULL
 #'                                             package = "kuenm2"))
 #'
 #' terra::plot(chelsa_lgm_ccsm4)
-NULL
-
-#' SpatRaster Representing LGM Conditions (GCM: CNRM-CM5)
-#'
-#' Raster layer containing bioclimatic variables representing Last Glacial
-#' Maximum (LGM) climatic conditions based on the CNRM-CM5 General Circulation
-#' Model. The variables were resampled to 10arc-minutes and masked using the `m`
-#' provided in the package.
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name chelsa_lgm_cnrm_cm5
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' chelsa_lgm_cnrm_cm5 <- terra::rast(system.file("extdata",
-#'                                                "CHELSA_LGM_CNRM-CM5.tif",
-#'                                                package = "kuenm2"))
-#' terra::plot(chelsa_lgm_cnrm_cm5)
-NULL
-
-#' SpatRaster Representing LGM Conditions (GCM: FGOALS-g2)
-#'
-#' Raster layer containing bioclimatic variables representing Last Glacial
-#' Maximum (LGM) climatic conditions based on the FGOALS-g2 General Circulation
-#' Model. The variables were resampled to 10arc-minutes and masked using the `m`
-#' provided in the package.
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name chelsa_lgm_fgoals_g2
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' chelsa_lgm_fgoals_g2 <- terra::rast(system.file("extdata",
-#'                                                "CHELSA_LGM_FGOALS-g2.tif",
-#'                                                package = "kuenm2"))
-#' terra::plot(chelsa_lgm_fgoals_g2)
-NULL
-
-#' SpatRaster Representing LGM Conditions (GCM: IPSL-CM5A-LR)
-#'
-#' Raster layer containing bioclimatic variables representing Last Glacial
-#' Maximum (LGM) climatic conditions based on the IPSL-CM5A-LR General
-#' Circulation Model. The variables were resampled to 10arc-minutes and masked
-#' using the `m` provided in the package.
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name chelsa_lgm_ipsl
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' chelsa_lgm_ipsl <- terra::rast(system.file("extdata",
-#'                                            "CHELSA_LGM_IPSL-CM5A-LR.tif",
-#'                                            package = "kuenm2"))
-#' terra::plot(chelsa_lgm_ipsl)
 NULL
 
 #' SpatRaster Representing LGM Conditions (GCM: MIROC-ESM)
@@ -564,28 +475,6 @@ NULL
 #' terra::plot(var)
 NULL
 
-#' SpatRaster Representing Future Conditions (2041-2060, SSP126, GCM: ACCESS-CM2)
-#'
-#' A raster layer containing bioclimatic variables representing future climatic
-#' conditions (2041-2060) based on the ACCESS-CM2 General Circulation Model
-#' under the SSP126 scenario. The variables were obtained at a 10 arc-minute
-#' resolution and masked using the `m` region provided in the package. Data
-#' sourced from WorldClim: \url{https://worldclim.org/data/cmip6/cmip6climate.html}
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name future_2050_ssp126_access
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' future_2050_ssp126_access <- terra::rast(system.file("extdata",
-#'                                     "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif",
-#'                                      package = "kuenm2"))
-#' terra::plot(future_2050_ssp126_access)
-NULL
-
 #' SpatRaster Representing Future Conditions (2081-2100, SSP126, GCM: ACCESS-CM2)
 #'
 #' A raster layer containing bioclimatic variables representing future climatic
@@ -606,28 +495,6 @@ NULL
 #'                                     "wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif",
 #'                                      package = "kuenm2"))
 #' terra::plot(future_2100_ssp126_access)
-NULL
-
-#' SpatRaster Representing Future Conditions (2041-2060, SSP585, GCM: ACCESS-CM2)
-#'
-#' A raster layer containing bioclimatic variables representing future climatic
-#' conditions (2041-2060) based on the ACCESS-CM2 General Circulation Model
-#' under the SSP585 scenario. The variables were obtained at a 10 arc-minute
-#' resolution and masked using the `m` region provided in the package. Data
-#' sourced from WorldClim: \url{https://worldclim.org/data/cmip6/cmip6climate.html}
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name future_2050_ssp585_access
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' future_2050_ssp585_access <- terra::rast(system.file("extdata",
-#'                                     "wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif",
-#'                                      package = "kuenm2"))
-#' terra::plot(future_2050_ssp585_access)
 NULL
 
 #' SpatRaster Representing Future Conditions (2081-2100, SSP585, GCM: ACCESS-CM2)
@@ -652,28 +519,6 @@ NULL
 #' terra::plot(future_2100_ssp585_access)
 NULL
 
-#' SpatRaster Representing Future Conditions (2041-2060, SSP126, GCM: MIROC6)
-#'
-#' A raster layer containing bioclimatic variables representing future climatic
-#' conditions (2041-2060) based on the MIROC6 General Circulation Model
-#' under the SSP126 scenario. The variables were obtained at a 10 arc-minute
-#' resolution and masked using the `m` region provided in the package. Data
-#' sourced from WorldClim: \url{https://worldclim.org/data/cmip6/cmip6climate.html}
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name future_2050_ssp126_miroc
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' future_2050_ssp126_miroc <- terra::rast(system.file("extdata",
-#'                                     "wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif",
-#'                                      package = "kuenm2"))
-#' terra::plot(future_2050_ssp126_miroc)
-NULL
-
 #' SpatRaster Representing Future Conditions (2081-2100, SSP126, GCM: MIROC6)
 #'
 #' A raster layer containing bioclimatic variables representing future climatic
@@ -694,28 +539,6 @@ NULL
 #'                                     "wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif",
 #'                                      package = "kuenm2"))
 #' terra::plot(future_2100_ssp126_miroc)
-NULL
-
-#' SpatRaster Representing Future Conditions (2041-2060, SSP585, GCM: MIROC6)
-#'
-#' A raster layer containing bioclimatic variables representing future climatic
-#' conditions (2041-2060) based on the MIROC6 General Circulation Model
-#' under the SSP585 scenario. The variables were obtained at a 10 arc-minute
-#' resolution and masked using the `m` region provided in the package. Data
-#' sourced from WorldClim: \url{https://worldclim.org/data/cmip6/cmip6climate.html}
-#'
-#' @format A `SpatRaster` object.
-#'
-#' @name future_2050_ssp585_miroc
-#'
-#' @return No return value. Used with function \code{\link[terra]{rast}} to
-#' bring raster variables to analysis.
-#'
-#' @examples
-#' future_2050_ssp585_miroc <- terra::rast(system.file("extdata",
-#'                                     "wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif",
-#'                                      package = "kuenm2"))
-#' terra::plot(future_2050_ssp585_miroc)
 NULL
 
 #' SpatRaster Representing Future Conditions (2081-2100, SSP585, GCM: MIROC6)
@@ -740,12 +563,13 @@ NULL
 #' terra::plot(future_2100_ssp585_miroc)
 NULL
 
-#' SpatVector Representing Calibration Area for *Myrcia hatschbachii*
+#' SpatVector Representing Calibration Area for *Araucaria angustifolia*
 #'
 #' A spatial vector defining the calibration area used to extract background
-#' points for fitting models of *Myrcia hatschbachii*. The area was generated by
-#' creating a minimum convex polygon around presence records (`occ_data`), then
-#' applying a 300 km buffer.
+#' points for fitting models of *Araucaria angustifolia*. The polygon was
+#' derived from Trindade et al. (2025), using dispersal simulations from the
+#' \pkg{grinnell} package (Machado-Stredel et al., 2021).
+#'
 #'
 #' @format A `SpatVector` object.
 #'
@@ -753,6 +577,10 @@ NULL
 #'
 #' @return No return value. Used with function \code{\link[terra]{vect}} to
 #' bring raster variables to analysis.
+#'
+#' @references
+#' Machado-Stredel, F., Cobos, M. E., & Peterson, A. T. (2021). A simulation-based method for selecting calibration areas for ecological niche models and species distribution models. Frontiers of Biogeography, 13(4).
+#' Trindade, W. C. F., Zwiener, V., Peterson, A. T., & Marques, M. C. (2025). Life‐History Strategies Drive Plant Species Richness Patterns in the Atlantic Forest Hotspot. Journal of Biogeography, 52(12), e70103.
 #'
 #' @examples
 #' m <- terra::vect(system.file("extdata",
@@ -763,7 +591,8 @@ NULL
 
 #' World country polygons from Natural Earth
 #'
-#' A spatial vector of the world countries. This is a simplified version of the `countries110` from rnaturalearth R package.
+#' A spatial vector of the world countries. This is a simplified version of
+#' the `countries110` from rnaturalearth R package.
 #'
 #' @format A `SpatVector` object.
 #'

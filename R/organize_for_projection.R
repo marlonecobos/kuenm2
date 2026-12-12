@@ -117,8 +117,7 @@
 #'                         present_file = present_list,
 #'                         past_files = lgm_list,
 #'                         past_period = "LGM",
-#'                         past_gcm = c("CCSM4", "CNRM-CM5", "FGOALS-g2",
-#'                                      "IPSL-CM5A-LR", "MIROC-ESM", "MPI-ESM-P",
+#'                         past_gcm = c("CCSM4", "MIROC-ESM", "MPI-ESM-P",
 #'                                      "MRI-CGCM3"),
 #'                         resample_to_present = TRUE,
 #'                         overwrite = TRUE)

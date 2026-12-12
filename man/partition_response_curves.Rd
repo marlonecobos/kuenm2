@@ -81,11 +81,11 @@ variability across models (if multiple models are included).
 data(calib_results_maxnet, package = "kuenm2")
 
 # Options of models that can be tested
-calib_results_maxnet$selected_models$ID
+model_id <- calib_results_maxnet$selected_models$ID[1]
 
 # Response curves
 partition_response_curves(calibration_results = calib_results_maxnet,
-                          modelID = 192)
+                          modelID = model_id)
 }
 \seealso{
 \code{\link[=response_curve]{response_curve()}}
