@@ -1,7 +1,7 @@
 kuenm2: Detailed Development of Ecological Niche Models
 ================
-Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis Osorio-Olvera, A.
-Townsend Peterson, and Marlon E. Cobos
+Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis
+Osorio-Olvera<sup>†</sup>, A. Townsend Peterson, and Marlon E. Cobos
 <img src='man/figures/kuenm2_lo.png' align='right' height='25%' width='25%'/>
 
 - [Package description](#package-description)
@@ -15,7 +15,9 @@ Townsend Peterson, and Marlon E. Cobos
 - [Contributing](#contributing)
 
 <!-- badges: start -->
-[![CRAN status](https://www.r-pkg.org/badges/version/kuenm2)](https://CRAN.R-project.org/package=kuenm2)
+
+[![CRAN
+status](https://www.r-pkg.org/badges/version/kuenm2)](https://CRAN.R-project.org/package=kuenm2)
 [![downloads](https://cranlogs.r-pkg.org/badges/grand-total/kuenm2)](https://cranlogs.r-pkg.org:443/badges/grand-total/kuenm2)
 [![License](https://img.shields.io/badge/license-GPL%20(%3E=%203)-lightgrey.svg?style=flat)](http://www.gnu.org/licenses/gpl-3.0.html)
 [![R-CMD-check](https://github.com/marlonecobos/kuenm2/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/marlonecobos/kuenm2/actions/workflows/R-CMD-check.yaml)
@@ -39,7 +41,7 @@ This new version of the package reduces the dependency on a strictly
 organized working directory (now required only if projections to
 multiple scenarios are needed). Instead, kuenm2 functions generate
 specific R objects that store all the necessary information for
-subsequent steps. kuenm2 fits maximum entropy (Maxnet) models or
+subsequent steps. kuenm2 fits maximum entropy (maxnet) models or
 generalized linear models (GLMs). Maxnet models are created as described
 in [Phillips et al. (2017)](http://doi.wiley.com/10.1111/ecog.03049),
 and GLMs are constructed as in [Cobos and Peterson
@@ -82,15 +84,17 @@ remotes::install_github("marlonecobos/kuenm2", build_vignettes = TRUE)
 
 <br>
 
-*Having problems?*
+*Having problems installing?*
 
-If you have any problems during installation of the development version
-from GitHub, restart R session, close other RStudio sessions you may
-have open, and try again. If during the installation you are asked to
-update packages, do so if you don’t need a specific version of one or
-more of the packages to be installed. If any of the packages gives an
-error when updating, please install it alone using `install.packages()`,
-then try installing kuenm2 again.
+Start by checking your R and RStudio versions; if they are outdated,
+consider updating them. If you have any problems during installation of
+the development version from GitHub, restart R session, close other
+RStudio sessions you may have open, and try again. If during the
+installation you are asked to update packages, do so if you don’t need a
+specific version of one or more of the packages to be installed. If any
+of the packages gives an error when updating, please install that
+package alone using `install.packages()`, then try installing kuenm2
+again.
 
 <br>
 
@@ -134,7 +138,11 @@ kuenm2 automates essential pre-processing steps for ecological niche
 modeling. Data cleaning tools help sort columns, remove missing values
 and duplicates (including duplicates within raster cells), exclude
 coordinates at (0,0), filter based on coordinate decimal precision, and
-adjust occurrences that fall just outside valid raster boundaries.
+adjust occurrences that fall just outside valid raster boundaries. This
+package is not intended to replace more comprehensive data cleaning
+procedures, but it provides a quick and efficient way to prepare
+occurrence records for modeling. The main functions in this step are
+`initial_cleaning()` and `advanced_cleaning()`.
 
 #### Data preparation
 
@@ -254,7 +262,7 @@ vignette("basic_data_cleaning")
 vignette("prepare_data")
 
 # Guide to train and evaluate candidate models, and select based on performance
-vignette("model_calibration") 
+vignette("model_calibration")
 
 # Guide to explore selected models, variable importance, response curves
 vignette("model_exploration")
@@ -263,7 +271,7 @@ vignette("model_exploration")
 vignette("model_predictions")
 
 # Guide to project models in geographic space (multiple scenarios)
-vignette("model_projections") 
+vignette("model_projections")
 
 # Guide to explore variability and uncertainty in projections (multiple scenarios)
 vignette("variability_and_uncertainty")
