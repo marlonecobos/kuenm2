@@ -183,9 +183,9 @@
 #'
 #' @description
 #' A \code{data.frame} containing the coordinates of 51 valid occurrences of
-#' *Araucaria angustifolia* (a critically endangered species of conifer in South
-#' America). The valid occurrences were sourced from Trindade et al. (2025) and
-#' contains only the records retrieved from GBIF and SpeciesLink.
+#' *Araucaria angustifolia* (a critically endangered conifer species native to
+#' South America). The valid occurrences were sourced from Trindade et al. (2025)
+#' and contains only the records retrieved from GBIF and SpeciesLink.
 #'
 #' @usage data("occ_data")
 #'
