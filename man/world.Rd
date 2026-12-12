@@ -11,7 +11,8 @@ No return value. Used with function \code{\link[terra]{vect}} to
 bring vector variables to analysis.
 }
 \description{
-A spatial vector of the world countries. This is a simplified version of the \code{countries110} from rnaturalearth R package.
+A spatial vector of the world countries. This is a simplified version of
+the \code{countries110} from rnaturalearth R package.
 }
 \examples{
 m <- terra::vect(system.file("extdata",

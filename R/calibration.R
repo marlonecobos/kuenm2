@@ -138,25 +138,13 @@
 #'                        x = "x", y = "y",
 #'                        raster_variables = var,
 #'                        species = occ_data[1, 1],
-#'                        n_background = 100,
+#'                        n_background = 50,
 #'                        features = c("l", "lq"),
 #'                        r_multiplier = 1,
 #'                        partition_method = "kfolds")
 #' # Model calibration (maxnet)
 #' m <- calibration(data = sp_swd, error_considered = 10)
 #' m
-#'
-#' # Prepare data for glm model
-#' sp_swd_glm <- prepare_data(algorithm = "glm", occ = occ_data,
-#'                            x = "x", y = "y",
-#'                            raster_variables = var,
-#'                            species = occ_data[1, 1],
-#'                            n_background = 100,
-#'                            features = c("l", "lq"),
-#'                            partition_method = "kfolds")
-#' m_glm <- calibration(data = sp_swd_glm, error_considered = 10)
-#' m_glm
-
 calibration <- function(data,
                         error_considered,
                         remove_concave = FALSE,

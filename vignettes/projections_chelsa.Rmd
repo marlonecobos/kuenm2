@@ -42,13 +42,6 @@ Organizing information this way can be a little tedious, but here we will show h
 
 <br>
 
-<p style="color:red;">
-<strong>WARNING:</strong> In November 2025, CHELSA updated its website and LGM variables have not been listed the way they were before. We keep this example because the layers are still available to download using the code below, and users can still see how the function handles past projections. Please be aware that the download links for these variables might change in the future, and the code will stop working.
-</p>
-
-<br>
-
-<br>
 
 # Getting ready
 
@@ -93,8 +86,7 @@ The first step is downloading raster layers representing LGM conditions. You can
 var_to_use <- c("BIO_01", "BIO_07", "BIO_12", "BIO_15")
 
 # Define GCMs
-gcms <- c("CCSM4", "CNRM-CM5", "FGOALS-g2", "IPSL-CM5A-LR", "MIROC-ESM",
-          "MPI-ESM-P", "MRI-CGCM3")
+gcms <- c("CCSM4", "MIROC-ESM", "MPI-ESM-P", "MRI-CGCM3")
 
 # Create a grid combining variables and GCMs
 g <- expand.grid("gcm" = gcms, "var" = var_to_use)
@@ -106,12 +98,12 @@ l <- paste0("https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_
 
 # See links
 head(l)
-#> [1] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_01.tif"       
-#> [2] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CNRM-CM5_BIO_01.tif"    
-#> [3] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   
-#> [4] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif"
-#> [5] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_01.tif"   
-#> [6] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"
+#> [1] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_01.tif"    
+#> [2] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_01.tif"
+#> [3] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"
+#> [4] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"
+#> [5] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_CCSM4_BIO_07.tif"    
+#> [6] "https://os.zhdk.cloud.switch.ch/chelsav1/pmip3/bioclim/CHELSA_PMIP_MIROC-ESM_BIO_07.tif"
 
 # Create a directory to save the raw variables
 raw_past_chelsa <- file.path(tempdir(), "Raw_past")  # Here, in a temporary directory
@@ -130,20 +122,16 @@ sapply(l, function(i) {
 
 #Check the files in the Raw_past
 list.files(raw_past_chelsa)
-#> [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"
-#> [3] "CHELSA_PMIP_CCSM4_BIO_12.tif"        "CHELSA_PMIP_CCSM4_BIO_15.tif"
-#> [5] "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"
-#> [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"
-#> [9] "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"
-#> [11] "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"
-#> [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif"
-#> [15] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif"
-#> [17] "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"
-#> [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"
-#> [21] "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"
-#> [23] "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"
-#> [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"
-#> [27] "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"
+#>  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"        "CHELSA_PMIP_CCSM4_BIO_12.tif"       
+#>  [4] "CHELSA_PMIP_CCSM4_BIO_15.tif"        "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"    
+#>  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"     "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   
+#> [10] "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"   
+#> [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif"
+#> [16] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif" "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"   
+#> [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"   
+#> [22] "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"   
+#> [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"   
+#> [28] "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"   
 ```
 
 <br>
@@ -332,7 +320,7 @@ lapply(names(lgm_fixed_units), function(i) {
   filename_i <- paste0("CHELSA_LGM_", i, ".tif") 
   
   # Write Raster
-  writeRaster(r_i, filename = file.path(dir_lgm, filename_i))
+  writeRaster(r_i, filename = file.path(dir_lgm, filename_i), overwrite = T)
 })
 ```
 
@@ -408,8 +396,7 @@ organize_for_projection(output_dir = out_dir,
                         present_file = present_list, 
                         past_files = lgm_list, 
                         past_period = "LGM", 
-                        past_gcm = c("CCSM4", "CNRM-CM5", "FGOALS-g2", 
-                                     "IPSL-CM5A-LR", "MIROC-ESM", "MPI-ESM-P",
+                        past_gcm = c("CCSM4", "MIROC-ESM", "MPI-ESM-P",
                                      "MRI-CGCM3"),
                         resample_to_present = TRUE,
                         overwrite = TRUE)
@@ -426,16 +413,10 @@ if(!require("fs")) {
 }
 
 fs::dir_tree(out_dir)
-#> Local\Temp\Projection_variables
+#> Projection_variables
 #> ├── Past
 #> │   └── LGM
 #> │       ├── CCSM4
-#> │       │   └── Variables.tif
-#> │       ├── CNRM-CM5
-#> │       │   └── Variables.tif
-#> │       ├── FGOALS-g2
-#> │       │   └── Variables.tif
-#> │       ├── IPSL-CM5A-LR
 #> │       │   └── Variables.tif
 #> │       ├── MIROC-ESM
 #> │       │   └── Variables.tif
@@ -456,7 +437,7 @@ But before this, let's import a `fitted_model` object provided as example data i
 ```{r create fitted models with CHELSA, eval=FALSE, include=FALSE}
 d_chelsa <- prepare_data(algorithm = "maxnet", occ = occ_data, x = "x", y = "y",
                          raster_variables = present_chelsa, 
-                         species = "Myrcia hatschbachii", partition_method = "kfolds", 
+                         species = "Araucaria angustifolia", partition_method = "kfolds", 
                          n_partitions = 4,
                          n_background = 1000,
                          features = c("l", "q", "lq", "lqp"),
@@ -496,9 +477,7 @@ pr <- prepare_projection(models = fitted_model_chelsa,
                          present_dir = in_dir_present,  # Directory with present variables
                          past_dir = in_dir_past, 
                          past_period = "LGM", 
-                         past_gcm = c("CCSM4", "CNRM-CM5", "FGOALS-g2", 
-                                      "IPSL-CM5A-LR", "MIROC-ESM", "MPI-ESM-P",
-                                      "MRI-CGCM3"), 
+                         past_gcm = c("CCSM4", "MIROC-ESM", "MPI-ESM-P", "MRI-CGCM3"), 
                          future_dir = NULL,  # NULL because we won't project to the Future
                          future_period = NULL, 
                          future_pscen = NULL,  
@@ -512,13 +491,13 @@ When we print the `projection_data` object, it summarizes all scenarios we will 
 ```{r print pr, eval=FALSE}
 pr
 #> projection_data object summary
-#> ==============================
+#> =============================
 #> Variables prepared to project models for Present and Past 
 #> Past projections contain the following periods and GCMs:
 #>   - Periods: LGM 
-#>   - GCMs: CCSM4 | CNRM-CM5 | FGOALS-g2 | IPSL-CM5A-LR | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 
+#>   - GCMs: CCSM4 | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 
 #> All variables are located in the following root directory:
-#> Local/Temp/Projection_variables
+#> C:/Users/wever/AppData/Local/Temp/RtmpIb6ySG/Projection_variables
 ```
 
 <br>
@@ -590,4 +569,4 @@ terra::plot(summary_with_colors$Summary_changes)
 
 <br>
 
-In this example, we can see that the species has lost a lot of its suitable area when comparing LGM to present-day conditions. This is supported by the high agreement among GCMs.
+In this example, we can see that the species has lost a substantial portion of its suitable area in the northern part of its distribution since the LGM, while gaining a small amount of suitable area in the south. This pattern is supported by the high level of agreement among GCMs.

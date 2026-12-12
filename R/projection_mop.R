@@ -147,7 +147,7 @@
 #' pr <- prepare_projection(models = fitted_model_maxnet,
 #'                          present_dir = out_dir_current,
 #'                          future_dir = out_dir_future,
-#'                          future_period = c("2041-2060", "2081-2100"),
+#'                          future_period = c("2081-2100"),
 #'                          future_pscen = c("ssp126", "ssp585"),
 #'                          future_gcm = c("ACCESS-CM2", "MIROC6"),
 #'                          raster_pattern = ".tif*")
@@ -160,7 +160,10 @@
 #' ## Run MOP
 #' kmop <- projection_mop(data = fitted_model_maxnet, projection_data = pr,
 #'                        out_dir = out_dir, type = "detailed")
-
+#'
+#' # Import one of the mop results
+#' mop_simple <- import_results(projection = kmop, mop_types = "simple")
+#' terra::plot(mop_simple$simple)
 projection_mop <- function(data,
                            projection_data,
                            out_dir,

@@ -44,12 +44,25 @@
 #' @export
 #'
 #' @examples
-#' # Load prepared data
-#' data(sp_swd, package = "kuenm2")
+#' # Import occurrences
+#' data(occ_data, package = "kuenm2")
 #'
-#' # Load environmental raster layers
+#' # Import raster layers
 #' var <- terra::rast(system.file("extdata", "Current_variables.tif",
 #'                                package = "kuenm2"))
+#'
+#' # Prepare data for maxnet model
+#' d <- prepare_data(algorithm = "maxnet",
+#'                   occ = occ_data,
+#'                   x = "x", y = "y",
+#'                   raster_variables = var,
+#'                   species = "Araucaria angustifolia",
+#'                   categorical_variables = "SoilType",
+#'                   partition_method = "kfolds",
+#'                   n_partitions = 4,
+#'                   n_background = 1000,
+#'                   features = c("l", "q", "lq", "lqp"),
+#'                   r_multiplier = c(0.1, 1, 2))
 #'
 #' # Use a spatial block partition from flexsdm
 #' # Load example output from flexsdm::part_sblock()
@@ -57,7 +70,7 @@
 #'
 #' # Replace the existing partitions
 #' d_flexsdm <- replace_partition(
-#'   data = sp_swd,
+#'   data = d,
 #'   new_partition = flexsdm_block,
 #'   partition_source = "flexsdm"
 #' )
@@ -71,12 +84,12 @@
 #'
 #' # Supply the same occurrence and background points, in the same order,
 #' # that were used to generate the ENMeval blocks
-#' occs <- sp_swd$data_xy[sp_swd$calibration_data$pr_bg == 1, ]  # Occurrences
-#' bg <- sp_swd$data_xy[sp_swd$calibration_data$pr_bg == 0, ]  # Background
+#' occs <- d$data_xy[d$calibration_data$pr_bg == 1, ]  # Occurrences
+#' bg <- d$data_xy[d$calibration_data$pr_bg == 0, ]  # Background
 #'
 #' # Replace the existing partitions
 #' d_enmeval <- replace_partition(
-#'   data = sp_swd,
+#'   data = d,
 #'   new_partition = enmeval_block,
 #'   partition_source = "ENMeval",
 #'   enmeval_occs = occs,

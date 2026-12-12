@@ -126,10 +126,12 @@ response_curve(models = fitted_model_maxnet, variable = "bio_1",
 response_curve(models = fitted_model_maxnet, variable = "bio_1",
                show_lines = TRUE)
 
+# Get model id
+model_id <- names(fitted_model_maxnet$Models)[1]
 response_curve(models = fitted_model_maxnet, variable = "bio_1",
-               modelID = "Model_192", show_variability = TRUE)
+               modelID = model_id, show_variability = TRUE)
 response_curve(models = fitted_model_maxnet, variable = "bio_1",
-               modelID = "Model_192", show_variability = TRUE,
+               modelID = model_id, show_variability = TRUE,
                show_lines = TRUE)
 
 # Example with maxnet
@@ -141,10 +143,11 @@ all_response_curves(fitted_model_maxnet)
 all_response_curves(fitted_model_maxnet, show_lines = TRUE)
 all_response_curves(fitted_model_maxnet, show_lines = TRUE,
                     add_points = TRUE)
-
-all_response_curves(fitted_model_maxnet, modelID = "Model_192",
+# Get model id
+model_id <- names(fitted_model_maxnet$Models)[1]
+all_response_curves(fitted_model_maxnet, modelID = model_id,
                     show_variability = TRUE, show_lines = TRUE)
-all_response_curves(fitted_model_maxnet, modelID = "Model_192",
+all_response_curves(fitted_model_maxnet, modelID = model_id,
                     show_variability = TRUE, show_lines = TRUE,
                     add_points = TRUE)
 }

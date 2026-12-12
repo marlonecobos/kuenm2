@@ -78,7 +78,7 @@ d_maxnet <- prepare_data(algorithm = "maxnet",
                          occ = occ_data,
                          x = "x", y = "y",
                          raster_variables = var,
-                         species = "Myrcia hatschbachii",
+                         species = "Araucaria angustifolia",
                          categorical_variables = "SoilType", 
                          partition_method = "kfolds", 
                          n_partitions = 4,
@@ -91,7 +91,7 @@ d_glm <- prepare_data(algorithm = "glm",
                       occ = occ_data,
                       x = "x", y = "y",
                       raster_variables = var,
-                      species = "Myrcia hatschbachii",
+                      species = "Araucaria angustifolia",
                       categorical_variables = "SoilType", 
                       partition_method = "bootstrap", 
                       n_partitions = 10, 
@@ -363,7 +363,7 @@ The function `partition_response_curves()` can be used to perform the exploratio
 m_maxnet$selected_models$ID
 
 # Response curves for model 192
-partition_response_curves(calibration_results = m_maxnet, modelID = 192)
+partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID[[1]])
 ```
 
 <br>
@@ -378,7 +378,7 @@ The same can be done for each of the models selected. Below is a plot for the se
 
 ```{r extrap_partitions1, eval=TRUE}
 # Response curves for model 219
-partition_response_curves(calibration_results = m_maxnet, modelID = 219)
+partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID)
 ```
 
 <br> 

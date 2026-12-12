@@ -16,9 +16,10 @@ A \code{data.frame} with the following columns:
 data("new_occ")
 }
 \description{
-A \code{data.frame} containing the coordinates of 82 occurrences of \emph{Myrcia hatschbachii} (a tree endemic to southern Brazil). The valid occurrences were
-sourced from NeotropicTree (Oliveira-Filho, 2017) and were used as
-independent data to test the models fitted with the \code{occ_data}.
+A \code{data.frame} containing the coordinates of 229 occurrences of
+\emph{Araucaria angustifolia} (a critically endangered species of conifer). The
+valid occurrences were sourced from NeotropicTree (Oliveira-Filho, 2017) and
+were used as independent data to test the models fitted with the \code{occ_data}.
 }
 \references{
 Oliveira_Filho, A.T. 2017. NeoTropTree, Flora arbórea da Região Neotropical: Um banco de dados envolvendo biogeografia, diversidade e conservação. Universidade Federal de Minas Gerais. (http://www.neotroptree,info).

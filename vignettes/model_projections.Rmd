@@ -94,7 +94,7 @@ The package provides a function to import future climate variables downloaded fr
 
 To use this function, download the [future raster variables from WorldClim 2.1](https://worldclim.org/data/cmip6/cmip6climate.html) and save them all within the same folder. **DO NOT rename the files or the variables**, as the function relies on the patterns provided in the original files to work properly.
 
-The package also provides an example of raw variables downloaded from WorldClim 2.1. This example includes bioclimatic predictions for the periods "2041-2060" and "2081-2100", for two SSPs (125 and 585) and two GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.
+The package also provides an example of raw variables downloaded from WorldClim 2.1. This example includes bioclimatic predictions for the period "2081-2100", for two SSPs (125 and 585) and two GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.
 
 ```{r}
 # See raster files with future variables provided as example
@@ -124,7 +124,7 @@ dir.create(geodata_dir)
 # Define GCMs, SSPs and time periods
 gcms <- c("ACCESS-CM2", "MIROC6")
 ssps <- c("126", "585")
-periods <- c("2041-2060", "2061-2080")
+periods <- "2081-2100"
 
 # Create a grid of combination of periods, ssps and gcms
 g <- expand.grid("period" = periods, "ssps" = ssps, "gcms" = gcms)
@@ -146,14 +146,10 @@ Let's check the variables inside the "geodata_dir" folder:
 
 ```{r check geodata folder, eval=FALSE}
 list.files(geodata_dir, recursive = TRUE)
-#> [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2041-2060.tif"
-#> [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2061-2080.tif"
-#> [3] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2041-2060.tif"
-#> [4] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2061-2080.tif"
-#> [5] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2041-2060.tif"    
-#> [6] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2061-2080.tif"    
-#> [7] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2041-2060.tif"    
-#> [8] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2061-2080.tif" 
+#> [1] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp126_2081-2100.tif"
+#> [2] "climate/wc2.1_10m/wc2.1_10m_bioc_ACCESS-CM2_ssp585_2081-2100.tif"
+#> [3] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp126_2081-2100.tif"    
+#> [4] "climate/wc2.1_10m/wc2.1_10m_bioc_MIROC6_ssp585_2081-2100.tif" 
 #> 
 #> #Set climate as input directory
 #> in_dir <- file.path(geodata_dir, "climate")
@@ -230,17 +226,6 @@ if (!require("fs")) {
 
 dir_tree(out_dir_future)
 #> Temp\RtmpkhmGWN/Future_raw
-#> ├── 2041-2060
-#> │   ├── ssp126
-#> │   │   ├── ACCESS-CM2
-#> │   │   │   └── Variables.tif
-#> │   │   └── MIROC6
-#> │   │       └── Variables.tif
-#> │   └── ssp585
-#> │       ├── ACCESS-CM2
-#> │       │   └── Variables.tif
-#> │       └── MIROC6
-#> │           └── Variables.tif
 #> └── 2081-2100
 #>     ├── ssp126
 #>     │   ├── ACCESS-CM2
@@ -293,7 +278,7 @@ pr <- prepare_projection(models = fitted_model_maxnet,
                          past_period = NULL,  # NULL because we won't project to the past
                          past_gcm = NULL,  # NULL because we won't project to the past
                          future_dir = out_dir_future,  # Directory with future variables
-                         future_period = c("2041-2060", "2081-2100"),
+                         future_period = "2081-2100",
                          future_pscen = c("ssp126", "ssp585"),
                          future_gcm = c("ACCESS-CM2", "MIROC6"))
 ```
@@ -356,67 +341,30 @@ Note that results were saved hierarchically in nested subfolders, each represent
 dir_tree(out_dir)
 #> Temp\Projection_results/maxnet
 #> ├── Future
-#> │   ├── 2041-2060
-#> │   │   ├── ssp126
-#> │   │   │   ├── ACCESS-CM2
-#> │   │   │   │   ├── General_consensus.tif
-#> │   │   │   │   ├── Model_192_consensus.tif
-#> │   │   │   │   ├── Model_192_replicates.tif
-#> │   │   │   │   ├── Model_219_consensus.tif
-#> │   │   │   │   └── Model_219_replicates.tif
-#> │   │   │   └── MIROC6
-#> │   │   │       ├── General_consensus.tif
-#> │   │   │       ├── Model_192_consensus.tif
-#> │   │   │       ├── Model_192_replicates.tif
-#> │   │   │       ├── Model_219_consensus.tif
-#> │   │   │       └── Model_219_replicates.tif
-#> │   │   └── ssp585
-#> │   │       ├── ACCESS-CM2
-#> │   │       │   ├── General_consensus.tif
-#> │   │       │   ├── Model_192_consensus.tif
-#> │   │       │   ├── Model_192_replicates.tif
-#> │   │       │   ├── Model_219_consensus.tif
-#> │   │       │   └── Model_219_replicates.tif
-#> │   │       └── MIROC6
-#> │   │           ├── General_consensus.tif
-#> │   │           ├── Model_192_consensus.tif
-#> │   │           ├── Model_192_replicates.tif
-#> │   │           ├── Model_219_consensus.tif
-#> │   │           └── Model_219_replicates.tif
 #> │   └── 2081-2100
 #> │       ├── ssp126
 #> │       │   ├── ACCESS-CM2
 #> │       │   │   ├── General_consensus.tif
-#> │       │   │   ├── Model_192_consensus.tif
-#> │       │   │   ├── Model_192_replicates.tif
-#> │       │   │   ├── Model_219_consensus.tif
-#> │       │   │   └── Model_219_replicates.tif
+#> │       │   │   ├── Model_1_consensus.tif
+#> │       │   │   ├── Model_1_replicates.tif
 #> │       │   └── MIROC6
 #> │       │       ├── General_consensus.tif
-#> │       │       ├── Model_192_consensus.tif
-#> │       │       ├── Model_192_replicates.tif
-#> │       │       ├── Model_219_consensus.tif
-#> │       │       └── Model_219_replicates.tif
+#> │       │       ├── Model_1_consensus.tif
+#> │       │       ├── Model_1_replicates.tif
 #> │       └── ssp585
 #> │           ├── ACCESS-CM2
 #> │           │   ├── General_consensus.tif
-#> │           │   ├── Model_192_consensus.tif
-#> │           │   ├── Model_192_replicates.tif
-#> │           │   ├── Model_219_consensus.tif
-#> │           │   └── Model_219_replicates.tif
+#> │           │   ├── Model_1_consensus.tif
+#> │           │   ├── Model_1_replicates.tif
 #> │           └── MIROC6
 #> │               ├── General_consensus.tif
-#> │               ├── Model_192_consensus.tif
-#> │               ├── Model_192_replicates.tif
-#> │               ├── Model_219_consensus.tif
-#> │               └── Model_219_replicates.tif
+#> │               ├── Model_1_consensus.tif
+#> │               ├── Model_1_replicates.tif
 #> ├── Present
 #> │   └── Present
 #> │       ├── General_consensus.tif
-#> │       ├── Model_192_consensus.tif
-#> │       ├── Model_192_replicates.tif
-#> │       ├── Model_219_consensus.tif
-#> │       └── Model_219_replicates.tif
+#> │       ├── Model_1_consensus.tif
+#> │       ├── Model_1_replicates.tif
 #> └── Projection_paths.RDS
 ```
 
@@ -444,17 +392,17 @@ terra::plot(p_mean, cex.main = 0.8)
 
 <br> 
 
-Alternatively, we can import results from specific scenarios. For example, let's import the results only for the "2041-2060" time period under the SSP 126:
+Alternatively, we can import results from specific scenarios. For example, let's import the results only for the "2081-2100" time period under the SSP 126:
 
 ```{r specific scen, fig.width = 7, fig.height = 4}
 # Importing
-p_2060_ssp126 <- import_results(projection = p, consensus = "mean", 
+p_2100_ssp126 <- import_results(projection = p, consensus = "mean", 
                                 present = FALSE,  # Do not import present projections
-                                future_period = "2041-2060",
+                                future_period = "2081-2100",
                                 future_pscen = "ssp126")
 
 # Plot all scenarios
-terra::plot(p_2060_ssp126, cex.main = 0.8)
+terra::plot(p_2100_ssp126, cex.main = 0.8)
 ```
 
 <br> 
@@ -533,8 +481,8 @@ terra::plot(changes_col$Results_by_gcm, cex.main = 0.8)
 - **Results by change**: a list where each `SpatRaster` represents a specific type of change (e.g., gain, loss, stability) across all GCMs for a given scenario.
 
 ```{r Results_by_change}
-# Results by change for the scenario of 2041-2060 (ssp126)
-terra::plot(changes_col$Results_by_change$`Future_2041-2060_ssp126`)
+# Results by change for the scenario of 2081-2100 (ssp126)
+terra::plot(changes_col$Results_by_change$`Future_2081-2100_ssp126`)
 ```
 
 <br>
@@ -553,12 +501,12 @@ When `return_raster = TRUE` is set, the resulting `SpatRaster` objects are retur
 
 A `changes_projections` object imported using `import_results()` can also be used as input to `colors_for_changes()` to customize the colors used for plotting.
 
-For example, below we import only the general summary for the 2041–2060 period under the SSP5-8.5 scenario:
+For example, below we import only the general summary for the 2081-2100 period under the SSP5-8.5 scenario:
 
 ```{r import general summary}
-# Import changes detected for 2041–2060 SSP5-8.5 
+# Import changes detected for 2081-2100 SSP5-8.5 
 general_changes <- import_results(projection = changes, 
-                                  future_period = "2041-2060", 
+                                  future_period = "2081-2100", # It could be c("2041-2060", "2081-2100")
                                   future_pscen = "ssp585",
                                   change_types = "summary")
 

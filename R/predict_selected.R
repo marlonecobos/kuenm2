@@ -95,14 +95,18 @@
 #' p <- predict_selected(models = fitted_model_maxnet, new_variables = var)
 #'
 #' # Example with GLMs
-#' # Import example of fitted_models (output of fit_selected()) without replicates
-#' data("fitted_model_glm", package = "kuenm2")
+#' # Import example of calibration results
+#' data(calib_results_glm, package = "kuenm2")
+#'
+#' # Fit models using calibration results
+#' fm_glm <- fit_selected(calibration_results = calib_results_glm,
+#'                        n_replicates = 4)
 #'
 #' # Predict to single scenario
-#' p_glm <- predict_selected(models = fitted_model_glm, new_variables = var)
+#' p_glm <- predict_selected(models = fm_glm, new_variables = var)
 #'
 #' # Plot predictions
-#' terra::plot(c(p$General_consensus$median, p_glm$General_consensus),
+#' terra::plot(c(p$General_consensus$mean, p_glm$General_consensus$mean),
 #'             col = rev(terrain.colors(240)), main = c("MAXNET", "GLM"),
 #'             zlim = c(0, 1))
 

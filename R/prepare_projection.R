@@ -28,8 +28,8 @@
 #' @param future_dir (character) path to the folder containing subfolders with
 #' variables representing future scenarios for projection. Default is NULL.
 #' @param future_period (character) names of the subfolders within `future_dir`,
-#' representing specific time periods (e.g., '2041-2060' or '2081-2100').
-#' Default is NULL.
+#' representing specific time periods (e.g., c('2041-2060','2081-2100') or
+#' 'LGM'). Default is NULL.
 #' @param future_pscen (character) names of the subfolders within
 #' `future_period`, representing specific emission scenarios (e.g., 'ssp126' or
 #' 'ssp585'). Default is NULL.
@@ -106,7 +106,7 @@
 #'                          past_period = NULL,
 #'                          past_gcm = NULL,
 #'                          future_dir = out_dir_future,
-#'                          future_period = c("2041-2060", "2081-2100"),
+#'                          future_period = c("2081-2100"),
 #'                          future_pscen = c("ssp126", "ssp585"),
 #'                          future_gcm = c("ACCESS-CM2", "MIROC6"),
 #'                          write_file = FALSE,
@@ -122,7 +122,7 @@
 #'                            past_period = NULL,
 #'                            past_gcm = NULL,
 #'                            future_dir = out_dir_future,
-#'                            future_period = c("2041-2060", "2081-2100"),
+#'                            future_period = c("2081-2100"),
 #'                            future_pscen = c("ssp126", "ssp585"),
 #'                            future_gcm = c("ACCESS-CM2", "MIROC6"),
 #'                            write_file = FALSE,
