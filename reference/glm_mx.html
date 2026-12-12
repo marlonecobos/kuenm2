@@ -108,6 +108,25 @@ dataset, stored as <code>model$varmin</code> and <code>model$varmax</code>.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>For more details about glms using presence and background emulating what
 Maxent does, see Fithian and Hastie (2013) <a href="doi:10.1214/13-AOAS667">doi:10.1214/13-AOAS667</a>.</p>
+<p>Because presence-background weighting (e.g., 1 for presences and 100 for
+background) shifts the model intercept downward, <code>glm_mx()</code> computes and
+stores two maxnet-style normalization constants derived from the background
+linear predictors: a scaling offset (<code>alpha</code>) and the background entropy
+(<code>entropy</code>), following Phillips et al. (2017)
+<a href="doi:10.1111/ecog.03049">doi:10.1111/ecog.03049</a>. These values allow downstream predictions in
+<code>predict_glm_mx()</code> to remove arbitrary effects of background weights and
+sample size, producing 0–1 suitability values directly comparable to maxnet
+outputs.</p>
+<p>To ensure predictions are invariant to presence-background weights and
+background sample size, <code>predict_glm_mx()</code> uses the normalization offset
+(<code>alpha</code>) and background entropy (<code>entropy</code>) stored in the fitted
+<code>glm_mx</code> object. For <code>type = "raw"</code>, the linear predictor \(\eta\)
+is transformed as \(\exp(\eta + \alpha)\); for <code>type = "cloglog"</code>, as
+\(1 - \exp(-\exp(\eta + \alpha + H))\), anchoring an average presence site
+near \(1 - e^{-1} \approx 0.632\); and for <code>type = "cumulative"</code>,
+cumulative probabilities are computed from \(\exp(\eta + \alpha)\) for
+numerical stability. Options <code>type = "link"</code> and
+<code>type = "response"</code> return the standard, unshifted GLM predictions.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

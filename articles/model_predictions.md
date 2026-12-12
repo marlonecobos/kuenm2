@@ -648,10 +648,10 @@ fitted_model_maxnet$thresholds$consensus
 # For glm
 fitted_model_glm$thresholds$consensus
 #> $mean
-#> [1] 0.004443307
+#> [1] 0.1538282
 #> 
 #> $median
-#> [1] 0.004371618
+#> [1] 0.1562745
 ```
 
   
