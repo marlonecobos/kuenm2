@@ -223,15 +223,20 @@ remove_missing <- function(data, columns = NULL, remove_na = TRUE,
   }
 
   # rows to be removed
+  nas <- NULL
+  miss <- NULL
   if (remove_na == TRUE) {
-    nas <- which(is.na(data[, columns]), arr.ind = TRUE)
+    nas <- which(is.na(data[, columns, drop = FALSE]), arr.ind = TRUE)
   }
 
   if (remove_empty == TRUE) {
-    miss <- which(data[, columns] == "", arr.ind = TRUE)
+    miss <- which(data[, columns, drop = FALSE] == "", arr.ind = TRUE)
   }
 
-  to_remove <- unique(c(nas[, 1], miss[, 1]))
+  to_remove <- unique(c(
+    if (!is.null(nas)) nas[, 1],
+    if (!is.null(miss)) miss[, 1]
+  ))
 
   # returning results (metadata?)
   if (length(to_remove) >= 1) {

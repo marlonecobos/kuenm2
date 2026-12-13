@@ -212,7 +212,7 @@ detect_concave <- function(model,
 
     # Store the original par settings and reset them later
     oldpar <- graphics::par(no.readonly = TRUE)
-    on.exit(graphics::par(oldpar))
+    on.exit(graphics::par(oldpar), add = TRUE)
 
     #Set grid of the plot
     if (!is.null(mfrow)) {

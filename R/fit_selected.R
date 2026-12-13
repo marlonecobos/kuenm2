@@ -139,6 +139,13 @@ fit_selected <- function(calibration_results,
     }
   }
 
+  # Store and set progress bar options safely for CRAN
+  old_pbopt <- pbapply::pboptions(
+    type = if (progress_bar) progress_type else "none",
+    use_lb = use_lb
+  )
+  on.exit(pbapply::pboptions(old_pbopt), add = TRUE)
+
   # Fitting models if they have multiple replicates
   if (n_replicates > 1) {
     if (verbose) {
@@ -160,17 +167,10 @@ fit_selected <- function(calibration_results,
 
     parallel_rep <- parallel && n_tot > 1
 
-    # Store and set progress bar options safely for CRAN
-    old_pbopt <- pbapply::pboptions(
-      type = if (progress_bar) progress_type else "none",
-      use_lb = use_lb
-    )
-    on.exit(pbapply::pboptions(old_pbopt), add = TRUE)
-
     if (parallel_rep) {
       # Parallelization setup
       if (is.null(ncores)) {
-        ncores <- max(1L, parallel::detectCores() - 1L)
+        ncores <- max(1L, parallel::detectCores() - 1L, na.rm = TRUE)
         # Check if function is running in CRAN...
         chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
         if (nzchar(chk) && chk == "TRUE") {
@@ -179,7 +179,10 @@ fit_selected <- function(calibration_results,
       }
 
       cl_rep <- parallel::makeCluster(ncores)
-      on.exit(parallel::stopCluster(cl_rep), add = TRUE)
+      on.exit(
+        if (!is.null(cl_rep)) parallel::stopCluster(cl_rep),
+        add = TRUE
+      )
     } else {
       cl_rep <- NULL
     }
@@ -195,6 +198,11 @@ fit_selected <- function(calibration_results,
       algorithm = algorithm,
       cl = cl_rep
     )
+
+    if (!is.null(cl_rep)) {
+      parallel::stopCluster(cl_rep)
+      cl_rep <- NULL
+    }
 
 
     # Split models by their respective IDs
@@ -222,17 +230,10 @@ fit_selected <- function(calibration_results,
 
   parallel_full <- parallel && n_models > 1
 
-  # Store and set progress bar options safely for CRAN
-  old_pbopt <- pbapply::pboptions(
-    type = if (progress_bar) progress_type else "none",
-    use_lb = use_lb
-  )
-  on.exit(pbapply::pboptions(old_pbopt), add = TRUE)
-
   if (parallel_full) {
     # Parallelization setup
     if (is.null(ncores)) {
-      ncores <- max(1L, parallel::detectCores() - 1L)
+      ncores <- max(1L, parallel::detectCores() - 1L, na.rm = TRUE)
       # Check if function is running in CRAN...
       chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
       if (nzchar(chk) && chk == "TRUE") {
@@ -251,7 +252,7 @@ fit_selected <- function(calibration_results,
     X = seq_len(n_models),
     FUN = fit_best_model,
     dfgrid = dfgrid, cal_res = calibration_results,
-    n_replicates = 1, rep_data = rep_data,
+    n_replicates = 1, rep_data = NULL,
     algorithm = algorithm,
     cl = cl_full
   )

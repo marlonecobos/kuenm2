@@ -128,7 +128,7 @@ partition_response_curves <- function(calibration_results,
   if (parallel) {
     # Parallelization setup
     if (is.null(ncores)) {
-      ncores <- max(1L, parallel::detectCores() - 1L)
+      ncores <- max(1L, parallel::detectCores() - 1L, na.rm = TRUE)
       # Check if function is running in CRAN...
       chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
       if (nzchar(chk) && chk == "TRUE") {
@@ -174,7 +174,7 @@ partition_response_curves <- function(calibration_results,
   # plot response curves
   # Store the original par settings and reset them later
   oldpar <- graphics::par(no.readonly = TRUE)
-  on.exit(graphics::par(oldpar))
+  on.exit(graphics::par(oldpar), add = TRUE)
 
   ## arrangement
   allvarun <- sort(unique(unlist(coefss)))

@@ -286,7 +286,7 @@ all_response_curves <- function(models,
 
   # Store the original par settings and reset them later
   oldpar <- graphics::par(no.readonly = TRUE)
-  on.exit(graphics::par(oldpar))
+  on.exit(graphics::par(oldpar), add = TRUE)
 
   # patterns to remove from predictors
   pattern <- "I\\(|\\^2\\)|categorical\\(|\\)|thresholds\\(|hinge\\("

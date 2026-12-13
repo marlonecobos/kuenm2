@@ -94,7 +94,7 @@ partial_roc <- function(formula_grid, data, omission_rate = 10,
   if (parallel) {
     # Parallelization setup
     if (is.null(ncores)) {
-      ncores <- max(1L, parallel::detectCores() - 1L)
+      ncores <- max(1L, parallel::detectCores() - 1L, na.rm = TRUE)
       # Check if function is running in CRAN...
       chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
       if (nzchar(chk) && chk == "TRUE") {

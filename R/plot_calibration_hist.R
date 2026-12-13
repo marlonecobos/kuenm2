@@ -194,7 +194,7 @@ plot_calibration_hist <- function(explore_calibration,
 
   #Par settings
   opar <- graphics::par(no.readonly = TRUE)
-  on.exit(graphics::par(opar))
+  on.exit(graphics::par(opar), add = TRUE)
 
   # If show legend...
   if (show_legend) {

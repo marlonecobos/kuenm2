@@ -349,9 +349,11 @@ single_mop <- function(data,
   }
 
   #MOP
-  if (parallel) {
-    if (is.null(ncores)) {
-      ncores <- max(1, parallel::detectCores() - 1)
+  if (parallel && is.null(ncores)) {
+    ncores <- max(1L, parallel::detectCores() - 1L, na.rm = TRUE)
+    chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
+    if (nzchar(chk) && chk == "TRUE") {
+      ncores <- min(ncores, 2L)
     }
   }
 

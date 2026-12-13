@@ -339,6 +339,7 @@ select_models <- function(calibration_results = NULL,
                                                 is.na(p_value_omr)]
 
       } else { #If all models have already been calculated
+        cand_final_updated <- cand_final
         any_bad <- FALSE
       }
 

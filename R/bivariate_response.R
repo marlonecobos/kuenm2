@@ -277,7 +277,7 @@ bivariate_response <- function(models,
 
     # Store the original par settings and reset them later
     oldpar <- graphics::par(no.readonly = TRUE)
-    on.exit(graphics::par(oldpar))
+    on.exit(graphics::par(oldpar), add = TRUE)
 
     layout(matrix(1:2, ncol = 2), widths = c(4, 1))  # Adjust widths to allocate space for the legend
     par(mar = c(5, 4, 4, 2) + 0.1)  # Set margins for the main plot
