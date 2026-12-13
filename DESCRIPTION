@@ -13,7 +13,6 @@ Authors@R: c(
     comment = c(ORCID = "0000-0003-0243-2379")),
     person("Marlon E.", "Cobos", email = "manubio13@gmail.com", role = c("aut"),
     comment = c(ORCID = "0000-0002-2611-1767")))
-Maintainer: Weverton C. F. Trindade <wevertonf1993@gmail.com>
 BugReports: https://github.com/marlonecobos/kuenm2/issues
 Date: 2026-12-12
 Description: A new set of tools to help with the development of detailed ecological 
