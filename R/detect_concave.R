@@ -65,8 +65,8 @@
 #'  - real_x_min and real_x_max (numeric) the actual range of the data,
 #'    excluding the extrapolation factor.
 #'
-#' @importFrom stats predict coef
-#' @importFrom graphics abline points text mtext par
+#' @importFrom stats coef
+#' @importFrom graphics abline text mtext par
 #'
 #' @export
 #'
@@ -258,8 +258,8 @@ plot_curve_direction <- function(model, x_values, y_values, variable, x_min, x_m
                                  legend, model_type) {
 
   # Plot curve
-  plot(x_values, y_values, type = "l", col = "blue",
-       xlab = variable, ylab = "Suitability", main = variable)
+  graphics::plot(x_values, y_values, type = "l", col = "blue",
+                 xlab = variable, ylab = "Suitability", main = variable)
 
   # Add vertex to the graph
   #Get variables means
@@ -271,7 +271,7 @@ plot_curve_direction <- function(model, x_values, y_values, variable, x_min, x_m
   } else {
     p_vertex <- predict.glm(model, newdata = means_v, type = "response")
   }
-  points(vertex_v, p_vertex, col = "black", pch = 19)
+  graphics::points(vertex_v, p_vertex, col = "black", pch = 19)
   text(vertex_v, p_vertex, "vertex", col = "black", pos = 4)  # Add the text "vertex"
   }
 

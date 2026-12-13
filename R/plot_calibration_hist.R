@@ -65,9 +65,8 @@
 #'        plotting area. Default is 0.08.
 #'
 #' @importFrom grDevices adjustcolor
-#' @importFrom graphics par abline box barplot plot
+#' @importFrom graphics par abline barplot
 #' @importFrom stats na.omit setNames
-#' @importFrom grid grid.rect gpar grid.text
 #'
 #' @return
 #' No return value, called for side effects (plots histograms).

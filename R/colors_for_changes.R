@@ -26,8 +26,8 @@
 #' embedded in the `SpatRaster`s. These colors are used automatically when
 #' visualizing the data with `plot()`.
 #' @export
-#' @importFrom terra coltab rast levels cats
-#' @importFrom grDevices col2rgb rgb
+#' @importFrom terra rast levels
+#' @importFrom grDevices col2rgb
 #' @examples
 #' # Step 1: Organize variables for current projection
 #' ## Import current variables (used to fit models)

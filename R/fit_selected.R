@@ -77,10 +77,6 @@
 #'
 #' @export
 #'
-#' @importFrom parallel makeCluster stopCluster detectCores
-#' @importFrom glmnet glmnet.control glmnet
-#' @importFrom pbapply pboptions pblapply
-#'
 #' @examples
 #' # An example with maxnet models
 #' data(calib_results_maxnet, package = "kuenm2")
@@ -281,7 +277,7 @@ fit_selected <- function(calibration_results,
 
     if (n_replicates > 1) {
       p_mean <- apply(p_r, 1, mean, na.rm = TRUE)
-      p_median <- apply(p_r, 1, median, na.rm = TRUE)
+      p_median <- apply(p_r, 1, stats::median, na.rm = TRUE)
 
       list(mean = p_mean, median = p_median, rep = p_r)
     } else {
@@ -306,12 +302,12 @@ fit_selected <- function(calibration_results,
       mean_consensus <- apply(sapply(p_occ, function(x) x$mean), 1,
                               mean, na.rm = TRUE)
       median_consensus <- apply(do.call(cbind, lapply(p_occ, `[[`, "rep")), 1,
-                                median, na.rm = TRUE)
+                                stats::median, na.rm = TRUE)
     } else {
       mean_consensus <- apply(sapply(p_occ, function(x) x$Full_model), 1,
                               mean, na.rm = TRUE)
       median_consensus <- apply(sapply(p_occ, function(x) x$Full_model), 1,
-                                median, na.rm = TRUE)
+                                stats::median, na.rm = TRUE)
     }
   }
 

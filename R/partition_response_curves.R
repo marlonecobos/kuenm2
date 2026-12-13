@@ -40,9 +40,7 @@
 #' parallel. Default is FALSE.
 #' @param ... additional arguments passed to \code{\link[graphics]{plot}}.
 #'
-#' @importFrom graphics par points plot.new title
-#' @importFrom parallel detectCores makeCluster stopCluster
-#' @importFrom pbapply pboptions pblapply
+#' @importFrom graphics par plot.new
 #'
 #' @details
 #' Response curves are generated using training portions of the data and points

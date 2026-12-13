@@ -60,8 +60,6 @@
 #' mop processing. Default is FALSE.
 #' @param ... additional arguments passed to \code{\link[mop]{mop}()}.
 #'
-#' @importFrom mop mop
-#' @importFrom fpROC auc_metrics
 #' @importFrom stats setNames
 #' @return
 #' A list containing the following elements:

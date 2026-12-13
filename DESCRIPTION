@@ -38,6 +38,7 @@ Imports:
     glmnet (>= 4.1),
     grDevices,
     graphics,
+    grid,
     mgcv (>= 1.9),
     mop (>= 0.1.5),
     parallel,

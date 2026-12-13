@@ -19,7 +19,6 @@
 #' points (`x` and `y`), the values of the variables extracted
 #' from `raster_variables`, and a new column `pr_bg` with a value of 1 for all
 #' occurrences.
-#' @importFrom terra extract
 #' @examples
 #' # Import occurrences
 #' data(occ_data, package = "kuenm2")

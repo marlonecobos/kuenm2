@@ -34,9 +34,7 @@
 #'
 #' @export
 #'
-#' @importFrom stats update as.formula deviance coef glm
-#' @importFrom parallel makeCluster stopCluster detectCores
-#' @importFrom pbapply pboptions pbsapply
+#' @importFrom stats as.formula deviance coef glm
 #'
 #' @seealso
 #' [plot_importance()]

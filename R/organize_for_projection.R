@@ -87,7 +87,7 @@
 #'
 #' @export
 #'
-#' @importFrom terra rast writeRaster crop res ext resample
+#' @importFrom terra rast
 #'
 #' @seealso [prepare_projection] [organize_future_worldclim]
 #'

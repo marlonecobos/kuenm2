@@ -105,10 +105,7 @@
 #'
 #' @importFrom utils write.csv
 #' @importFrom stats coef
-#' @importFrom terra rast predict writeRaster mask crop minmax is.factor
-#' @importFrom parallel detectCores
-#' @importFrom pbapply pboptions pblapply
-#' @importFrom mop mop
+#' @importFrom terra rast minmax is.factor
 #'
 #' @seealso
 #' [organize_future_worldclim()], [prepare_projection()]

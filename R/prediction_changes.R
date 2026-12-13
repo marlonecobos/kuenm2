@@ -71,7 +71,7 @@
 #'
 #' @export
 #'
-#' @importFrom terra resample coltab writeRaster compareGeom
+#' @importFrom terra compareGeom
 #'
 #' @examples
 #' # Import an example of fitted models (output of fit_selected())

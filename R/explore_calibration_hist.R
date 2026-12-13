@@ -22,8 +22,7 @@
 #' @param breaks (numeric) a single number giving the desired number of
 #' intervals in the histogram.
 #'
-#' @importFrom stats na.omit quantile
-#' @importFrom graphics hist
+#' @importFrom stats na.omit
 #' @importFrom terra as.data.frame
 #'
 #' @export

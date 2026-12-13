@@ -44,8 +44,7 @@
 #' Invisibly returns a character vector of paths to the folders where the
 #' organized climate data has been saved.
 #'
-#' @importFrom terra rast crop ext writeRaster
-#' @importFrom pbapply pboptions pblapply
+#' @importFrom terra rast
 #'
 #' @details
 #' The raw variables downloaded from WorldClim are named as "Bio01", "Bio02",

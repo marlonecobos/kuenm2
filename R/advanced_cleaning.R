@@ -127,7 +127,6 @@ advanced_cleaning <- function(data, x, y,
 
 
 #' @export
-#' @importFrom terra extract
 #' @rdname advanced_cleaning
 #' @usage
 #' remove_cell_duplicates(data, x, y,
@@ -161,7 +160,6 @@ remove_cell_duplicates <- function(data, x, y, raster_layer) {
 
 
 #' @export
-#' @importFrom terra extract vect buffer crop distance
 #' @rdname advanced_cleaning
 #' @usage
 #' move_2closest_cell(data, x, y, raster_layer,

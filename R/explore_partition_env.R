@@ -95,11 +95,9 @@
 #' To obtain both types of plots, set:
 #' `type_of_plot = c("combined", "individual")`.
 #'
-#' @importFrom terra extract as.data.frame crop
+#' @importFrom terra as.data.frame
 #' @importFrom stats setNames
-#' @importFrom grDevices rgb
-#' @importFrom stats predict prcomp
-#' @importFrom graphics points par plot.new legend plot
+#' @importFrom graphics par plot.new
 #'
 #' @return
 #' Plots showing the training and testing data in a two-dimensional

@@ -63,13 +63,8 @@
 #' @param verbose (logical) whether to display messages during processing.
 #' Default is TRUE.
 #'
-#' @importFrom parallel makeCluster stopCluster detectCores clusterCall
-#' @importFrom utils read.csv head write.csv
+#' @importFrom utils head write.csv
 #' @importFrom stats aggregate glm as.formula model.matrix sd
-#' @importFrom glmnet glmnet.control glmnet
-#' @importFrom enmpa predict_glm
-#' @importFrom fpROC auc_metrics
-#' @importFrom pbapply pboptions pblapply
 #'
 #' @export
 #'

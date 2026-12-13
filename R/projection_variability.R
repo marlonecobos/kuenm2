@@ -60,9 +60,7 @@
 #'
 #' @export
 #'
-#' @importFrom terra rast nlyr mean app writeRaster wrap unwrap
-#' @importFrom parallel makeCluster stopCluster detectCores
-#' @importFrom pbapply pboptions pblapply
+#' @importFrom terra rast mean
 #'
 #' @seealso
 #' [organize_future_worldclim()], [prepare_projection()], [project_selected()],

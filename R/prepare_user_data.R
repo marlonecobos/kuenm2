@@ -132,10 +132,7 @@
 #' An object of class `prepared_data` containing all elements necessary to
 #' perform further explorations of data and run a model calibration routine.
 #'
-#' @importFrom enmpa aux_var_comb
-#' @importFrom terra crop prcomp extract as.data.frame nlyr
-#' @importFrom utils combn
-#' @importFrom stats prcomp predict
+#' @importFrom terra as.data.frame
 #'
 #' @export
 #'

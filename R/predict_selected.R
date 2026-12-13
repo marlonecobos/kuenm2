@@ -75,10 +75,9 @@
 #' A list containing SpatRaster or data.frames predictions for each replicate,
 #' along with the consensus results for each model and the overall general consensus.
 #'
-#' @importFrom terra rast clamp predict median mean stdev writeRaster cells values ncell mask
+#' @importFrom terra rast mean
 #' @importFrom utils write.csv
-#' @importFrom stats glm predict median sd complete.cases
-#' @importFrom pbapply pboptions pblapply
+#' @importFrom stats glm sd complete.cases
 #'
 #' @export
 #'

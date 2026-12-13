@@ -65,10 +65,6 @@
 #'
 #' @export
 #'
-#' @importFrom parallel makeCluster stopCluster detectCores clusterCall
-#' @importFrom terra crop wrap unwrap
-#' @importFrom pbapply pboptions pblapply
-#'
 #' @return
 #' A `model_projections` object that provides the paths to the raster
 #' files with the projection results and the corresponding thresholds used to

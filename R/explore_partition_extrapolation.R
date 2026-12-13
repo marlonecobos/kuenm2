@@ -55,8 +55,6 @@
 #' - `pca`: PCA object (if `do_pca = TRUE` was used in `prepare_data()`).
 #'
 #' @export
-#' @importFrom mop mop
-#' @importFrom pbapply pboptions pblapply
 #' @examples
 #' # Prepare data
 #' # Import occurrences

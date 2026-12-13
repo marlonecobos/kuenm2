@@ -12,7 +12,7 @@
 #'
 #' @export
 #'
-#' @importFrom stats terms as.formula
+#' @importFrom stats as.formula
 #'
 #' @examples
 #' # Import an example of calibration results

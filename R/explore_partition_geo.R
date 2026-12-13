@@ -49,7 +49,7 @@
 #'
 #' @export
 #'
-#' @importFrom terra extract NAflag levels trim crop mask coltab
+#' @importFrom terra levels
 #'
 #' @examples
 #' # Import raster layers

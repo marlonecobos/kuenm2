@@ -50,7 +50,7 @@
 #' the area is suitable for the species in that scenario.
 #' @export
 #'
-#' @importFrom terra levels classify
+#' @importFrom terra levels
 #' @examples
 #' # Step 1: Organize variables for current projection
 #' ## Import current variables (used to fit models)

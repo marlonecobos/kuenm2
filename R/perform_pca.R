@@ -69,9 +69,7 @@
 #'   Not NULL only if `project` was set to TRUE. This directory contains the
 #'   projected raster files for each scenario.
 #'
-#' @importFrom terra prcomp predict writeRaster rast
-#' @importFrom parallel makeCluster stopCluster detectCores
-#' @importFrom pbapply pboptions pblapply
+#' @importFrom terra rast
 #' @export
 #'
 #' @examples

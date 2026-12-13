@@ -43,11 +43,6 @@
 #' calculated from the replicates of each candidate model. Specifically, it
 #' includes the mean and standard deviation of these metrics for each model.
 #'
-#' @importFrom parallel makeCluster stopCluster detectCores
-#' @importFrom enmpa predict_glm
-#' @importFrom fpROC auc_metrics
-#' @importFrom pbapply pboptions pblapply
-#'
 #' @export
 #'
 #' @details

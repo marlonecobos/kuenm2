@@ -58,7 +58,7 @@ aic_nk <- function(x, y, beta) {
   }
 
   x_glm <- glm(y ~ x, family = "binomial")
-  predict_glm <- predict(x_glm)
+  predict_glm <- stats::predict(x_glm)
 
   pr0 <- 1 - 1 / (1 + exp(predict_glm))
   pr <- 1 - 1 / (1 + exp(cbind(1, x) %*% beta))

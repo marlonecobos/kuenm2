@@ -145,9 +145,7 @@
 #'
 #' @export
 #'
-#' @importFrom terra crop predict minmax mask writeRaster is.factor
-#' @importFrom parallel detectCores
-#' @importFrom mop mop
+#' @importFrom terra minmax is.factor
 #'
 #' @seealso
 #' [projection_mop()]

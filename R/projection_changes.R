@@ -105,8 +105,7 @@
 #'
 #' @export
 #'
-#' @importFrom
-#' terra rast resample writeRaster unique nlyr mean app compareGeom
+#' @importFrom terra rast unique mean compareGeom
 #'
 #' @seealso
 #' [organize_future_worldclim()], [prepare_projection()], [project_selected()]

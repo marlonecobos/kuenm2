@@ -43,8 +43,6 @@
 #' are computed using a provided function (which can be changed) and can be
 #' multiplied by a regularization multiplier (\code{regmult}).
 #'
-#' @importFrom glmnet glmnet.control glmnet
-#'
 #' @export
 
 glmnet_mx <- function(p,

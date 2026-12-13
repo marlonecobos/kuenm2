@@ -45,7 +45,7 @@
 #' @export
 #'
 #' @importFrom stats coef
-#' @importFrom graphics filled.contour par title rect axis mtext abline plot.new
+#' @importFrom graphics par rect axis mtext abline plot.new
 #' @importFrom graphics plot.window par
 #' @importFrom terra minmax
 #' @importFrom grDevices hcl.colors
