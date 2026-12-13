@@ -12,7 +12,9 @@
 #' @param newdata data to predict on.
 #' @param clamp (logical) whether to clamp predictions. Default = FALSE.
 #' @param type (character) type of prediction to be performed. Options are:
-#' "link", "exponential", "cloglog", "logistic", and cumulative. Defaults to "link" if not defined.
+#' "link", "exponential", "cloglog", "logistic", and cumulative. Defaults to
+#' "link" if not defined.
+#' @param ... additional arguments (not used).
 #'
 #' @export
 #'
@@ -21,7 +23,7 @@
 
 predict.glmnet_mx <- function(object, newdata, clamp = FALSE,
                               type = c("link", "exponential", "cloglog",
-                                       "logistic", "cumulative")) {
+                                       "logistic", "cumulative"), ...) {
   if (clamp) {
     for (v in intersect(names(object$varmax), names(newdata))) {
       newdata[, v] <- pmin(pmax(newdata[, v], object$varmin[v]),

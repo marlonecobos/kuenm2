@@ -18,7 +18,10 @@ predict.glmnet_mx(object, newdata, clamp = FALSE,
 \item{clamp}{(logical) whether to clamp predictions. Default = FALSE.}
 
 \item{type}{(character) type of prediction to be performed. Options are:
-"link", "exponential", "cloglog", "logistic", and cumulative. Defaults to "link" if not defined.}
+"link", "exponential", "cloglog", "logistic", and cumulative. Defaults to
+"link" if not defined.}
+
+\item{...}{additional arguments (not used).}
 }
 \value{
 A glmnet_mx (maxnet) prediction.
