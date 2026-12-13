@@ -3,7 +3,7 @@
 #' @usage
 #' predict.glmnet_mx(object, newdata, clamp = FALSE,
 #'                   type = c("link", "exponential", "cloglog", "logistic",
-#'                   "cumulative"))
+#'                   "cumulative"), ...)
 #'
 #' @name predict
 #' @aliases predict,kuenm2_glmnet_mx-method

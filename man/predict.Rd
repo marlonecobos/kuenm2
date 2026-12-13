@@ -8,7 +8,7 @@
 \usage{
 predict.glmnet_mx(object, newdata, clamp = FALSE,
                   type = c("link", "exponential", "cloglog", "logistic",
-                  "cumulative"))
+                  "cumulative"), ...)
 }
 \arguments{
 \item{object}{a glmnet_mx object.}
