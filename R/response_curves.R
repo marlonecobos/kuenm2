@@ -83,7 +83,7 @@
 #' [bivariate_response()], [partition_response_curves()]
 #'
 #' @importFrom stats coef binomial complete.cases formula
-#' @importFrom stats model.matrix predict.glm sd
+#' @importFrom stats model.matrix sd
 #' @importFrom graphics abline polygon arrows image layout lines par
 #' @importFrom grDevices adjustcolor
 #' @importFrom terra minmax

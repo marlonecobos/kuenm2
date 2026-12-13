@@ -90,6 +90,7 @@ variable_importance <- function(models, modelID = NULL,
   model_info  <- models[["selected_models"]]
   data        <- models[["calibration_data"]]
   algorithm   <- models[["algorithm"]]
+  weights     <- models[["weights"]]
 
   if (is.null(modelID)) {
     models <- names(list_models)
@@ -105,6 +106,7 @@ variable_importance <- function(models, modelID = NULL,
         form = model_info[model_info$ID == gsub("Model_", "", models[y]), "Formulas"],
         rm = model_info[model_info$ID == gsub("Model_", "", models[y]), "R_multiplier"],
         algorithm = algorithm,
+        weights = weights,
         by_terms = by_terms,
         parallel = parallel,
         ncores = ncores,
@@ -127,6 +129,7 @@ variable_importance <- function(models, modelID = NULL,
       form = model_info[model_info$ID == gsub("Model_", "", modelID), "Formulas"],
       rm = model_info[model_info$ID == gsub("Model_", "", modelID), "R_multiplier"],
       algorithm = algorithm,
+      weights = weights,
       by_terms = by_terms,
       parallel = parallel,
       ncores = ncores,
@@ -147,6 +150,7 @@ variable_importance <- function(models, modelID = NULL,
 
 # get variable contribution for an individual model
 var_importance_indmx <- function(model, p, data, form, rm, algorithm,
+                                 weights = NULL,
                                  by_terms,
                                  parallel,
                                  ncores,
@@ -230,8 +234,8 @@ var_importance_indmx <- function(model, p, data, form, rm, algorithm,
   # Fit the reduced models (either in parallel or sequentially)
   dev_reduction <- pbapply::pbsapply(
     X = items_to_eval,
-    FUN = function(item, dev_full, p, data, form, rm, algorithm) {
-      dev_full - get_red_devmx(item, p, data, form, rm, algorithm)
+    FUN = function(item, dev_full, p, data, form, rm, algorithm, weights) {
+      dev_full - get_red_devmx(item, p, data, form, rm, algorithm, weights)
     },
     dev_full = dev_full,
     p = p,
@@ -239,6 +243,7 @@ var_importance_indmx <- function(model, p, data, form, rm, algorithm,
     form = form,
     rm = rm,
     algorithm = algorithm,
+    weights = weights,
     cl = cl
   )
   names(dev_reduction) <- names(items_to_eval)
@@ -294,7 +299,8 @@ extract_variable_name <- function(terms) {
 
 # to get deviance of a model after excluding predictors
 # reduce_var can be a single term or a vector of terms to remove
-get_red_devmx <- function(reduce_var, p, data, f, rm, algorithm) {
+get_red_devmx <- function(reduce_var, p, data, f, rm, algorithm,
+                          weights = NULL) {
   # Build the formula reduction string (remove all terms)
   reduce_terms <- paste(reduce_var, collapse = " - ")
 
@@ -310,7 +316,7 @@ get_red_devmx <- function(reduce_var, p, data, f, rm, algorithm) {
   } else if (algorithm == "glm") {
     reduce_model <-
       glm_mx(formula = as.formula(paste("pr_bg", f, " - ", reduce_terms)),
-             data = data)
+             data = data, weights = weights)
     return(deviance(reduce_model))
   }
 }

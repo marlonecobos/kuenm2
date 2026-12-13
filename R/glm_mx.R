@@ -125,11 +125,30 @@ glm_mx <- function(formula,
 
 # Helper to predict glms
 predict_glm_mx <- function(model, newdata, type = "cloglog") {
-  eta <- stats::predict(model, newdata = newdata, type = "link")
+  type <- match.arg(
+    type,
+    c("cloglog", "response", "raw", "cumulative", "link")
+  )
 
   if (type == "response") {
     return(stats::predict.glm(model, newdata, type = "response"))
   }
+
+  if (type == "cloglog" && (is.null(model$alpha) || is.null(model$entropy))) {
+    stop(
+      "Model is missing 'alpha' or 'entropy' attributes required for ",
+      "'cloglog' predictions. Refit the model with glm_mx()."
+    )
+  }
+
+  if (type %in% c("raw", "cumulative") && is.null(model$alpha)) {
+    stop(
+      "Model is missing 'alpha' attribute required for '", type,
+      "' predictions. Refit the model with glm_mx()."
+    )
+  }
+
+  eta <- stats::predict(model, newdata = newdata, type = "link")
 
   if (type == "cloglog") {
     return(1 - exp(-exp(eta + model$alpha + model$entropy)))

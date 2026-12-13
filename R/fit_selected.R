@@ -26,7 +26,7 @@
 #' @param type (character) the format of prediction values for computing
 #' thresholds. For maxnet models, valid options are "raw", "cumulative",
 #' "logistic", and "cloglog". For glm models, valid options are "cloglog",
-#' "response" and "raw". Default is "cloglog".
+#' "response", "raw", "cumulative", and "link". Default is "cloglog".
 #' @param write_models (logical) whether to save the final fitted models to disk.
 #' Default is FALSE.
 #' @param file_name (character) the file name, with or without a path, for saving
@@ -124,6 +124,20 @@ fit_selected <- function(calibration_results,
   # Extract model IDs from selected models
   m_ids <- calibration_results$selected_models$ID
   algorithm <- calibration_results$algorithm
+
+  if (!inherits(type, "character") || length(type) != 1L) {
+    stop("Argument 'type' must be a single 'character' value.")
+  }
+  if (algorithm == "glm") {
+    valid_glm_types <- c("cloglog", "response", "raw", "cumulative", "link")
+    if (!(type %in% valid_glm_types)) {
+      stop(
+        "Invalid 'type' provided.\n",
+        "Available options for glm models are: 'cloglog', 'response', ",
+        "'raw', 'cumulative', or 'link'."
+      )
+    }
+  }
 
   # Fitting models if they have multiple replicates
   if (n_replicates > 1) {

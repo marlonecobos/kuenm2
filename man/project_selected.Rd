@@ -50,9 +50,9 @@ Default is \code{NULL}, clamping and no extrapolation will be done for all varia
 
 \item{type}{(character) the format of prediction values. For \code{maxnet} models,
 valid options are \code{"raw"}, \code{"cumulative"}, \code{"logistic"}, and \code{"cloglog"}. For
-\code{glm} models, valid options are \code{"response"} and \code{"raw"}. If \code{NULL} (default),
-the function uses \code{"cloglog"} for \code{maxnet} models and \code{"response"} for \code{glm}
-models.}
+\code{glm} models, valid options are \code{"cloglog"}, \code{"response"}, \code{"raw"},
+\code{"cumulative"}, and \code{"link"}. If \code{NULL} (default), the function uses
+\code{"cloglog"} for both \code{maxnet} and \code{glm} models.}
 
 \item{overwrite}{(logical) whether to overwrite SpatRaster if they already
 exists. Only applicable if \code{write_files} is set to TRUE. Default is FALSE.}

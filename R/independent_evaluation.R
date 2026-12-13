@@ -29,8 +29,8 @@
 #' `c("median", "mean")`.
 #' @param type (character) the format of prediction values. For `maxnet` models,
 #' valid options are `"raw"`, `"cumulative"`, `"logistic"`, and `"cloglog"`. For
-#' `glm` models, valid options are `"response"` and `"cloglog"`. Default is
-#' `"cloglog"`.
+#' `glm` models, valid options are `"cloglog"`, `"response"`, `"raw"`,
+#' `"cumulative"`, and `"link"`. Default is `"cloglog"`.
 #' @param extrapolation_type (character) extrapolation type of model. Models can
 #' be transferred with three options: free extrapolation ('E'), extrapolation
 #' with clamping ('EC'), and no extrapolation ('NE'). Default = 'E'. See details.
@@ -156,13 +156,15 @@ independent_evaluation <- function(fitted_models, new_data,
       type <-  "exponential"
   }
 
-  if(fitted_models$algorithm == "glm"){
-    if (!any(c("response", "cloglog") %in% type)) {
-      stop("Invalid 'type' provided.",
-           "\nAvailable options for glm fitted_models are 'response' or 'cloglog'.")
+  if (fitted_models$algorithm == "glm") {
+    valid_glm_types <- c("cloglog", "response", "raw", "cumulative", "link")
+    if (!any(valid_glm_types %in% type)) {
+      stop(
+        "Invalid 'type' provided.\n",
+        "Available options for glm fitted_models are: 'cloglog', 'response', ",
+        "'raw', 'cumulative', or 'link'."
+      )
     }
-    if(type == "cloglog")
-      type <- "link"
   }
 
   if(length(extrapolation_type) > 1){

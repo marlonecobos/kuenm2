@@ -31,7 +31,7 @@ points to be used to fit model replicates. Only applicable when
 \item{type}{(character) the format of prediction values for computing
 thresholds. For maxnet models, valid options are "raw", "cumulative",
 "logistic", and "cloglog". For glm models, valid options are "cloglog",
-"response" and "raw". Default is "cloglog".}
+"response", "raw", "cumulative", and "link". Default is "cloglog".}
 
 \item{write_models}{(logical) whether to save the final fitted models to disk.
 Default is FALSE.}

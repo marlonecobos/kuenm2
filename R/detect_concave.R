@@ -269,7 +269,7 @@ plot_curve_direction <- function(model, x_values, y_values, variable, x_min, x_m
   if (model_type == "glmnet_mx") {
     p_vertex <- predict.glmnet_mx(model, newdata = means_v, type = "cloglog")
   } else {
-    p_vertex <- predict_glm_mx(model, newdata = means_v, type = "response")
+    p_vertex <- predict_glm_mx(model, newdata = means_v, type = "cloglog")
   }
   graphics::points(vertex_v, p_vertex, col = "black", pch = 19)
   text(vertex_v, p_vertex, "vertex", col = "black", pos = 4)  # Add the text "vertex"

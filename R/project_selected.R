@@ -43,9 +43,9 @@
 #' Default is `NULL`, clamping and no extrapolation will be done for all variables.
 #' @param type (character) the format of prediction values. For `maxnet` models,
 #' valid options are `"raw"`, `"cumulative"`, `"logistic"`, and `"cloglog"`. For
-#' `glm` models, valid options are `"response"` and `"raw"`. If `NULL` (default),
-#' the function uses `"cloglog"` for `maxnet` models and `"response"` for `glm`
-#' models.
+#' `glm` models, valid options are `"cloglog"`, `"response"`, `"raw"`,
+#' `"cumulative"`, and `"link"`. If `NULL` (default), the function uses
+#' `"cloglog"` for both `maxnet` and `glm` models.
 #' @param overwrite (logical) whether to overwrite SpatRaster if they already
 #' exists. Only applicable if `write_files` is set to TRUE. Default is FALSE.
 #' @param parallel (logical) whether to fit the candidate models in parallel.
@@ -183,11 +183,9 @@ project_selected <- function(models,
     stop("Argument 'var_to_restrict' must be NULL or 'character'.")
   }
 
-  if(is.null(type)){
-    if(models$algorithm == "maxnet") {
+  if (is.null(type)) {
+    if (models$algorithm %in% c("maxnet", "glm")) {
       type <- "cloglog"
-    } else if (models$algorithm == "glm") {
-      type <- "response"
     }
   }
 
@@ -205,21 +203,28 @@ project_selected <- function(models,
       type <-  "exponential"
   }
 
-  if(models$algorithm == "glm"){
-    if (!any(c("response", "cloglog") %in% type)) {
-      stop("Invalid 'type' provided.",
-           "\nAvailable options for glm models are 'response' or 'cloglog'.")
+  if (models$algorithm == "glm") {
+    valid_glm_types <- c("cloglog", "response", "raw", "cumulative", "link")
+    if (!any(valid_glm_types %in% type)) {
+      stop(
+        "Invalid 'type' provided.\n",
+        "Available options for glm models are: 'cloglog', 'response', ",
+        "'raw', 'cumulative', or 'link'."
+      )
     }
-    if(type == "cloglog")
-      type <- "link"
   }
 
   # Determine exact variables needed from scenario rasters
   if (!is.null(models$pca)) {
     vars_needed <- unique(c(models$pca$vars_in, models$pca$vars_out))
   } else {
-    vars_needed <- setdiff(names(models[["Models"]][[1]][[1]]$samplemeans),
-                           c("pr_bg", "fold"))
+    first_mod <- models[["Models"]][[1]][[1]]
+    var_names <- if (!is.null(first_mod$samplemeans)) {
+      names(first_mod$samplemeans)
+    } else {
+      c(names(first_mod$varmin), models$categorical_variables)
+    }
+    vars_needed <- setdiff(unique(var_names), c("pr_bg", "fold"))
   }
 
   # Create lightweight copy of models for workers (drops heavy calibration_data)

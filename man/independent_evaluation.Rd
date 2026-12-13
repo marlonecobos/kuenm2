@@ -30,8 +30,8 @@ use. Available options are \code{"median"} and \code{"mean"}. Default is
 
 \item{type}{(character) the format of prediction values. For \code{maxnet} models,
 valid options are \code{"raw"}, \code{"cumulative"}, \code{"logistic"}, and \code{"cloglog"}. For
-\code{glm} models, valid options are \code{"response"} and \code{"cloglog"}. Default is
-\code{"cloglog"}.}
+\code{glm} models, valid options are \code{"cloglog"}, \code{"response"}, \code{"raw"},
+\code{"cumulative"}, and \code{"link"}. Default is \code{"cloglog"}.}
 
 \item{extrapolation_type}{(character) extrapolation type of model. Models can
 be transferred with three options: free extrapolation ('E'), extrapolation

@@ -487,8 +487,8 @@ fit_eval_concave <- function(x, q_grids, data, formula_grid, error_considered,
       pred_i <- if (algorithm == "maxnet") {
         predict_mm(mod_i, mm_cal, type = "cloglog")
       } else {
-        enmpa::predict_glm(model = mod_i, newdata = data$calibration_data,
-                           type = "response")
+        predict_glm_mx(model = mod_i, newdata = data$calibration_data,
+                       type = "cloglog")
       }
 
       suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
@@ -643,8 +643,8 @@ fit_eval_models <- function(x, formula_grid, data, error_considered, omission_ra
       pred_i <- if (algorithm == "maxnet" && inherits(mod_i, "glmnet_mx")) {
         predict_mm(mod_i, mm_cal, type = "cloglog")
       } else {
-        enmpa::predict_glm(model = mod_i, newdata = data$calibration_data,
-                           type = "response")
+        predict_glm_mx(model = mod_i, newdata = data$calibration_data,
+                       type = "cloglog")
       }
 
       suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
@@ -744,8 +744,14 @@ fit_best_model <- function(x, dfgrid, cal_res, n_replicates = 1,
   if (n_replicates > 1) {
     rep_i <- rep_data[[rep_x]]
     data_x <- cal_res$calibration_data[-rep_i, , drop = FALSE]
+    weights_x <- if (!is.null(cal_res$weights)) {
+      cal_res$weights[-rep_i]
+    } else {
+      NULL
+    }
   } else {
     data_x <- cal_res$calibration_data
+    weights_x <- cal_res$weights
   }
 
   if (algorithm == "maxnet") {
@@ -753,13 +759,13 @@ fit_best_model <- function(x, dfgrid, cal_res, n_replicates = 1,
                        f = stats::as.formula(best_formula),
                        regmult = best_regm,
                        addsamplestobackground = cal_res$addsamplestobackground,
-                       weights = cal_res$weights,
+                       weights = weights_x,
                        calculate_AIC = FALSE)
   } else {
     mod_x <- glm_mx(formula = stats::as.formula(paste("pr_bg", best_formula)),
                     family = binomial(link = "cloglog"),
                     data = data_x,
-                    weights = cal_res$weights)
+                    weights = weights_x)
   }
 
   mod_x$checkModel <- m_id
@@ -868,9 +874,9 @@ proc <- function(x, formula_grid, data, error_considered = 10,
       mod_i <- glm_mx(formula = formula_x,
                       family = binomial(link = "cloglog"),
                       data = data_i, weights = weights_i)
-      pred_i <- enmpa::predict_glm(model = mod_i,
-                                   newdata = data$calibration_data,
-                                   type = "response")
+      pred_i <- predict_glm_mx(model = mod_i,
+                               newdata = data$calibration_data,
+                               type = "cloglog")
     }
 
     suit_val_cal <- pred_i[unique(c(notrain, -bgind))]
