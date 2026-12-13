@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Detailed Development of Ecological Niche Models">
-<meta name="description" content="A new set of tools to help with the development of detailed ecological niche models using multiple algorithms. Pre-modeling analyses and explorations can be done to prepare data. Model calibration (model selection) can be done by creating and testing models with several parameter combinations. Handy options for producing final models with transfers are included. Other tools to assess extrapolation risks and variability in model transfers are also available. Methodological and theoretical basis for the methods implemented here can be found in: Peterson et al. (2011) &lt;https://academic.oup.com/princeton-scholarship-online/book/16160?login=true&gt;, Radosavljevic and Anderson (2014) &lt;doi:10.1111/jbi.12227&gt;, Peterson et al. (2018) &lt;doi:10.1111/nyas.13873&gt;, Cobos et al. (2019) &lt;doi:10.7717/peerj.6281&gt;, Alkishe et al. (2020) &lt;doi:10.1016/j.pecon.2020.03.002&gt;, Machado-Stredel et al. (2021) &lt;doi:10.21425/F5FBG48814&gt;, Arias-Giraldo and Cobos (2024) &lt;doi:10.17161/bi.v18i.21742&gt;, Cobos et al. (2024) &lt;doi:10.17161/bi.v18i.21742&gt;.">
-<meta property="og:description" content="A new set of tools to help with the development of detailed ecological niche models using multiple algorithms. Pre-modeling analyses and explorations can be done to prepare data. Model calibration (model selection) can be done by creating and testing models with several parameter combinations. Handy options for producing final models with transfers are included. Other tools to assess extrapolation risks and variability in model transfers are also available. Methodological and theoretical basis for the methods implemented here can be found in: Peterson et al. (2011) &lt;https://academic.oup.com/princeton-scholarship-online/book/16160?login=true&gt;, Radosavljevic and Anderson (2014) &lt;doi:10.1111/jbi.12227&gt;, Peterson et al. (2018) &lt;doi:10.1111/nyas.13873&gt;, Cobos et al. (2019) &lt;doi:10.7717/peerj.6281&gt;, Alkishe et al. (2020) &lt;doi:10.1016/j.pecon.2020.03.002&gt;, Machado-Stredel et al. (2021) &lt;doi:10.21425/F5FBG48814&gt;, Arias-Giraldo and Cobos (2024) &lt;doi:10.17161/bi.v18i.21742&gt;, Cobos et al. (2024) &lt;doi:10.17161/bi.v18i.21742&gt;.">
+<meta name="description" content="A new set of tools to help with the development of detailed ecological niche models using multiple algorithms. Pre-modeling analyses and explorations can be done to prepare data. Model calibration (model selection) can be done by creating and testing models with several parameter combinations. Handy options for producing final models with transfers are included. Other tools to assess extrapolation risks and variability in model transfers are also available. Methodological and theoretical basis for the methods implemented here can be found in: Peterson et al. (2011) &lt;isbn:9781400840670&gt;, Radosavljevic and Anderson (2014) &lt;doi:10.1111/jbi.12227&gt;, Peterson et al. (2018) &lt;doi:10.1111/nyas.13873&gt;, Cobos et al. (2019) &lt;doi:10.7717/peerj.6281&gt;, Alkishe et al. (2020) &lt;doi:10.1016/j.pecon.2020.03.002&gt;, Machado-Stredel et al. (2021) &lt;doi:10.21425/F5FBG48814&gt;, Arias-Giraldo and Cobos (2024) &lt;doi:10.17161/bi.v18i.21742&gt;, Cobos et al. (2024) &lt;doi:10.21425/fob.17.132916&gt;.">
+<meta property="og:description" content="A new set of tools to help with the development of detailed ecological niche models using multiple algorithms. Pre-modeling analyses and explorations can be done to prepare data. Model calibration (model selection) can be done by creating and testing models with several parameter combinations. Handy options for producing final models with transfers are included. Other tools to assess extrapolation risks and variability in model transfers are also available. Methodological and theoretical basis for the methods implemented here can be found in: Peterson et al. (2011) &lt;isbn:9781400840670&gt;, Radosavljevic and Anderson (2014) &lt;doi:10.1111/jbi.12227&gt;, Peterson et al. (2018) &lt;doi:10.1111/nyas.13873&gt;, Cobos et al. (2019) &lt;doi:10.7717/peerj.6281&gt;, Alkishe et al. (2020) &lt;doi:10.1016/j.pecon.2020.03.002&gt;, Machado-Stredel et al. (2021) &lt;doi:10.21425/F5FBG48814&gt;, Arias-Giraldo and Cobos (2024) &lt;doi:10.17161/bi.v18i.21742&gt;, Cobos et al. (2024) &lt;doi:10.21425/fob.17.132916&gt;.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">kuenm2</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="kuenm2-detailed-development-of-ecological-niche-models">kuenm2: Detailed Development of Ecological Niche Models<a class="anchor" aria-label="anchor" href="#kuenm2-detailed-development-of-ecological-niche-models"></a>
 </h1></div>
-<p>Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis Osorio-Olvera, A. Townsend Peterson, and Marlon E. Cobos <img src="reference/figures/kuenm2_lo.png" align="right" height="25%" width="25%"></p>
+<p>Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis Osorio-Olvera<sup>†</sup>, A. Townsend Peterson, and Marlon E. Cobos <img src="reference/figures/kuenm2_lo.png" align="right" height="25%" width="25%"></p>
 <ul>
 <li><a href="#package-description">Package description</a></li>
 <li><a href="#installing-the-package">Installing the package</a></li>
@@ -92,7 +92,7 @@
 <h2 id="package-description">Package description<a class="anchor" aria-label="anchor" href="#package-description"></a>
 </h2>
 <p><strong>kuenm2</strong> is an new version of <strong>kuenm</strong> <a href="https://peerj.com/articles/6281/" class="external-link">Cobos et al. 2019</a>, an R package designed to make the process of ecological niche modeling (ENM) easier, faster, and more reproducible, and at the same time more robust. The aim of this package is to facilitate crucial steps in the ENM process: data preparation, model calibration, selected model exploration, model projections, and analyses of uncertainty and variability.</p>
-<p>This new version of the package reduces the dependency on a strictly organized working directory (now required only if projections to multiple scenarios are needed). Instead, kuenm2 functions generate specific R objects that store all the necessary information for subsequent steps. kuenm2 fits maximum entropy (Maxnet) models or generalized linear models (GLMs). Maxnet models are created as described in <a href="http://doi.wiley.com/10.1111/ecog.03049" class="external-link">Phillips et al. (2017)</a>, and GLMs are constructed as in <a href="https://doi.org/10.1371/journal.pone.0276951" class="external-link">Cobos and Peterson (2023)</a>. The ENM workflow requires at minimum a <code>data.frame</code> containing occurrence record coordinates (longitude and latitude) and a <code>SpatRaster</code> object with predictor variables. Users could also use a <code>data.frame</code> containing a column indicating presence and background records (0/1), and other columns with predictor variable values.</p>
+<p>This new version of the package reduces the dependency on a strictly organized working directory (now required only if projections to multiple scenarios are needed). Instead, kuenm2 functions generate specific R objects that store all the necessary information for subsequent steps. kuenm2 fits maximum entropy (maxnet) models or generalized linear models (GLMs). Maxnet models are created as described in <a href="http://doi.wiley.com/10.1111/ecog.03049" class="external-link">Phillips et al. (2017)</a>, and GLMs are constructed as in <a href="https://doi.org/10.1371/journal.pone.0276951" class="external-link">Cobos and Peterson (2023)</a>. The ENM workflow requires at minimum a <code>data.frame</code> containing occurrence record coordinates (longitude and latitude) and a <code>SpatRaster</code> object with predictor variables. Users could also use a <code>data.frame</code> containing a column indicating presence and background records (0/1), and other columns with predictor variable values.</p>
 <p><br></p>
 </div>
 <div class="section level2">
@@ -117,8 +117,8 @@
 <span><span class="co"># To install the package and its vignettes use (if needed use: force = TRUE)  </span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"marlonecobos/kuenm2"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><br></p>
-<p><em>Having problems?</em></p>
-<p>If you have any problems during installation of the development version from GitHub, restart R session, close other RStudio sessions you may have open, and try again. If during the installation you are asked to update packages, do so if you don’t need a specific version of one or more of the packages to be installed. If any of the packages gives an error when updating, please install it alone using <code><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages()</a></code>, then try installing kuenm2 again.</p>
+<p><em>Having problems installing?</em></p>
+<p>Start by checking your R and RStudio versions; if they are outdated, consider updating them. If you have any problems during installation of the development version from GitHub, restart R session, close other RStudio sessions you may have open, and try again. If during the installation you are asked to update packages, do so if you don’t need a specific version of one or more of the packages to be installed. If any of the packages gives an error when updating, please install that package alone using <code><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages()</a></code>, then try installing kuenm2 again.</p>
 <p><br></p>
 <p>To load the package use:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -142,7 +142,7 @@ Figure 1. Overview of the kuenm2 workflow for ecological niche modeling.
 <div class="section level4">
 <h4 id="basic-data-cleaning">Basic data cleaning<a class="anchor" aria-label="anchor" href="#basic-data-cleaning"></a>
 </h4>
-<p>kuenm2 automates essential pre-processing steps for ecological niche modeling. Data cleaning tools help sort columns, remove missing values and duplicates (including duplicates within raster cells), exclude coordinates at (0,0), filter based on coordinate decimal precision, and adjust occurrences that fall just outside valid raster boundaries.</p>
+<p>kuenm2 automates essential pre-processing steps for ecological niche modeling. Data cleaning tools help sort columns, remove missing values and duplicates (including duplicates within raster cells), exclude coordinates at (0,0), filter based on coordinate decimal precision, and adjust occurrences that fall just outside valid raster boundaries. This package is not intended to replace more comprehensive data cleaning procedures, but it provides a quick and efficient way to prepare occurrence records for modeling. The main functions in this step are <code><a href="reference/initial_cleaning.html">initial_cleaning()</a></code> and <code><a href="reference/advanced_cleaning.html">advanced_cleaning()</a></code>.</p>
 </div>
 <div class="section level4">
 <h4 id="data-preparation">Data preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
@@ -207,7 +207,7 @@ Figure 1. Overview of the kuenm2 workflow for ecological niche modeling.
 <span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"prepare_data"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Guide to train and evaluate candidate models, and select based on performance</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_calibration"</span><span class="op">)</span> </span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_calibration"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Guide to explore selected models, variable importance, response curves</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_exploration"</span><span class="op">)</span></span>
@@ -216,7 +216,7 @@ Figure 1. Overview of the kuenm2 workflow for ecological niche modeling.
 <span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_predictions"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Guide to project models in geographic space (multiple scenarios)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_projections"</span><span class="op">)</span> </span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"model_projections"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Guide to explore variability and uncertainty in projections (multiple scenarios)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"variability_and_uncertainty"</span><span class="op">)</span></span>

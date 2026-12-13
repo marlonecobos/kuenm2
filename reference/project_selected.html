@@ -15,7 +15,7 @@ median) across replicates and models."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">kuenm2</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -139,9 +139,9 @@ Default is <code>NULL</code>, clamping and no extrapolation will be done for all
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
 <dd><p>(character) the format of prediction values. For <code>maxnet</code> models,
 valid options are <code>"raw"</code>, <code>"cumulative"</code>, <code>"logistic"</code>, and <code>"cloglog"</code>. For
-<code>glm</code> models, valid options are <code>"response"</code> and <code>"raw"</code>. If <code>NULL</code> (default),
-the function uses <code>"cloglog"</code> for <code>maxnet</code> models and <code>"response"</code> for <code>glm</code>
-models.</p></dd>
+<code>glm</code> models, valid options are <code>"cloglog"</code>, <code>"response"</code>, <code>"raw"</code>,
+<code>"cumulative"</code>, and <code>"link"</code>. If <code>NULL</code> (default), the function uses
+<code>"cloglog"</code> for both <code>maxnet</code> and <code>glm</code> models.</p></dd>
 
 
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
@@ -226,7 +226,7 @@ binarize the predictions.</p>
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Variables successfully organized in directory:</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpTmzL29/Future_raw_wc</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> /tmp/RtmpG6w9O8/Future_raw_wc</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Step 3: Prepare data to run multiple projections</span></span></span>
 <span class="r-in"><span><span class="co">## An example with maxnet models</span></span></span>
@@ -252,7 +252,7 @@ binarize the predictions.</p>
 <span class="r-in"><span>                      out_dir <span class="op">=</span> <span class="va">out_dir</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 
   |                                                  | 0 % ~calculating  
-  |++++++++++                                        | 20% ~02s          
+  |++++++++++                                        | 20% ~03s          
   |++++++++++++++++++++                              | 40% ~02s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
   |++++++++++++++++++++++++++++++++++++++++          | 80% ~01s          

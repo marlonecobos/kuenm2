@@ -45,8 +45,9 @@ independent_evaluation(fitted_models, new_data,
 
   (character) the format of prediction values. For `maxnet` models,
   valid options are `"raw"`, `"cumulative"`, `"logistic"`, and
-  `"cloglog"`. For `glm` models, valid options are `"response"` and
-  `"cloglog"`. Default is `"cloglog"`.
+  `"cloglog"`. For `glm` models, valid options are `"cloglog"`,
+  `"response"`, `"raw"`, `"cumulative"`, and `"link"`. Default is
+  `"cloglog"`.
 
 - extrapolation_type:
 

@@ -66,6 +66,8 @@ Useful links:
 
 - <https://marlonecobos.github.io/kuenm2/>
 
+- <https://github.com/marlonecobos/kuenm2>
+
 - Report bugs at <https://github.com/marlonecobos/kuenm2/issues>
 
 ## Author

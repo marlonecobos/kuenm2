@@ -7,7 +7,7 @@ Predict method for glmnet_mx (maxnet) models
 ``` r
 predict.glmnet_mx(object, newdata, clamp = FALSE,
                   type = c("link", "exponential", "cloglog", "logistic",
-                  "cumulative"))
+                  "cumulative"), ...)
 ```
 
 ## Arguments
@@ -29,6 +29,10 @@ predict.glmnet_mx(object, newdata, clamp = FALSE,
   (character) type of prediction to be performed. Options are: "link",
   "exponential", "cloglog", "logistic", and cumulative. Defaults to
   "link" if not defined.
+
+- ...:
+
+  additional arguments (not used).
 
 ## Value
 

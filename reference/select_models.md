@@ -173,44 +173,11 @@ new_best_model <- select_models(calibration_results = calib_results_glm,
 #> Selecting 1 final model(s) with delta AIC <2.
 #> Validating pROC of selected models...
 #> 
-#> Some of the selected models have non-significant pROC values. Re-selecting models...
-#> 
-#> Filtering 11 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 3 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-#> Some of the selected models have non-significant pROC values. Re-selecting models...
-#> 
-#> Filtering 10 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 2 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-#> Some of the selected models have non-significant pROC values. Re-selecting models...
-#> 
-#> Filtering 9 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 1 model(s) were selected with omission rate below 10%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
-#> 
-#> Some of the selected models have non-significant pROC values. Re-selecting models...
-#> 
-#> Filtering 8 models.
-#> Removing 0 model(s) because they failed to fit.
-#> 0 model(s) were selected with omission rate below 10%.
-#> Minimum value of omission rate (10.9%) is above the selected threshold (10%).
-#> Applying tolerance and selecting 3 models with omission rate <10.89%.
-#> Selecting 1 final model(s) with delta AIC <2.
-#> 
 #> All selected models have significant pROC values.
 
 # Compare with best models selected previously
 calib_results_glm$summary$Selected  # Model 86 selected
 #> [1] 1
 new_best_model$summary$Selected  # Models 64, 73 and 86 selected
-#> [1] 6
+#> [1] 11
 ```

@@ -1,7 +1,7 @@
 # kuenm2: Detailed Development of Ecological Niche Models
 
-Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis Osorio-Olvera, A.
-Townsend Peterson, and Marlon E. Cobos
+Weverton C. F. Trindade, Luis F. Arias-Giraldo, Luis Osorio-Olvera^(†),
+A. Townsend Peterson, and Marlon E. Cobos
 ![](reference/figures/kuenm2_lo.png)
 
 - [Package description](#package-description)
@@ -32,7 +32,7 @@ This new version of the package reduces the dependency on a strictly
 organized working directory (now required only if projections to
 multiple scenarios are needed). Instead, kuenm2 functions generate
 specific R objects that store all the necessary information for
-subsequent steps. kuenm2 fits maximum entropy (Maxnet) models or
+subsequent steps. kuenm2 fits maximum entropy (maxnet) models or
 generalized linear models (GLMs). Maxnet models are created as described
 in [Phillips et al. (2017)](http://doi.wiley.com/10.1111/ecog.03049),
 and GLMs are constructed as in [Cobos and Peterson
@@ -77,14 +77,16 @@ remotes::install_github("marlonecobos/kuenm2", build_vignettes = TRUE)
 
   
 
-*Having problems?*
+*Having problems installing?*
 
-If you have any problems during installation of the development version
-from GitHub, restart R session, close other RStudio sessions you may
-have open, and try again. If during the installation you are asked to
-update packages, do so if you don’t need a specific version of one or
-more of the packages to be installed. If any of the packages gives an
-error when updating, please install it alone using
+Start by checking your R and RStudio versions; if they are outdated,
+consider updating them. If you have any problems during installation of
+the development version from GitHub, restart R session, close other
+RStudio sessions you may have open, and try again. If during the
+installation you are asked to update packages, do so if you don’t need a
+specific version of one or more of the packages to be installed. If any
+of the packages gives an error when updating, please install that
+package alone using
 [`install.packages()`](https://rdrr.io/r/utils/install.packages.html),
 then try installing kuenm2 again.
 
@@ -126,7 +128,13 @@ kuenm2 automates essential pre-processing steps for ecological niche
 modeling. Data cleaning tools help sort columns, remove missing values
 and duplicates (including duplicates within raster cells), exclude
 coordinates at (0,0), filter based on coordinate decimal precision, and
-adjust occurrences that fall just outside valid raster boundaries.
+adjust occurrences that fall just outside valid raster boundaries. This
+package is not intended to replace more comprehensive data cleaning
+procedures, but it provides a quick and efficient way to prepare
+occurrence records for modeling. The main functions in this step are
+[`initial_cleaning()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
+and
+[`advanced_cleaning()`](https://marlonecobos.github.io/kuenm2/reference/advanced_cleaning.md).
 
 #### Data preparation
 
@@ -270,7 +278,7 @@ vignette("basic_data_cleaning")
 vignette("prepare_data")
 
 # Guide to train and evaluate candidate models, and select based on performance
-vignette("model_calibration") 
+vignette("model_calibration")
 
 # Guide to explore selected models, variable importance, response curves
 vignette("model_exploration")
@@ -279,7 +287,7 @@ vignette("model_exploration")
 vignette("model_predictions")
 
 # Guide to project models in geographic space (multiple scenarios)
-vignette("model_projections") 
+vignette("model_projections")
 
 # Guide to explore variability and uncertainty in projections (multiple scenarios)
 vignette("variability_and_uncertainty")
