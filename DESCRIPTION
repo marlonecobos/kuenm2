@@ -48,7 +48,7 @@ Imports:
     utils
 SystemRequirements: GDAL (>= 2.2.3), GEOS (>= 3.4.0), PROJ (>= 4.9.3)
 Depends: 
-    R (>= 3.5)
+    R (>= 4.0.0)
 License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
