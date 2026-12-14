@@ -1,4 +1,4 @@
-# kuenm2 0.1.5 (in development)
+# kuenm2 0.1.5
 
 * Significantly reduced model calibration runtime through four internal optimizations (with no changes to numerical outputs). (1) Formula grouping: Models sharing the same formula now compute design matrices and regularization penalties only once, reusing them across all regularization multipliers. (2) Direct coefficient extraction: Extracted final-lambda coefficients directly from glmnet objects instead of constructing full 200-lambda sparse matrices.(3) Matrix-based fold predictions: Computed cross-validation predictions via direct matrix multiplication rather than rebuilding feature matrices for each fold.(4) Lightweight fold fitting: Added `only_fit = TRUE` to skip computing auxiliary (and non-essential) model metadata (e.g., variable ranges, sample means, entropy) during cross-validation folds.
 * Replaced doSNOW and foreach with pbapply across all parallelized functions (`calibration()`, `partial_roc()`, `variable_importance()`, `project_selected()`, `select_models()`, and `partition_response_curves()`).
@@ -7,6 +7,11 @@
 * Add `consensus_general_across` option to `predict_selected()`. It allows users to compute general consensus either by pooling all replicates
 across models (`"replicates"`, default) or by aggregating per-model consensus summaries (`"models"`).
 * In `calibration()`, (1) Return NA when `fpROC::auc_metrics()` returns `NULL` due to constant predictions and (2) subset prediction for using actual test row indices (issue #131).
+* Standardized GLM predictions across the package via `glm_mx()` and `predict_glm_mx()` on the `"cloglog"` scale across `calibration()`,
+  `fit_selected()`, `predict_selected()`, `project_selected()`, `independent_evaluation()`, `partial_roc()`, and `response()`.
+* Improved parallel core-limit compliance, cluster cleanup, and graphics/options restoration across parallel and plotting functions.
+* Fixed S3 consistency in `predict.glmnet_mx()`.
+* Cleaned `NAMESPACE` redundant imports and masking collisions.
 
 # kuenm2 0.1.4
 
