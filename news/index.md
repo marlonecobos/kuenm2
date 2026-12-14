@@ -1,6 +1,6 @@
 # Changelog
 
-## kuenm2 0.1.5 (in development)
+## kuenm2 0.1.5
 
 - Significantly reduced model calibration runtime through four internal
   optimizations (with no changes to numerical outputs). (1) Formula
@@ -48,6 +48,21 @@
   returns `NULL` due to constant predictions and (2) subset prediction
   for using actual test row indices (issue
   [\#131](https://github.com/marlonecobos/kuenm2/issues/131)).
+- Standardized GLM predictions across the package via
+  [`glm_mx()`](https://marlonecobos.github.io/kuenm2/reference/glm_mx.md)
+  and `predict_glm_mx()` on the `"cloglog"` scale across
+  [`calibration()`](https://marlonecobos.github.io/kuenm2/reference/calibration.md),
+  [`fit_selected()`](https://marlonecobos.github.io/kuenm2/reference/fit_selected.md),
+  [`predict_selected()`](https://marlonecobos.github.io/kuenm2/reference/predict_selected.md),
+  [`project_selected()`](https://marlonecobos.github.io/kuenm2/reference/project_selected.md),
+  [`independent_evaluation()`](https://marlonecobos.github.io/kuenm2/reference/independent_evaluation.md),
+  [`partial_roc()`](https://marlonecobos.github.io/kuenm2/reference/partial_roc.md),
+  and `response()`.
+- Improved parallel core-limit compliance, cluster cleanup, and
+  graphics/options restoration across parallel and plotting functions.
+- Fixed S3 consistency in
+  [`predict.glmnet_mx()`](https://marlonecobos.github.io/kuenm2/reference/predict.md).
+- Cleaned `NAMESPACE` redundant imports and masking collisions.
 
 ## kuenm2 0.1.4
 

@@ -153,7 +153,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpG6w9O8/Future_raw2
+#> /tmp/RtmpWQRY9K/Future_raw2
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models
@@ -180,10 +180,10 @@ p <- project_selected(models = fitted_model_maxnet, projection_data = pr,
 #> 
   |                                                  | 0 % ~calculating  
   |++++++++++                                        | 20% ~02s          
-  |++++++++++++++++++++                              | 40% ~02s          
+  |++++++++++++++++++++                              | 40% ~01s          
   |++++++++++++++++++++++++++++++                    | 60% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++          | 80% ~01s          
-  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=03s  
+  |++++++++++++++++++++++++++++++++++++++++          | 80% ~00s          
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02s  
 
 # Use import_results to import results:
 raster_p <- import_results(projection = p, consensus = "mean")
