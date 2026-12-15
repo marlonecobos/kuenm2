@@ -110,7 +110,7 @@ organize_future_worldclim(input_dir = in_dir, output_dir = out_dir_future,
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=00s  
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpWQRY9K/Future_raw_bin
+#> /tmp/RtmpWReBQE/Future_raw_bin
 
 # Step 3: Prepare data to run multiple projections
 ## An example with maxnet models

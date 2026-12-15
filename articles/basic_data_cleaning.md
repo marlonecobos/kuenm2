@@ -192,12 +192,12 @@ nrow(mis_dup)
 Continue the process by removing coordinates with values of 0 (zero) for
 longitude and latitude (not always needed, as this location is valid if
 working with some marine species). See full documentation with
-[`help(remove_corrdinates_00)`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md).
+[`help(remove_coordinates_00)`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md).
 
 ``` r
 
 # remove records with 0 for x and y coordinates
-mis_dup_00 <- remove_corrdinates_00(data = mis_dup, x = "x", y = "y")
+mis_dup_00 <- remove_coordinates_00(data = mis_dup, x = "x", y = "y")
 
 # quick check
 nrow(mis_dup)

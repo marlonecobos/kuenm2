@@ -70,7 +70,7 @@
 <span></span>
 <span><span class="fu">remove_duplicates</span><span class="op">(</span><span class="va">data</span>, columns <span class="op">=</span> <span class="cn">NULL</span>, keep_all_columns <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">remove_corrdinates_00</span><span class="op">(</span><span class="va">data</span>, <span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu">remove_coordinates_00</span><span class="op">(</span><span class="va">data</span>, <span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">filter_decimal_precision</span><span class="op">(</span><span class="va">data</span>, <span class="va">x</span>,</span>
 <span>                         <span class="va">y</span>, decimal_precision <span class="op">=</span> <span class="fl">0</span>,</span>
@@ -185,7 +185,7 @@ cleaning.</p>
 <span class="r-in"><span><span class="va">mis_dup</span> <span class="op">&lt;-</span> <span class="fu">remove_duplicates</span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis</span>, columns <span class="op">=</span> <span class="cn">NULL</span>, keep_all_columns <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># remove records with 0 for x and y coordinates</span></span></span>
-<span class="r-in"><span><span class="va">mis_dup_00</span> <span class="op">&lt;-</span> <span class="fu">remove_corrdinates_00</span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis_dup</span>, x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mis_dup_00</span> <span class="op">&lt;-</span> <span class="fu">remove_coordinates_00</span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis_dup</span>, x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># remove coordinates with low decimal precision.</span></span></span>
 <span class="r-in"><span><span class="va">mis_dup_00_dec</span> <span class="op">&lt;-</span> <span class="fu">filter_decimal_precision</span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis_dup_00</span>, x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span>,</span></span>

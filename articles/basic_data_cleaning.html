@@ -249,10 +249,10 @@ can be used as explained before. See full documentation with
 <p>Continue the process by removing coordinates with values of 0 (zero)
 for longitude and latitude (not always needed, as this location is valid
 if working with some marine species). See full documentation with
-<code><a href="../reference/initial_cleaning.html">help(remove_corrdinates_00)</a></code>.</p>
+<code><a href="../reference/initial_cleaning.html">help(remove_coordinates_00)</a></code>.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># remove records with 0 for x and y coordinates</span></span>
-<span><span class="va">mis_dup_00</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/initial_cleaning.html">remove_corrdinates_00</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis_dup</span>, x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span>
+<span><span class="va">mis_dup_00</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/initial_cleaning.html">remove_coordinates_00</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">mis_dup</span>, x <span class="op">=</span> <span class="st">"x"</span>, y <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># quick check</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">mis_dup</span><span class="op">)</span></span>

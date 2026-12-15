@@ -115,7 +115,7 @@
   [`sort_columns()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
   [`remove_missing()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
   [`remove_duplicates()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
-  [`remove_corrdinates_00()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
+  [`remove_coordinates_00()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
   [`filter_decimal_precision()`](https://marlonecobos.github.io/kuenm2/reference/initial_cleaning.md)
   : Initial occurrence data cleaning steps
 
