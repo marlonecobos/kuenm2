@@ -224,11 +224,11 @@ predict_selected <- function(models,
       }
     } else {
       if (!("vars_out" %in% names(models$pca))) {
-        new_variables <- stats::predict(new_variables[, models$pca$vars_in, drop = FALSE],
-                                        models$pca)
+        new_variables <- stats::predict(models$pca,
+                                        new_variables[, models$pca$vars_in, drop = FALSE])
       } else {
-        new_variables <- cbind(stats::predict(new_variables[, models$pca$vars_in, drop = FALSE],
-                                              models$pca),
+        new_variables <- cbind(stats::predict(models$pca,
+                                              new_variables[, models$pca$vars_in, drop = FALSE]),
                                new_variables[, models$pca$vars_out, drop = FALSE])
       }
       new_variables <- as.data.frame(new_variables)

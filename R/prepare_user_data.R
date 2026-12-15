@@ -318,7 +318,7 @@ prepare_user_data <- function(algorithm,
 
     pca$projection_directory <- NULL #Remove projection directory
     #Update user data
-    user_data <- cbind(user_data[, c("pr_bg", x, y, exclude_from_pca)],
+    user_data <- cbind(user_data[, c("pr_bg", x, y, exclude_from_pca), drop = FALSE],
                        pca_variables)
 
   } else {
@@ -417,7 +417,7 @@ prepare_user_data <- function(algorithm,
                             data_xy = occ_bg_xy,
                             continuous_variables = continuous_variable_names,
                             categorical_variables = categorical_variables,
-                            weights = weights, pca = pca$pca,
+                            weights = weights, pca = pca,
                             algorithm = algorithm)
 
 
