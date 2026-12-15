@@ -143,11 +143,11 @@ nrow(mis_dup)
 
 <br>
 
-Continue the process by removing coordinates with values of 0 (zero) for longitude and latitude (not always needed, as this location is valid if working with some marine species). See full documentation with `help(remove_corrdinates_00)`.
+Continue the process by removing coordinates with values of 0 (zero) for longitude and latitude (not always needed, as this location is valid if working with some marine species). See full documentation with `help(remove_coordinates_00)`.
 
 ```{r remove 00}
 # remove records with 0 for x and y coordinates
-mis_dup_00 <- remove_corrdinates_00(data = mis_dup, x = "x", y = "y")
+mis_dup_00 <- remove_coordinates_00(data = mis_dup, x = "x", y = "y")
 
 # quick check
 nrow(mis_dup)

@@ -65,7 +65,7 @@
 #' mis_dup <- remove_duplicates(data = mis, columns = NULL, keep_all_columns = TRUE)
 #'
 #' # remove records with 0 for x and y coordinates
-#' mis_dup_00 <- remove_corrdinates_00(data = mis_dup, x = "x", y = "y")
+#' mis_dup_00 <- remove_coordinates_00(data = mis_dup, x = "x", y = "y")
 #'
 #' # remove coordinates with low decimal precision.
 #' mis_dup_00_dec <- filter_decimal_precision(data = mis_dup_00, x = "x", y = "y",
@@ -306,9 +306,9 @@ remove_duplicates <- function(data, columns = NULL, keep_all_columns = TRUE) {
 #' @export
 #' @rdname initial_cleaning
 #' @usage
-#' remove_corrdinates_00(data, x, y)
+#' remove_coordinates_00(data, x, y)
 
-remove_corrdinates_00 <- function(data, x, y) {
+remove_coordinates_00 <- function(data, x, y) {
   # error checking
   if (missing(data)) {
     stop("Argument 'data' must be defined.")

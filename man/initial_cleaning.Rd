@@ -5,7 +5,7 @@
 \alias{sort_columns}
 \alias{remove_missing}
 \alias{remove_duplicates}
-\alias{remove_corrdinates_00}
+\alias{remove_coordinates_00}
 \alias{filter_decimal_precision}
 \title{Initial occurrence data cleaning steps}
 \usage{
@@ -23,7 +23,7 @@ remove_missing(data, columns = NULL, remove_na = TRUE,
 
 remove_duplicates(data, columns = NULL, keep_all_columns = TRUE)
 
-remove_corrdinates_00(data, x, y)
+remove_coordinates_00(data, x, y)
 
 filter_decimal_precision(data, x,
                          y, decimal_precision = 0,
@@ -99,7 +99,7 @@ mis <- remove_missing(data = occ_data_noclean, columns = NULL, remove_na = TRUE,
 mis_dup <- remove_duplicates(data = mis, columns = NULL, keep_all_columns = TRUE)
 
 # remove records with 0 for x and y coordinates
-mis_dup_00 <- remove_corrdinates_00(data = mis_dup, x = "x", y = "y")
+mis_dup_00 <- remove_coordinates_00(data = mis_dup, x = "x", y = "y")
 
 # remove coordinates with low decimal precision.
 mis_dup_00_dec <- filter_decimal_precision(data = mis_dup_00, x = "x", y = "y",
