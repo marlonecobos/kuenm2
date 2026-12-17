@@ -414,27 +414,42 @@ predict_selected <- function(models,
       }
     } else if (consensus_general_across == "models") {
       # General consensus across models
-      gen_list <- lapply(consensus, function(metric) {
-        model_metric_cols <- lapply(seq_along(nm), function(idx) {
-          mod_reps <- p_vecs[[idx]]
-          names(mod_reps) <- names(models[[idx]])
-          mat_mod <- do.call(cbind, mod_reps)
-          # Calcula apenas a métrica atual para este modelo
-          calc_mat_consensus(mat_mod, metric)[[1L]]
+      if (length(nm) == 1L) {
+        if (!is.null(res[[1L]]$Model_consensus)) {
+          gen_out <- res[[1L]]$Model_consensus
+        } else {
+          mat_mod <- do.call(cbind, p_vecs[[1L]])
+          gen_list <- calc_mat_consensus(mat_mod, consensus)
+          gen_out <- list_to_container(
+            v_list = gen_list,
+            is_raster = is_raster,
+            valid_cells = valid_cells,
+            template_rast = template_rast,
+            n_cells = n_cells,
+            n_rows = n_rows
+          )
+        }
+      } else {
+        central_metric <- if ("median" %in% consensus) "median" else "mean"
+        model_summary_cols <- lapply(seq_along(nm), function(idx) {
+          if (nrep == 1L) {
+            p_vecs[[idx]][[1L]]
+          } else {
+            mat_mod <- do.call(cbind, p_vecs[[idx]])
+            calc_mat_consensus(mat_mod, central_metric)[[1L]]
+          }
         })
-        mat_across_models <- do.call(cbind, model_metric_cols)
-        calc_mat_consensus(mat_across_models, metric)[[1L]]
-      })
-      names(gen_list) <- consensus
-
-      gen_out <- list_to_container(
-        v_list = gen_list,
-        is_raster = is_raster,
-        valid_cells = valid_cells,
-        template_rast = template_rast,
-        n_cells = n_cells,
-        n_rows = n_rows
-      )
+        mat_across_models <- do.call(cbind, model_summary_cols)
+        gen_list <- calc_mat_consensus(mat_across_models, consensus)
+        gen_out <- list_to_container(
+          v_list = gen_list,
+          is_raster = is_raster,
+          valid_cells = valid_cells,
+          template_rast = template_rast,
+          n_cells = n_cells,
+          n_rows = n_rows
+        )
+      }
       if (is_raster) {
         res <- c(res, General_consensus = gen_out)
       } else {
