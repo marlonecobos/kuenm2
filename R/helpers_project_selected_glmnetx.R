@@ -25,6 +25,8 @@ multiple_projections <- function(i, res_path, raster_pattern, par_list) {
                      out_dir = output_i,
                      consensus_per_model = par_list$consensus_per_model,
                      consensus_general = par_list$consensus_general,
+                     consensus_general_across =
+                       par_list$consensus_general_across,
                      consensus = par_list$consensus,
                      extrapolation_type = par_list$extrapolation_type,
                      var_to_restrict = par_list$var_to_restrict,

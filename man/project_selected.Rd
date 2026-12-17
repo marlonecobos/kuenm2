@@ -6,6 +6,7 @@
 \usage{
 project_selected(models, projection_data, out_dir, mask = NULL,
                  consensus_per_model = TRUE, consensus_general = TRUE,
+                 consensus_general_across = "replicates",
                  consensus = c("median", "range", "mean", "stdev"),
                  write_replicates = FALSE, extrapolation_type = "E",
                  var_to_restrict = NULL, type = NULL, overwrite = FALSE,
@@ -32,6 +33,10 @@ replicates when there are more than one replicate per model. Default is TRUE.}
 
 \item{consensus_general}{(logical) whether to calculate consensus across
 models when there are more than one selected model. Default is TRUE.}
+
+\item{consensus_general_across}{(character) whether to compute the general
+consensus across all replicates (\code{"replicates"}) or across model consensus
+summaries (\code{"models"}). Default is \code{"replicates"}.}
 
 \item{consensus}{(character) consensus measures to calculate. Options
 available are 'median', 'range', 'mean' and 'stdev' (standard deviation).

@@ -10,6 +10,7 @@
 #' @usage
 #' project_selected(models, projection_data, out_dir, mask = NULL,
 #'                  consensus_per_model = TRUE, consensus_general = TRUE,
+#'                  consensus_general_across = "replicates",
 #'                  consensus = c("median", "range", "mean", "stdev"),
 #'                  write_replicates = FALSE, extrapolation_type = "E",
 #'                  var_to_restrict = NULL, type = NULL, overwrite = FALSE,
@@ -30,6 +31,9 @@
 #' replicates when there are more than one replicate per model. Default is TRUE.
 #' @param consensus_general (logical) whether to calculate consensus across
 #' models when there are more than one selected model. Default is TRUE.
+#' @param consensus_general_across (character) whether to compute the general
+#' consensus across all replicates (`"replicates"`) or across model consensus
+#' summaries (`"models"`). Default is `"replicates"`.
 #' @param consensus (character) consensus measures to calculate. Options
 #' available are 'median', 'range', 'mean' and 'stdev' (standard deviation).
 #' Default is c("median", "range", "mean", "stdev").
@@ -128,6 +132,7 @@ project_selected <- function(models,
                              mask = NULL,
                              consensus_per_model = TRUE,
                              consensus_general = TRUE,
+                             consensus_general_across = "replicates",
                              consensus = c("median", "range", "mean", "stdev"),
                              write_replicates = FALSE,
                              extrapolation_type = "E",
@@ -166,6 +171,16 @@ project_selected <- function(models,
     stop("Argument 'mask' must be a 'SpatVector', 'SpatExtent' or 'SpatRaster'.")
   }
 
+  if (length(consensus_general_across) > 1L) {
+    consensus_general_across <- consensus_general_across[1L]
+  }
+  if (!consensus_general_across %in% c("replicates", "models")) {
+    stop(
+      "Invalid 'consensus_general_across' provided.\n",
+      "Available options are: 'replicates' or 'models'."
+    )
+  }
+
   if (!inherits(consensus, "character")) {
     stop("Argument 'consensus' must be a 'character'.")
   }
@@ -199,8 +214,6 @@ project_selected <- function(models,
            "\nAvailable options for maxnet models are: 'raw', 'cumulative',
            'logistic', or 'cloglog'.")
     }
-    if(type == "raw")
-      type <-  "exponential"
   }
 
   if (models$algorithm == "glm") {
@@ -238,6 +251,7 @@ project_selected <- function(models,
                    projection_data = projection_data,
                    consensus_per_model = consensus_per_model,
                    consensus_general = consensus_general,
+                   consensus_general_across = consensus_general_across,
                    consensus = consensus,
                    write_replicates = write_replicates,
                    extrapolation_type = extrapolation_type,
