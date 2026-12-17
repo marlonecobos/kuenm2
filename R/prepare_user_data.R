@@ -249,8 +249,11 @@ prepare_user_data <- function(algorithm,
     stop("Length of 'weights' must match the number of occurrences in 'user_data'.")
   }
 
+  features <- unique(features)
   check_features <- unique(unlist(strsplit(features, "")))
   check_features <- setdiff(check_features, c("l", "q", "p", "h", "t"))
+
+  r_multiplier <- unique(r_multiplier)
 
   if (length(check_features) > 0) {
     stop("'features' defined are not valid:\n",

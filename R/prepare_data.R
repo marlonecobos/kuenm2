@@ -289,9 +289,12 @@ prepare_data <- function(algorithm,
       }
     }
   }
-
+  
+  features <- unique(features)
   check_features <- unique(unlist(strsplit(features, "")))
   check_features <- setdiff(check_features, c("l", "q", "p", "h", "t"))
+
+  r_multiplier <- unique(r_multiplier)
 
   if (length(check_features) > 0) {
     stop("'features' defined are not valid:\n",
