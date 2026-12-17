@@ -37,7 +37,9 @@
 - Improving execution speed and bug handling with large rasters in
   [`project_selected()`](https://marlonecobos.github.io/kuenm2/reference/project_selected.md).
 - Add `consensus_general_across` option to
-  [`predict_selected()`](https://marlonecobos.github.io/kuenm2/reference/predict_selected.md).
+  [`predict_selected()`](https://marlonecobos.github.io/kuenm2/reference/predict_selected.md)
+  and
+  [`project_selected()`](https://marlonecobos.github.io/kuenm2/reference/project_selected.md).
   It allows users to compute general consensus either by pooling all
   replicates across models (`"replicates"`, default) or by aggregating
   per-model consensus summaries (`"models"`).
