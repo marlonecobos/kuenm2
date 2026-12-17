@@ -4,7 +4,7 @@
 * Replaced doSNOW and foreach with pbapply across all parallelized functions (`calibration()`, `partial_roc()`, `variable_importance()`, `project_selected()`, `select_models()`, and `partition_response_curves()`).
 * Replaced `utils::txtProgressBar()` with pbapply across functions (`predict_selected()`, `organize_future_worldclim()`, `perform_pca()`, `projection_variability()`, `projection_mop()`, and `explore_partition_extrapolation()`).
 * Improving execution speed and bug handling with large rasters in `project_selected()`.
-* Add `consensus_general_across` option to `predict_selected()`. It allows users to compute general consensus either by pooling all replicates
+* Add `consensus_general_across` option to `predict_selected()` and `project_selected()`. It allows users to compute general consensus either by pooling all replicates
 across models (`"replicates"`, default) or by aggregating per-model consensus summaries (`"models"`).
 * In `calibration()`, (1) Return NA when `fpROC::auc_metrics()` returns `NULL` due to constant predictions and (2) subset prediction for using actual test row indices (issue #131).
 * Standardized GLM predictions across the package via `glm_mx()` and `predict_glm_mx()` on the `"cloglog"` scale across `calibration()`,
