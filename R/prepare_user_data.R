@@ -300,6 +300,9 @@ prepare_user_data <- function(algorithm,
 
 
     pca <- stats::prcomp(user_vars[,vars_in], center = center, scale = scale)
+
+    pca_variables <- pca$x
+
     pca$x <- NULL
     pca$vars_in <- vars_in
     pca$vars_out <- exclude_from_pca
@@ -309,11 +312,6 @@ prepare_user_data <- function(algorithm,
       min(which(d_exp >= variance_explained))
     } else {
       length(d_exp)
-    }
-
-    pca_variables <- stats::predict(pca, user_vars[,vars_in])[, 1:ind_exp]
-    if (ind_exp == 1) {
-      pca_variables <- data.frame("PC1" = pca_variables)
     }
 
     pca$projection_directory <- NULL #Remove projection directory
