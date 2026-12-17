@@ -265,6 +265,33 @@ fit_selected <- function(calibration_results,
     best_models[[i]]$Full_model <- full_models[[i]]
   }
 
+  # Warn if any fitted glmnet_mx model has zero non-zero coefficients
+  if (algorithm == "maxnet") {
+    n_zero_rep <- 0L
+    n_zero_full <- 0L
+    for (m_list in best_models) {
+      for (slot_nm in names(m_list)) {
+        m_obj <- m_list[[slot_nm]]
+        if (inherits(m_obj, "glmnet_mx") && length(m_obj$betas) == 0L) {
+          if (slot_nm == "Full_model") {
+            n_zero_full <- n_zero_full + 1L
+          } else {
+            n_zero_rep <- n_zero_rep + 1L
+          }
+        }
+      }
+    }
+    if (n_zero_rep > 0L || n_zero_full > 0L) {
+      warning(
+        "Found ", n_zero_rep, " replicate(s) and ", n_zero_full,
+        " full model(s) with zero for all coefficients.\n",
+        "These models will produce flat predictions",
+        "(no geographic variability).",
+        call. = FALSE
+      )
+    }
+  }
+
 
   # Compute thresholds for predictions
   occ <- calibration_results$calibration_data[
