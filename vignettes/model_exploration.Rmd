@@ -315,8 +315,7 @@ bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15",
 
 # Bivariate response (bio_1 vs. bio_12)
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12", 
-                   modelID = "Model_1", add_bar = FALSE, main = "Model 1", 
-                   ylab = "")
+                   modelID = "Model_1", add_bar = FALSE, main = "Model 1")
 ```
 
 <br>
