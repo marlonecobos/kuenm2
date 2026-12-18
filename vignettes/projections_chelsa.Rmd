@@ -122,16 +122,14 @@ sapply(l, function(i) {
 
 #Check the files in the Raw_past
 list.files(raw_past_chelsa)
-#>  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"        "CHELSA_PMIP_CCSM4_BIO_12.tif"       
-#>  [4] "CHELSA_PMIP_CCSM4_BIO_15.tif"        "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"    
-#>  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"     "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   
-#> [10] "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"   
-#> [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif"
-#> [16] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif" "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"   
-#> [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"   
-#> [22] "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"   
-#> [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"   
-#> [28] "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"   
+#>  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"      "CHELSA_PMIP_CCSM4_BIO_07.tif"
+#>  [3] "CHELSA_PMIP_CCSM4_BIO_12.tif"      "CHELSA_PMIP_CCSM4_BIO_15.tif"
+#>  [5] "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"  "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"
+#>  [7] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"  "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"
+#>  [9] "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"  "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"
+#> [11] "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"  "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"
+#> [13] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"  "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"
+#> [15] "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"  "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"
 ```
 
 <br>
@@ -229,20 +227,14 @@ lgm_chelsa <- aggregate(lgm_m, fact = 20, fun = "mean")
 
 # Check variables names
 names(lgm_chelsa)
-#>  [1] "CHELSA_PMIP_CCSM4_BIO_01"        "CHELSA_PMIP_CCSM4_BIO_07"       
-#>  [3] "CHELSA_PMIP_CCSM4_BIO_12"        "CHELSA_PMIP_CCSM4_BIO_15"       
-#>  [5] "CHELSA_PMIP_CNRM-CM5_BIO_01"     "CHELSA_PMIP_CNRM-CM5_BIO_07"    
-#>  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12"     "CHELSA_PMIP_CNRM-CM5_BIO_15"    
-#>  [9] "CHELSA_PMIP_FGOALS-g2_BIO_01"    "CHELSA_PMIP_FGOALS-g2_BIO_07"   
-#> [11] "CHELSA_PMIP_FGOALS-g2_BIO_12"    "CHELSA_PMIP_FGOALS-g2_BIO_15"   
-#> [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07"
-#> [15] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15"
-#> [17] "CHELSA_PMIP_MIROC-ESM_BIO_01"    "CHELSA_PMIP_MIROC-ESM_BIO_07"   
-#> [19] "CHELSA_PMIP_MIROC-ESM_BIO_12"    "CHELSA_PMIP_MIROC-ESM_BIO_15"   
-#> [21] "CHELSA_PMIP_MPI-ESM-P_BIO_01"    "CHELSA_PMIP_MPI-ESM-P_BIO_07"   
-#> [23] "CHELSA_PMIP_MPI-ESM-P_BIO_12"    "CHELSA_PMIP_MPI-ESM-P_BIO_15"   
-#> [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01"    "CHELSA_PMIP_MRI-CGCM3_BIO_07"   
-#> [27] "CHELSA_PMIP_MRI-CGCM3_BIO_12"    "CHELSA_PMIP_MRI-CGCM3_BIO_15"
+#>  [1] "CHELSA_PMIP_CCSM4_BIO_01"      "CHELSA_PMIP_CCSM4_BIO_07"
+#>  [3] "CHELSA_PMIP_CCSM4_BIO_12"      "CHELSA_PMIP_CCSM4_BIO_15"
+#>  [5] "CHELSA_PMIP_MIROC-ESM_BIO_01"  "CHELSA_PMIP_MIROC-ESM_BIO_07"
+#>  [7] "CHELSA_PMIP_MIROC-ESM_BIO_12"  "CHELSA_PMIP_MIROC-ESM_BIO_15"
+#>  [9] "CHELSA_PMIP_MPI-ESM-P_BIO_01"  "CHELSA_PMIP_MPI-ESM-P_BIO_07"
+#> [11] "CHELSA_PMIP_MPI-ESM-P_BIO_12"  "CHELSA_PMIP_MPI-ESM-P_BIO_15"
+#> [13] "CHELSA_PMIP_MRI-CGCM3_BIO_01"  "CHELSA_PMIP_MRI-CGCM3_BIO_07"
+#> [15] "CHELSA_PMIP_MRI-CGCM3_BIO_12"  "CHELSA_PMIP_MRI-CGCM3_BIO_15"
 ```
 
 <br>
@@ -265,20 +257,20 @@ names(lgm_by_gcm) <- gcms
 
 <br>
 
-One important thing to note is that variables from LGM have different units compared to the current ones. In the current time, bio_1 have values in ºC, while in the LGM it has values in K * 10. bio_7 have values in ºC in the current time and in ºC * 10 in LGM. The current precipitation variables are in millimeters (mm) or percentage of variation (bio_15), while in the LGM they are in mm * 10 or % * 10. 
+One important thing to note is that variables from LGM have different units compared to the current ones. In the current time, bio1 has values in ºC, while in the LGM it has values in K * 10. bio7 has values in ºC in the current time and in ºC * 10 in LGM. The current precipitation variables are in millimeters (mm) or percentage of variation (bio15), while in the LGM they are in mm * 10 or % * 10. 
 
 ```{r check units, eval = FALSE}
 # Check values of variables in present
 #> minmax(present_chelsa[[c("bio1", "bio7", "bio12", "bio15")]])
-#>         bio1     bio7    bio12    bio15
-#> min 12.87700 10.11300 1211.605 10.32925
-#> max 24.70025 21.06125 3063.049 70.45125
+#>         bio1     bio7     bio12    bio15
+#> min 13.28300  6.29500  504.0120  8.34300
+#> max 25.90300 22.04900 3036.5840 94.84600
 
 # Check values of variables in LGM (CCSM4)
 minmax(lgm_by_gcm$CCSM4)
-#>         bio1     bio7    bio12    bio15
-#> min 2822.425 173.5125 10710.62  86.9125
-#> max 2946.758 219.7700 23159.20 659.0025
+#>         bio1    bio7     bio12   bio15
+#> min 2826.440 113.400  5847.500  87.880
+#> max 2968.760 251.470 23133.080 898.850
 ```
 
 <br>
@@ -297,9 +289,9 @@ lgm_fixed_units <- lapply(lgm_by_gcm, function(x) {
 
 # Check units
 minmax(lgm_fixed_units$CCSM4)
-#>         bio1     bio7    bio12    bio15
-#> min  9.24250 17.35125 1071.062  8.69125
-#> max 21.67575 21.97700 2315.920 65.90025
+#>         bio1     bio7     bio12    bio15
+#> min  9.64400 11.34000  584.7500  8.78800
+#> max 23.87600 25.14700 2313.3080 89.88500
 ```
 
 <br>
@@ -344,7 +336,7 @@ Now, we can use the function `organize_for_projection()` to organize the files i
 
 The function also allows to use a spatial object (`SpatVector`, `SpatRaster`, or `SpatExtent`) to mask the variables, and append names of static variables (i.e., topographic variables) to the climatic variables.
 
-first step is using `list.files(path, full.names = TRUE)` to list the path to the files representing present and LGM conditions. Remember, we save the processed current variables in the `present_dir` directory and the LGM variables in `dir_lgm`:
+first step is using `list.files(path, full.names = TRUE)` to list the path to the files representing present and LGM conditions. Remember, we save the processed current variables in the `dir_current` directory and the LGM variables in `dir_lgm`:
 
 ```{r set directory with examples do not show, include=FALSE}
 dir_current <- system.file("extdata", package = "kuenm2")
@@ -372,13 +364,10 @@ present_list  # Paths can be different in distinct computers
 
 # Past
 lgm_list  # Paths can be different in distinct computers
-#> [1] "Local\\Temp\\CHELSA_LGM_CCSM4.tif"       
-#> [2] "Local\\Temp\\CHELSA_LGM_CNRM-CM5.tif"    
-#> [3] "Local\\Temp\\CHELSA_LGM_FGOALS-g2.tif"   
-#> [4] "Local\\Temp\\CHELSA_LGM_IPSL-CM5A-LR.tif"
-#> [5] "Local\\Temp\\CHELSA_LGM_MIROC-ESM.tif"   
-#> [6] "Local\\Temp\\CHELSA_LGM_MPI-ESM-P.tif"   
-#> [7] "Local\\Temp\\CHELSA_LGM_MRI-CGCM3.tif"
+#> [1] "Local\\Temp\\CHELSA_LGM_CCSM4.tif"
+#> [2] "Local\\Temp\\CHELSA_LGM_MIROC-ESM.tif"
+#> [3] "Local\\Temp\\CHELSA_LGM_MPI-ESM-P.tif"
+#> [4] "Local\\Temp\\CHELSA_LGM_MRI-CGCM3.tif"
 ```
 
 <br>
@@ -497,7 +486,7 @@ pr
 #>   - Periods: LGM 
 #>   - GCMs: CCSM4 | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 
 #> All variables are located in the following root directory:
-#> C:/Users/wever/AppData/Local/Temp/RtmpIb6ySG/Projection_variables
+#> Temp/Projection_variables
 ```
 
 <br>

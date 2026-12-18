@@ -9,10 +9,14 @@ A \code{data.frame} with the following columns:
 \describe{
 \item{pr_bg}{Column indicating presences (1) and background (0).}
 \item{bio_1}{The extracted values for the variable bio_1 at presence and background points.}
-\item{bio_7}{The extracted values for the variable bio_12 at presence and background points.}
-\item{bio_12}{The extracted values for the variable bio_12 at presence and background points.}
-\item{bio_15}{The extracted values for the variable bio_15 at presence and background points.}
-\item{bio_15}{The extracted values for the variable soilType at presence and background points.}
+\item{bio_7}{The extracted values for the variable bio_7 at presence and
+background points.}
+\item{bio_12}{The extracted values for the variable bio_12 at presence and
+background points.}
+\item{bio_15}{The extracted values for the variable bio_15 at presence and
+background points.}
+\item{SoilType}{The extracted values for the variable SoilType at presence
+and background points.}
 }
 }
 \usage{

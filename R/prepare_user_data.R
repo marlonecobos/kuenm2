@@ -148,7 +148,7 @@
 #' # Prepare data for maxnet model
 #' maxnet_swd_user <- prepare_user_data(algorithm = "maxnet",
 #'                                      user_data = user_data, pr_bg = "pr_bg",
-#'                                      species = "Myrcia hatschbachii",
+#'                                      species = "Araucaria angustifolia",
 #'                                      categorical_variables = "SoilType",
 #'                                      features = c("l", "q", "p", "lq", "lqp"),
 #'                                      r_multiplier = c(0.1, 1, 2, 3, 5))
@@ -157,7 +157,7 @@
 #' # Prepare data for glm model
 #' glm_swd_user <- prepare_user_data(algorithm = "glm",
 #'                                   user_data = user_data, pr_bg = "pr_bg",
-#'                                   species = "Myrcia hatschbachii",
+#'                                   species = "Araucaria angustifolia",
 #'                                   categorical_variables = "SoilType",
 #'                                   features = c("l", "q", "p", "lq", "lqp"))
 #' glm_swd_user

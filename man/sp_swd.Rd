@@ -19,13 +19,14 @@ A \code{prepared_data} object with the following elements:
 \item{categorical_variables}{A \code{character} indicating the names of the categorical variables}
 \item{weights}{A \code{numeric} value specifying weights for the occurrence records. It's NULL, meaning it was not set weights.}
 \item{pca}{A \code{prcomp} object storing PCA information. Is NULL, meaning PCA was not performed}
-\item{algorithm}{A \code{character} indicating the algorithm (glm)}
+\item{algorithm}{A \code{character} indicating the algorithm (maxnet)}
 }
 }
 \usage{
 data("sp_swd")
 }
 \description{
-A \code{prepared_data} object resulted from \code{prepare_data()} to calibrate models using 'glm' algorithm.
+A \code{prepared_data} object resulted from \code{prepare_data()} to calibrate
+models using 'maxnet' algorithm.
 }
 \keyword{datasets}

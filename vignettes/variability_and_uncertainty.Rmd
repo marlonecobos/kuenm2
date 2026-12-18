@@ -78,7 +78,7 @@ When used in projects in which multiple projections were performed, these analys
 For more details about model projections, see ["Project Models to a Single Scenario"](model_predictions.html) and ["Project Models to Multiple Scenarios"](model_projections.html).
 
 ```{r create model_projections, warning=FALSE, results='hide'}
-# Import calib_results_maxnet
+# Import fitted_model_maxnet
 data("fitted_model_maxnet", package = "kuenm2")
 
 # Import path to raster files with future variables provided as example
@@ -88,7 +88,7 @@ in_dir <- system.file("extdata", package = "kuenm2")
 # Import raster layers (same used to calibrate and fit final models)
 var <- rast(system.file("extdata", "Current_variables.tif", package = "kuenm2"))
 
-# Get soilType
+# Get SoilType
 soiltype <- var$SoilType
 
 # Organize and structure WorldClim files
@@ -242,7 +242,7 @@ max(fitted_model_maxnet$calibration_data$bio_1)
 In contrast, in future scenarios, conditions are projected to become warmer. To illustrate this, let's import environmental variables from one of the GCMs (ACCESS-CM2) under the future scenario SSP5-8.5 and examine the maximum temperature:
 
 ```{r Highlight non-analogous}
-# Import variables from the 2081-2100 period (SSP585, GCM MIROC6)
+# Import variables from the 2081-2100 period (SSP585, GCM ACCESS-CM2)
 future_ACCESS_CM2 <- rast(file.path(out_dir_future,
                                 "2081-2100/ssp585/ACCESS-CM2/Variables.tif"))
 
@@ -355,7 +355,7 @@ The results in `towards_high_end` and `towards_low_end` identify which areas sho
 # Non-analogous conditions towards high values in the ACCESS-CM2 scenario
 terra::plot(mop_ssp585_2100$towards_high_end$`Future_2081-2100_ssp585_ACCESS-CM2`)
 
-# Non-analogous conditions towards low values in the MIROC6 scenario
+# Non-analogous conditions towards low values in the ACCESS-CM2 scenario
 terra::plot(mop_ssp585_2100$towards_low_end$`Future_2081-2100_ssp585_ACCESS-CM2`,
      main = names(mop_ssp585_2100$towards_low_end$`Future_2081-2100_ssp585_ACCESS-CM2`))
 ```
@@ -451,7 +451,7 @@ response_curve(models = fitted_model_maxnet, variable = "bio_15",
 
 <br>
 
-In the response curves for all variables, lower and higher values correspond to lower suitability, decreasing near the upper limit of training data (indicated by a dashed line). Beyond this upper limit, suitability remains towards to zero, thus, we are not concerned about extrapolation risks for these variables.
+In the response curves for all variables, lower and higher values correspond to lower suitability, decreasing near the upper limit of training data (indicated by a dashed line). Beyond this upper limit, suitability decreases toward low values, thus, we are not concerned about extrapolation risks for these variables.
 
 This example highlights why we strongly recommend interpreting MOP results alongside the response curves.
 

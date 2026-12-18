@@ -94,7 +94,7 @@ The package provides a function to import future climate variables downloaded fr
 
 To use this function, download the [future raster variables from WorldClim 2.1](https://worldclim.org/data/cmip6/cmip6climate.html) and save them all within the same folder. **DO NOT rename the files or the variables**, as the function relies on the patterns provided in the original files to work properly.
 
-The package also provides an example of raw variables downloaded from WorldClim 2.1. This example includes bioclimatic predictions for the period "2081-2100", for two SSPs (125 and 585) and two GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.
+The package also provides an example of raw variables downloaded from WorldClim 2.1. This example includes bioclimatic predictions for the period "2081-2100", for two SSPs (126 and 585) and two GCMs (ACCESS-CM2 and MIROC6), at 10 arc-minutes resolution.
 
 ```{r}
 # See raster files with future variables provided as example
@@ -184,13 +184,13 @@ The variables follow the standards of the first option (`"bio_"`).
 
 ## Static variables
 
-When predicting to other times, some variables could be static (i.e., they remain unchanged in scenarios of projections). The `static_variables` argument allows users to append static variables alongside the Bioclimatic ones. First, let's bring `soilType`, which will remain static in future scenarios (we will use it in a later step). 
+When predicting to other times, some variables could be static (i.e., they remain unchanged in scenarios of projections). The `static_variables` argument allows users to append static variables alongside the Bioclimatic ones. First, let's bring `SoilType`, which will remain static in future scenarios (we will use it in a later step). 
 
 ```{r static soil}
 # Import raster layers (same used to calibrate and fit final models)
 var <- rast(system.file("extdata", "Current_variables.tif", package = "kuenm2"))
 
-# Get soilType
+# Get SoilType
 soiltype <- var$SoilType
 ```
 
@@ -458,7 +458,7 @@ The function returns the same `changes_projections` object, but with color table
 
 <br>
 
-## Types os results
+## Types of results
 
 The `projection_changes()` function returns four types of results: binary model prediction, results by GCM, results by change, and a general summary considering all GCMs:
 

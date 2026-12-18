@@ -174,7 +174,7 @@ all_response_curves(fm, show_lines = TRUE)
 
 <br>
 
-To explore response curves of all variables for each model independently, the argument `model_ID` can be used. The plot will show variable response curves for the full model. 
+To explore response curves of all variables for each model independently, the argument `modelID` can be used. The plot will show variable response curves for the full model. 
 
 ```{r all var resps2}
 # All response curves for model 1
@@ -224,12 +224,8 @@ response_curve(models = fm, variable = "bio_15", ylab = "", las = 1)
 We can also specify which of the selected models should be used to generate the response curves:
 
 ```{r response ID}
-par(mfrow = c(2, 2), mar = c(4, 4, 2.5, 0.5))  # Set grid of plot
+par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))  # Set grid of plot
 response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
-               main = "Model_1", las = 1)
-response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
-               main = "Model_", ylab = "", las = 1)
-response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
                main = "Model_1", las = 1)
 response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
                main = "Model_1", ylab = "", las = 1)
@@ -295,7 +291,7 @@ All previous curve plots are showing responses to individual variables. Explorin
 
 ```{r bivariate}
 # First, let's check the terms in the models fitted
-## Model 192
+## Model 1
 fm$Models$Model_1$Full_model$betas
 
 # Example of a bivariate response plot 
@@ -305,16 +301,16 @@ bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15",
 
 <br>
 
-In the previous plot, the dashed lines represent the limits of the data used for model fitting, and darker colors represent higher suitability. Let's now compare the two models and check if there are any differences. Multiple bivariate response plots can be put together in a single plot if the suitability bar legend is not used.
+In the previous plot, the dashed lines represent the limits of the data used for model fitting, and darker colors represent higher suitability. Let's now compare two pairs of variables side by side for `Model_1`. Multiple bivariate response plots can be put together in a single plot if the suitability bar legend is not used.
 
 ```{r bivariate1}
 par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))
 
-# Bivariate response model 192 
+# Bivariate response (bio_1 vs. bio_15)
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15", 
                    modelID = "Model_1", add_bar = FALSE, main = "Model 1")
 
-# Bivariate response model 219 
+# Bivariate response (bio_1 vs. bio_12)
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12", 
                    modelID = "Model_1", add_bar = FALSE, main = "Model 1", 
                    ylab = "")
@@ -324,7 +320,7 @@ bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12",
 
 # Variable importance
 
-The relative importance of model predictors can be calculated exploring the deviance using the `var_importance()` function. This process starts by fitting the full model (`maxnet` or `glm`), which includes all predictors. Then, the function fits separate models excluding one predictor at a time, and quantifies how the removal affects model performance. The values of contribution are computed for variables by default, but explorations by terms are also possible using the argument `by_terms` (i.e., if the model includes linear and quadratic terms of a variable, the process will run for each of them separately).  
+The relative importance of model predictors can be calculated exploring the deviance using the `variable_importance()` function. This process starts by fitting the full model (`maxnet` or `glm`), which includes all predictors. Then, the function fits separate models excluding one predictor at a time, and quantifies how the removal affects model performance. The values of contribution are computed for variables by default, but explorations by terms are also possible using the argument `by_terms` (i.e., if the model includes linear and quadratic terms of a variable, the process will run for each of them separately).  
 
 By default, the function runs on a single core. You can enable parallel processing by setting `parallel = TRUE` and specifying the number of cores with `ncores`. Note that parallelization only speeds up the computation when there are many variables (e.g., >17) and the calibration dataset is large (e.g., over 15,000 total points).
 
@@ -339,9 +335,7 @@ imp <- variable_importance(models = fm, progress_bar = FALSE, verbose = FALSE)
 # Calculate variable importance
 imp <- variable_importance(models = fm)
 
-# Calculating variable contribution for model 1 of 2
-#   |======================================================================| 100%
-# Calculating variable contribution for model 2 of 2
+# Calculating variable contribution for model 1 of 1
 #   |======================================================================| 100%
 ```
 
@@ -377,7 +371,7 @@ imp_terms <- variable_importance(models = fm, by_terms = TRUE,
 # Check results
 imp_terms
 
-# Plot variable contribution for model 192
+# Plot variable contribution for Model 1
 par(cex = 0.7, mar = c(3, 4, 2.5, 0.5))  # Set grid of plot
 plot_importance(imp_terms, main = "Importance of variable terms")
 ```
@@ -459,7 +453,7 @@ res_ind$evaluation
 
 <br>
 
-All selected models have significant pROC values and show lower omission rates than expected based on the 10% omission threshold used for calibration (~4% of the independent records are predicted as unsuitable) .
+The selected model has a significant pROC value and shows a lower omission rate than expected based on the 10% omission threshold used for calibration (~4% of the independent records are predicted as unsuitable).
 
 For each records, the following MOP results are provided:
 

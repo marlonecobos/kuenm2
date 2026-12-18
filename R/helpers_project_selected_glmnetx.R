@@ -50,10 +50,6 @@ binarize_values <- function(x, v, new_value = 1) {
 calc_thr <- function(occ_suitability, thr = 0.1) {
   sort(occ_suitability)[round(length(occ_suitability) * thr) + 1]
 }
-# data <- readRDS("../test_kuenm2/Myrcia.RDS")
-# r <- rast("../test_kuenm2/Projection_results/Present/Brazil/General_consensus.tif")
-# thr <- calc_thr(r = r, data = data, consensus = "median", thr = 0.1)
-# thr
 
 
 #Helper function to calculate variance coming from replicates by gcm

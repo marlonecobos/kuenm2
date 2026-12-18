@@ -5,14 +5,14 @@
 \alias{swd_spatial_block}
 \title{Prepared data with spatial blocks created with ENMeval}
 \format{
-An object of class \code{prepared_data} of length 13.
+An object of class \code{prepared_data} of length 12.
 }
 \usage{
-data("sp_swd")
+data("swd_spatial_block")
 }
 \description{
 A \code{prepared_data} object resulted from \code{prepare_data()} to calibrate
-models using 'glmnet' algorithm. In this object, the original partitioning
+models using 'maxnet' algorithm. In this object, the original partitioning
 was replaced with spatial blocks generated using the \code{get.block()}
 method from the ENMeval R package.
 }

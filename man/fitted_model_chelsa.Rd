@@ -19,9 +19,13 @@ A \code{fitted_models} with the following elements:
 \item{omission_rate}{A \code{numeric} value indicating the omission rate used to evaluate models.}
 \item{thresholds}{A \code{numeric} vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in \code{calibration()}.}
 \item{algorithm}{A \code{character} string indicating the algorithm used (maxnet).}
-\item{partition_method}{A \code{character} string indicating the partitioning method used.}
-\item{n_replicates}{A \code{numeric} value indicating the number of replicates or folds.}
-\item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used for training when the partition method is 'subsample' or 'bootstrap'.}
+\item{replicate_method}{A \code{character} string indicating the
+replication method used.}
+\item{n_replicates}{A \code{numeric} value indicating the number of
+replicates or folds.}
+\item{sample_proportion}{A \code{numeric} value indicating the proportion
+of occurrences used for training when the replicate method is 'subsample'
+or 'bootstrap'.}
 }
 }
 \usage{

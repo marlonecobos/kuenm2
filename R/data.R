@@ -1,7 +1,8 @@
 #' Calibration Results (glm)
 #'
 #' @description
-#' A `calibration_results` object resulted from \code{calibration()} using maxnet algorithm
+#' A `calibration_results` object resulted from \code{calibration()} using the
+#' glm algorithm.
 #'
 #' @usage data("calib_results_glm")
 #'
@@ -12,7 +13,8 @@
 #'   \item{formula_grid}{A \code{data.frame} with the ID, formulas, and regularization multipliers of each candidate model}
 #'   \item{part_data}{A \code{list} with the partition data, where each element corresponds to a replicate and contains the **indices of the test points** for that replicate}
 #'   \item{partition_method}{A \code{character} indicating the partition method}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or k-folds}
+#'   \item{n_partitions}{A \code{numeric} value indicating the number of
+#'   partitions or k-folds.}
 #'   \item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used as train points when the partition method is 'subsample' or 'bootstrap'}
 #'   \item{data_xy}{A \code{data.frame} with the coordinates of the occurrence and background points}
 #'   \item{continuous_variables}{A \code{character} indicating the names of the continuous variables}
@@ -43,7 +45,8 @@
 #'   \item{formula_grid}{A \code{data.frame} with the ID, formulas, and regularization multipliers of each candidate model}
 #'   \item{part_data}{A \code{list} with the partition data, where each element corresponds to a replicate and contains the **indices of the test points** for that replicate}
 #'   \item{partition_method}{A \code{character} indicating the partition method}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or k-folds}
+#'   \item{n_partitions}{A \code{numeric} value indicating the number of
+#'   partitions or k-folds.}
 #'   \item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used as train points when the partition method is 'subsample' or 'bootstrap'}
 #'   \item{data_xy}{A \code{data.frame} with the coordinates of the occurrence and background points}
 #'   \item{continuous_variables}{A \code{character} indicating the names of the continuous variables}
@@ -96,9 +99,13 @@
 #'   \item{omission_rate}{A \code{numeric} value indicating the omission rate used to evaluate models.}
 #'   \item{thresholds}{A \code{numeric} vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in \code{calibration()}.}
 #'   \item{algorithm}{A \code{character} string indicating the algorithm used (maxnet).}
-#'   \item{partition_method}{A \code{character} string indicating the partitioning method used.}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or folds.}
-#'   \item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used for training when the partition method is 'subsample' or 'bootstrap'.}
+#'   \item{replicate_method}{A \code{character} string indicating the
+#'   replication method used.}
+#'   \item{n_replicates}{A \code{numeric} value indicating the number of
+#'   replicates or folds.}
+#'   \item{sample_proportion}{A \code{numeric} value indicating the proportion
+#'   of occurrences used for training when the replicate method is 'subsample'
+#'   or 'bootstrap'.}
 #'   }
 "fitted_model_chelsa"
 
@@ -123,9 +130,13 @@
 #'   \item{omission_rate}{A \code{numeric} value indicating the omission rate used to evaluate models.}
 #'   \item{thresholds}{A \code{numeric} vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in \code{calibration()}.}
 #'   \item{algorithm}{A \code{character} string indicating the algorithm used (maxnet).}
-#'   \item{partition_method}{A \code{character} string indicating the partitioning method used.}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or folds.}
-#'   \item{train_proportion}{A \code{numeric} value indicating the proportion of occurrences used for training when the partition method is 'subsample' or 'bootstrap'.}
+#'   \item{replicate_method}{A \code{character} string indicating the
+#'   replication method used.}
+#'   \item{n_replicates}{A \code{numeric} value indicating the number of
+#'   replicates or folds.}
+#'   \item{sample_proportion}{A \code{numeric} value indicating the proportion
+#'   of occurrences used for training when the replicate method is 'subsample'
+#'   or 'bootstrap'.}
 #'   }
 "fitted_model_maxnet"
 
@@ -135,7 +146,7 @@
 #' @description
 #' A list resulting from \code{flexsdm::part_sblock()}, used to partition occurrence and background localities into bins for training and evaluation. This object is used in the "Prepare Data for Model Calibration" vignette to demonstrate how to implement custom data partitions generated by \code{flexsdm} in \code{kuenm2}
 #'
-#' @usage data("enmeval_block")
+#' @usage data("flexsdm_block")
 #'
 #' @format A \code{list} with the following elements:
 #' \describe{
@@ -182,7 +193,7 @@
 #' Species Occurrence
 #'
 #' @description
-#' A \code{data.frame} containing the coordinates of 51 valid occurrences of
+#' A \code{data.frame} containing the coordinates of 394 valid occurrences of
 #' *Araucaria angustifolia* (a critically endangered conifer species native to
 #' South America). The valid occurrences were sourced from Trindade et al. (2025)
 #' and contains only the records retrieved from GBIF and SpeciesLink.
@@ -228,7 +239,8 @@
 #' Prepared Data for maxnet models
 #'
 #' @description
-#' A `prepared_data` object resulted from \code{prepare_data()} to calibrate models using 'glm' algorithm.
+#' A `prepared_data` object resulted from \code{prepare_data()} to calibrate
+#' models using 'maxnet' algorithm.
 #'
 #' @usage data("sp_swd")
 #'
@@ -246,7 +258,7 @@
 #'   \item{categorical_variables}{A \code{character} indicating the names of the categorical variables}
 #'   \item{weights}{A \code{numeric} value specifying weights for the occurrence records. It's NULL, meaning it was not set weights.}
 #'   \item{pca}{A \code{prcomp} object storing PCA information. Is NULL, meaning PCA was not performed}
-#'   \item{algorithm}{A \code{character} indicating the algorithm (glm)}
+#'   \item{algorithm}{A \code{character} indicating the algorithm (maxnet)}
 #'   }
 "sp_swd"
 
@@ -254,11 +266,11 @@
 #'
 #' @description
 #' A `prepared_data` object resulted from \code{prepare_data()} to calibrate
-#' models using 'glmnet' algorithm. In this object, the original partitioning
+#' models using 'maxnet' algorithm. In this object, the original partitioning
 #' was replaced with spatial blocks generated using the \code{get.block()}
 #' method from the ENMeval R package.
 #'
-#' @usage data("sp_swd")
+#' @usage data("swd_spatial_block")
 "swd_spatial_block"
 
 #' User Custom Calibration Data
@@ -272,10 +284,14 @@
 #' \describe{
 #'   \item{pr_bg}{Column indicating presences (1) and background (0).}
 #'   \item{bio_1}{The extracted values for the variable bio_1 at presence and background points.}
-#'   \item{bio_7}{The extracted values for the variable bio_12 at presence and background points.}
-#'   \item{bio_12}{The extracted values for the variable bio_12 at presence and background points.}
-#'   \item{bio_15}{The extracted values for the variable bio_15 at presence and background points.}
-#'   \item{bio_15}{The extracted values for the variable soilType at presence and background points.}
+#'   \item{bio_7}{The extracted values for the variable bio_7 at presence and
+#'   background points.}
+#'   \item{bio_12}{The extracted values for the variable bio_12 at presence and
+#'   background points.}
+#'   \item{bio_15}{The extracted values for the variable bio_15 at presence and
+#'   background points.}
+#'   \item{SoilType}{The extracted values for the variable SoilType at presence
+#'   and background points.}
 #' }
 "user_data"
 
@@ -286,23 +302,12 @@
 #'
 #' @usage data("fitted_model_concave")
 #'
-#' @format A \code{fitted_models} with the following elements:
+#' @format A \code{list} with the following elements:
 #' \describe{
-#'   \item{species}{Species names}
-#'   \item{Models}{A \code{list} with the fitted maxnet models (replicates and full models)}
-#'   \item{calibration_data}{A \code{data.frame} containing the variables extracted for presence and background points}
-#'   \item{continuous_variables}{A \code{character} indicating the names of the continuous variables}
-#'   \item{categorical_variables}{A \code{character} indicating the names of the categorical variables}
-#'   \item{selected_models}{A \code{data.frame} with formulas and evaluation metrics for each selected model}
-#'   \item{weights}{A \code{numeric} vector specifying weights for the occurrence records. \code{NULL} if no weights were set.}
-#'   \item{pca}{A \code{prcomp} object containing PCA results. \code{NULL} if PCA was not performed.}
-#'   \item{addsamplestobackground}{A \code{logical} value indicating whether to add any presence point not already included to the background.}
-#'   \item{omission_rate}{A \code{numeric} value indicating the omission rate used to evaluate models.}
-#'   \item{thresholds}{A \code{numeric} vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in \code{calibration()}.}
-#'   \item{algorithm}{A \code{character} string indicating the algorithm used (maxnet).}
-#'   \item{partition_method}{A \code{character} string indicating the partitioning method used.}
-#'   \item{n_replicates}{A \code{numeric} value indicating the number of replicates or folds.}
-#'   }
+#'   \item{Models}{A \code{list} with the fitted maxnet model (full model).}
+#'   \item{calibration_data}{A \code{data.frame} containing the variables
+#'   extracted for presence and background points.}
+#' }
 "fitted_model_concave"
 
 #' Independent Species Occurrence
@@ -322,7 +327,9 @@
 #'   \item{y}{Latitude.}
 #' }
 #' @references
-#' Oliveira_Filho, A.T. 2017. NeoTropTree, Flora arbórea da Região Neotropical: Um banco de dados envolvendo biogeografia, diversidade e conservação. Universidade Federal de Minas Gerais. (http://www.neotroptree,info).
+#' Oliveira-Filho, A.T. 2017. NeoTropTree, Flora arbórea da Região Neotropical:
+#' Um banco de dados envolvendo biogeografia, diversidade e conservação.
+#' Universidade Federal de Minas Gerais. (http://www.neotroptree.info).
 "new_occ"
 
 #### Document ext data ####

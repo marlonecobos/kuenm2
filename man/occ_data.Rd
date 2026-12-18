@@ -16,7 +16,7 @@ A \code{data.frame} with the following columns:
 data("occ_data")
 }
 \description{
-A \code{data.frame} containing the coordinates of 51 valid occurrences of
+A \code{data.frame} containing the coordinates of 394 valid occurrences of
 \emph{Araucaria angustifolia} (a critically endangered conifer species native to
 South America). The valid occurrences were sourced from Trindade et al. (2025)
 and contains only the records retrieved from GBIF and SpeciesLink.
