@@ -86,8 +86,8 @@ original_par <- par(no.readonly = TRUE)
 ### Example data
 
 We will use occurrence records provided within the `kuenm2` package.
-Most example data in the package is derived from [Trindade & Marques
-(2025)](https://doi.org/10.1111/jbi.70103). The `occ_data` object
+Most example data in the package is derived from [Trindade et
+al. (2025)](https://doi.org/10.1111/jbi.70103). The `occ_data` object
 contains 394 occurrences of *Araucaria angustifolia*, a critically
 endangered species of conifer. Although this example data set has three
 columns (species, x, and y), only two numeric columns with longitude and
@@ -115,8 +115,9 @@ arc-minute resolution, and a categorical variable (SoilType) from
 [SoilGrids](https://soilgrids.org/) aggregated to 10 arc-minutes. All
 variables have been masked using a polygon that delimits the area for
 model calibration. This polygon was derived from [Trindade et
-al. (2025)](NA), using dispersal simulations from the grinnell package
-[(Machado-Stredel et al., 2021](https://doi.org/10.21425/F5FBG48814)).
+al. (2025)](https://doi.org/10.1111/jbi.70103), using dispersal
+simulations from the grinnell package ([Machado-Stredel et al.,
+2021](https://doi.org/10.21425/F5FBG48814)).
 
 Note: At later steps, `kuenm2` helps users automate model transfers to
 multiple future and/or past scenarios. If using bioclimatic variables
@@ -385,9 +386,9 @@ data_user
 #> prepared_data object summary
 #> ============================
 #> Species: Araucaria angustifolia 
-#> Number of Records: 1349 
+#> Number of Records: 856 
 #>   - Presence: 394 
-#>   - Background: 955 
+#>   - Background: 462 
 #> Partition Method: bootstrap 
 #>   - Number of partitions: 4 
 #>   - Train proportion: 0.7 
@@ -429,7 +430,8 @@ Users can visualize the distribution of predictor values for occurrence
 records, background points, and the entire calibration area using
 histograms. An example is presented below. See full documentation with
 [`help(explore_calibration_hist)`](https://marlonecobos.github.io/kuenm2/reference/explore_calibration_hist.md)
-and `help(plot_explore_calibration)`.
+and
+[`help(plot_calibration_hist)`](https://marlonecobos.github.io/kuenm2/reference/plot_calibration_hist.md).
 
 ``` r
 
@@ -616,8 +618,8 @@ plot_explore_partition(explore_partition = mop_partition, space = "E",
 
   
 
-Note that in partitions 3 and 4, some occurrence records fall outside
-the environmental range of the other partitions
+Note that in some partitions, occurrence records fall outside the
+environmental range of the other partitions.
 
   
 
@@ -1078,8 +1080,8 @@ enmeval_block <- ENMeval::get.block(occs = calib_occ, bg = calib_bg)
 # Inspect the structure of the output
 str(enmeval_block)
 #> List of 2
-#>  $ occs.grp: num [1:51] 1 1 2 2 1 4 2 2 4 2 ...
-#>  $ bg.grp  : num [1:957] 2 4 4 1 3 3 3 1 1 3 ...
+#>  $ occs.grp: num [1:394] 4 1 3 2 3 2 4 1 2 3 ...
+#>  $ bg.grp  : num [1:955] 3 3 4 3 3 3 3 4 4 1 ...
 ```
 
   
@@ -1258,11 +1260,11 @@ flexsdm_block <- flexsdm::part_sblock(env_layer = var, data = calib_data,
 
 # See the structure of the object
 str(flexsdm_block$part)
-#> Classes ‘tbl_df’, ‘tbl’ and 'data.frame':    1008 obs. of  4 variables:
-#>  $ x    : num  -51.3 -50.6 -49.3 -49.8 -50.2 ...
-#>  $ y    : num  -29 -27.6 -27.8 -26.9 -28.2 ...
+#> Classes ‘tbl_df’, ‘tbl’ and 'data.frame':    1349 obs. of  4 variables:
+#>  $ x    : num  -46.7 -51.6 -49.6 -50.3 -50.8 ...
+#>  $ y    : num  -22.6 -27.8 -25.5 -27.8 -24.7 ...
 #>  $ pr_ab: num  1 1 1 1 1 1 1 1 1 1 ...
-#>  $ .part: int  3 1 3 2 3 3 1 4 4 3 ...
+#>  $ .part: int  3 4 3 1 2 4 3 4 1 2 ...
 ```
 
   

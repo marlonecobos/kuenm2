@@ -281,7 +281,7 @@ all_response_curves(fm, show_lines = TRUE)
   
 
 To explore response curves of all variables for each model
-independently, the argument `model_ID` can be used. The plot will show
+independently, the argument `modelID` can be used. The plot will show
 variable response curves for the full model.
 
 ``` r
@@ -365,12 +365,8 @@ generate the response curves:
 
 ``` r
 
-par(mfrow = c(2, 2), mar = c(4, 4, 2.5, 0.5))  # Set grid of plot
+par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))  # Set grid of plot
 response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
-               main = "Model_1", las = 1)
-response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
-               main = "Model_", ylab = "", las = 1)
-response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
                main = "Model_1", las = 1)
 response_curve(models = fm, variable = "bio_7", modelID = "Model_1", 
                main = "Model_1", ylab = "", las = 1)
@@ -439,9 +435,11 @@ the differences after setting `show_lines = TRUE`.
 ``` r
 
 par(mfrow = c(1, 2), mar = c(4, 4, 1, 0.5))  # Set grid of plot
-response_curve(models = fm, variable = "bio_1", extrapolation_factor = 0.5, 
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               extrapolation_factor = 0.5, show_variability = TRUE,
                las = 1)
-response_curve(models = fm, variable = "bio_1", extrapolation_factor = 0.5, 
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               extrapolation_factor = 0.5, show_variability = TRUE,
                show_lines = TRUE, ylab = "", las = 1)
 ```
 
@@ -454,7 +452,8 @@ the models to the response curve plot by setting `add_points = TRUE`:
 
 ``` r
 
-response_curve(models = fm, variable = "bio_1", show_lines = TRUE,
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1",
+               show_variability = TRUE, show_lines = TRUE,
                add_points = TRUE)
 ```
 
@@ -472,7 +471,7 @@ an example below:
 ``` r
 
 # First, let's check the terms in the models fitted
-## Model 192
+## Model 1
 fm$Models$Model_1$Full_model$betas
 #>         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) 
 #>  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 
@@ -492,7 +491,7 @@ bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15",
 
 In the previous plot, the dashed lines represent the limits of the data
 used for model fitting, and darker colors represent higher suitability.
-Let’s now compare the two models and check if there are any differences.
+Let’s now compare two pairs of variables side by side for `Model_1`.
 Multiple bivariate response plots can be put together in a single plot
 if the suitability bar legend is not used.
 
@@ -500,11 +499,11 @@ if the suitability bar legend is not used.
 
 par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))
 
-# Bivariate response model 192 
+# Bivariate response (bio_1 vs. bio_15)
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_15", 
                    modelID = "Model_1", add_bar = FALSE, main = "Model 1")
 
-# Bivariate response model 219 
+# Bivariate response (bio_1 vs. bio_12)
 bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12", 
                    modelID = "Model_1", add_bar = FALSE, main = "Model 1", 
                    ylab = "")
@@ -517,14 +516,16 @@ bivariate_response(models = fm, variable1 = "bio_1", variable2 = "bio_12",
 ## Variable importance
 
 The relative importance of model predictors can be calculated exploring
-the deviance using the `var_importance()` function. This process starts
-by fitting the full model (`maxnet` or `glm`), which includes all
-predictors. Then, the function fits separate models excluding one
-predictor at a time, and quantifies how the removal affects model
-performance. The values of contribution are computed for variables by
-default, but explorations by terms are also possible using the argument
-`by_terms` (i.e., if the model includes linear and quadratic terms of a
-variable, the process will run for each of them separately).
+the deviance using the
+[`variable_importance()`](https://marlonecobos.github.io/kuenm2/reference/variable_importance.md)
+function. This process starts by fitting the full model (`maxnet` or
+`glm`), which includes all predictors. Then, the function fits separate
+models excluding one predictor at a time, and quantifies how the removal
+affects model performance. The values of contribution are computed for
+variables by default, but explorations by terms are also possible using
+the argument `by_terms` (i.e., if the model includes linear and
+quadratic terms of a variable, the process will run for each of them
+separately).
 
 By default, the function runs on a single core. You can enable parallel
 processing by setting `parallel = TRUE` and specifying the number of
@@ -539,9 +540,7 @@ Variable importance is computed for all selected models by default:
 # Calculate variable importance
 imp <- variable_importance(models = fm)
 
-# Calculating variable contribution for model 1 of 2
-#   |======================================================================| 100%
-# Calculating variable contribution for model 2 of 2
+# Calculating variable contribution for model 1 of 1
 #   |======================================================================| 100%
 ```
 
@@ -611,7 +610,7 @@ imp_terms
 #> 11  bio_7:bio_15 0.0027863905 Model_1
 #> 12   bio_1:bio_7 0.0006673352 Model_1
 
-# Plot variable contribution for model 192
+# Plot variable contribution for Model 1
 par(cex = 0.7, mar = c(3, 4, 2.5, 0.5))  # Set grid of plot
 plot_importance(imp_terms, main = "Importance of variable terms")
 ```
@@ -751,10 +750,10 @@ res_ind$evaluation
 
   
 
-All selected models have significant pROC values and show lower omission
-rates than expected based on the 10% omission threshold used for
-calibration (~4% of the independent records are predicted as unsuitable)
-.
+The selected model has a significant pROC value and shows a lower
+omission rate than expected based on the 10% omission threshold used for
+calibration (~4% of the independent records are predicted as
+unsuitable).
 
 For each records, the following MOP results are provided:
 

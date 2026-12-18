@@ -224,16 +224,14 @@ create below, or following the script.</p>
 <span></span>
 <span><span class="co">#Check the files in the Raw_past</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">raw_past_chelsa</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"        "CHELSA_PMIP_CCSM4_BIO_07.tif"        "CHELSA_PMIP_CCSM4_BIO_12.tif"       </span></span>
-<span><span class="co">#&gt;  [4] "CHELSA_PMIP_CCSM4_BIO_15.tif"        "CHELSA_PMIP_CNRM-CM5_BIO_01.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_07.tif"    </span></span>
-<span><span class="co">#&gt;  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12.tif"     "CHELSA_PMIP_CNRM-CM5_BIO_15.tif"     "CHELSA_PMIP_FGOALS-g2_BIO_01.tif"   </span></span>
-<span><span class="co">#&gt; [10] "CHELSA_PMIP_FGOALS-g2_BIO_07.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_12.tif"    "CHELSA_PMIP_FGOALS-g2_BIO_15.tif"   </span></span>
-<span><span class="co">#&gt; [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07.tif" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12.tif"</span></span>
-<span><span class="co">#&gt; [16] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15.tif" "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"   </span></span>
-<span><span class="co">#&gt; [19] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"    "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"   </span></span>
-<span><span class="co">#&gt; [22] "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"    "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"   </span></span>
-<span><span class="co">#&gt; [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"    "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"   </span></span>
-<span><span class="co">#&gt; [28] "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"   </span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "CHELSA_PMIP_CCSM4_BIO_01.tif"      "CHELSA_PMIP_CCSM4_BIO_07.tif"</span></span>
+<span><span class="co">#&gt;  [3] "CHELSA_PMIP_CCSM4_BIO_12.tif"      "CHELSA_PMIP_CCSM4_BIO_15.tif"</span></span>
+<span><span class="co">#&gt;  [5] "CHELSA_PMIP_MIROC-ESM_BIO_01.tif"  "CHELSA_PMIP_MIROC-ESM_BIO_07.tif"</span></span>
+<span><span class="co">#&gt;  [7] "CHELSA_PMIP_MIROC-ESM_BIO_12.tif"  "CHELSA_PMIP_MIROC-ESM_BIO_15.tif"</span></span>
+<span><span class="co">#&gt;  [9] "CHELSA_PMIP_MPI-ESM-P_BIO_01.tif"  "CHELSA_PMIP_MPI-ESM-P_BIO_07.tif"</span></span>
+<span><span class="co">#&gt; [11] "CHELSA_PMIP_MPI-ESM-P_BIO_12.tif"  "CHELSA_PMIP_MPI-ESM-P_BIO_15.tif"</span></span>
+<span><span class="co">#&gt; [13] "CHELSA_PMIP_MRI-CGCM3_BIO_01.tif"  "CHELSA_PMIP_MRI-CGCM3_BIO_07.tif"</span></span>
+<span><span class="co">#&gt; [15] "CHELSA_PMIP_MRI-CGCM3_BIO_12.tif"  "CHELSA_PMIP_MRI-CGCM3_BIO_15.tif"</span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level3">
@@ -333,20 +331,14 @@ conditions:</p>
 <span></span>
 <span><span class="co"># Check variables names</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">lgm_chelsa</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "CHELSA_PMIP_CCSM4_BIO_01"        "CHELSA_PMIP_CCSM4_BIO_07"       </span></span>
-<span><span class="co">#&gt;  [3] "CHELSA_PMIP_CCSM4_BIO_12"        "CHELSA_PMIP_CCSM4_BIO_15"       </span></span>
-<span><span class="co">#&gt;  [5] "CHELSA_PMIP_CNRM-CM5_BIO_01"     "CHELSA_PMIP_CNRM-CM5_BIO_07"    </span></span>
-<span><span class="co">#&gt;  [7] "CHELSA_PMIP_CNRM-CM5_BIO_12"     "CHELSA_PMIP_CNRM-CM5_BIO_15"    </span></span>
-<span><span class="co">#&gt;  [9] "CHELSA_PMIP_FGOALS-g2_BIO_01"    "CHELSA_PMIP_FGOALS-g2_BIO_07"   </span></span>
-<span><span class="co">#&gt; [11] "CHELSA_PMIP_FGOALS-g2_BIO_12"    "CHELSA_PMIP_FGOALS-g2_BIO_15"   </span></span>
-<span><span class="co">#&gt; [13] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_01" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_07"</span></span>
-<span><span class="co">#&gt; [15] "CHELSA_PMIP_IPSL-CM5A-LR_BIO_12" "CHELSA_PMIP_IPSL-CM5A-LR_BIO_15"</span></span>
-<span><span class="co">#&gt; [17] "CHELSA_PMIP_MIROC-ESM_BIO_01"    "CHELSA_PMIP_MIROC-ESM_BIO_07"   </span></span>
-<span><span class="co">#&gt; [19] "CHELSA_PMIP_MIROC-ESM_BIO_12"    "CHELSA_PMIP_MIROC-ESM_BIO_15"   </span></span>
-<span><span class="co">#&gt; [21] "CHELSA_PMIP_MPI-ESM-P_BIO_01"    "CHELSA_PMIP_MPI-ESM-P_BIO_07"   </span></span>
-<span><span class="co">#&gt; [23] "CHELSA_PMIP_MPI-ESM-P_BIO_12"    "CHELSA_PMIP_MPI-ESM-P_BIO_15"   </span></span>
-<span><span class="co">#&gt; [25] "CHELSA_PMIP_MRI-CGCM3_BIO_01"    "CHELSA_PMIP_MRI-CGCM3_BIO_07"   </span></span>
-<span><span class="co">#&gt; [27] "CHELSA_PMIP_MRI-CGCM3_BIO_12"    "CHELSA_PMIP_MRI-CGCM3_BIO_15"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "CHELSA_PMIP_CCSM4_BIO_01"      "CHELSA_PMIP_CCSM4_BIO_07"</span></span>
+<span><span class="co">#&gt;  [3] "CHELSA_PMIP_CCSM4_BIO_12"      "CHELSA_PMIP_CCSM4_BIO_15"</span></span>
+<span><span class="co">#&gt;  [5] "CHELSA_PMIP_MIROC-ESM_BIO_01"  "CHELSA_PMIP_MIROC-ESM_BIO_07"</span></span>
+<span><span class="co">#&gt;  [7] "CHELSA_PMIP_MIROC-ESM_BIO_12"  "CHELSA_PMIP_MIROC-ESM_BIO_15"</span></span>
+<span><span class="co">#&gt;  [9] "CHELSA_PMIP_MPI-ESM-P_BIO_01"  "CHELSA_PMIP_MPI-ESM-P_BIO_07"</span></span>
+<span><span class="co">#&gt; [11] "CHELSA_PMIP_MPI-ESM-P_BIO_12"  "CHELSA_PMIP_MPI-ESM-P_BIO_15"</span></span>
+<span><span class="co">#&gt; [13] "CHELSA_PMIP_MRI-CGCM3_BIO_01"  "CHELSA_PMIP_MRI-CGCM3_BIO_07"</span></span>
+<span><span class="co">#&gt; [15] "CHELSA_PMIP_MRI-CGCM3_BIO_12"  "CHELSA_PMIP_MRI-CGCM3_BIO_15"</span></span></code></pre></div>
 <p><br></p>
 <p>Note that file names contain the information on the GCM. The trick
 here is using these patterns for grouping the variables:</p>
@@ -364,23 +356,23 @@ here is using these patterns for grouping the variables:</p>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">lgm_by_gcm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">gcms</span></span></code></pre></div>
 <p><br></p>
 <p>One important thing to note is that variables from LGM have different
-units compared to the current ones. In the current time, bio_1 have
-values in ºC, while in the LGM it has values in K * 10. bio_7 have
-values in ºC in the current time and in ºC * 10 in LGM. The current
-precipitation variables are in millimeters (mm) or percentage of
-variation (bio_15), while in the LGM they are in mm * 10 or % * 10.</p>
+units compared to the current ones. In the current time, bio1 has values
+in ºC, while in the LGM it has values in K * 10. bio7 has values in ºC
+in the current time and in ºC * 10 in LGM. The current precipitation
+variables are in millimeters (mm) or percentage of variation (bio15),
+while in the LGM they are in mm * 10 or % * 10.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check values of variables in present</span></span>
 <span><span class="co">#&gt; minmax(present_chelsa[[c("bio1", "bio7", "bio12", "bio15")]])</span></span>
-<span><span class="co">#&gt;         bio1     bio7    bio12    bio15</span></span>
-<span><span class="co">#&gt; min 12.87700 10.11300 1211.605 10.32925</span></span>
-<span><span class="co">#&gt; max 24.70025 21.06125 3063.049 70.45125</span></span>
+<span><span class="co">#&gt;         bio1     bio7     bio12    bio15</span></span>
+<span><span class="co">#&gt; min 13.28300  6.29500  504.0120  8.34300</span></span>
+<span><span class="co">#&gt; max 25.90300 22.04900 3036.5840 94.84600</span></span>
 <span></span>
 <span><span class="co"># Check values of variables in LGM (CCSM4)</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/minmax.html" class="external-link">minmax</a></span><span class="op">(</span><span class="va">lgm_by_gcm</span><span class="op">$</span><span class="va">CCSM4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         bio1     bio7    bio12    bio15</span></span>
-<span><span class="co">#&gt; min 2822.425 173.5125 10710.62  86.9125</span></span>
-<span><span class="co">#&gt; max 2946.758 219.7700 23159.20 659.0025</span></span></code></pre></div>
+<span><span class="co">#&gt;         bio1    bio7     bio12   bio15</span></span>
+<span><span class="co">#&gt; min 2826.440 113.400  5847.500  87.880</span></span>
+<span><span class="co">#&gt; max 2968.760 251.470 23133.080 898.850</span></span></code></pre></div>
 <p><br></p>
 <p>We need to convert these variables so they have the same units as the
 current variables:</p>
@@ -396,9 +388,9 @@ current variables:</p>
 <span></span>
 <span><span class="co"># Check units</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/minmax.html" class="external-link">minmax</a></span><span class="op">(</span><span class="va">lgm_fixed_units</span><span class="op">$</span><span class="va">CCSM4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;         bio1     bio7    bio12    bio15</span></span>
-<span><span class="co">#&gt; min  9.24250 17.35125 1071.062  8.69125</span></span>
-<span><span class="co">#&gt; max 21.67575 21.97700 2315.920 65.90025</span></span></code></pre></div>
+<span><span class="co">#&gt;         bio1     bio7     bio12    bio15</span></span>
+<span><span class="co">#&gt; min  9.64400 11.34000  584.7500  8.78800</span></span>
+<span><span class="co">#&gt; max 23.87600 25.14700 2313.3080 89.88500</span></span></code></pre></div>
 <p><br></p>
 <p>Now that we have the variables for LGM grouped by GCMs, with names
 and units fixed accordingly, we can write the files to disk. Remember
@@ -474,7 +466,7 @@ variables.</p>
 <p>first step is using <code>list.files(path, full.names = TRUE)</code>
 to list the path to the files representing present and LGM conditions.
 Remember, we save the processed current variables in the
-<code>present_dir</code> directory and the LGM variables in
+<code>dir_current</code> directory and the LGM variables in
 <code>dir_lgm</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Listing files in directories</span></span>
@@ -493,13 +485,10 @@ to the variables of each scenario:</p>
 <span></span>
 <span><span class="co"># Past</span></span>
 <span><span class="va">lgm_list</span>  <span class="co"># Paths can be different in distinct computers</span></span>
-<span><span class="co">#&gt; [1] "Local\\Temp\\CHELSA_LGM_CCSM4.tif"       </span></span>
-<span><span class="co">#&gt; [2] "Local\\Temp\\CHELSA_LGM_CNRM-CM5.tif"    </span></span>
-<span><span class="co">#&gt; [3] "Local\\Temp\\CHELSA_LGM_FGOALS-g2.tif"   </span></span>
-<span><span class="co">#&gt; [4] "Local\\Temp\\CHELSA_LGM_IPSL-CM5A-LR.tif"</span></span>
-<span><span class="co">#&gt; [5] "Local\\Temp\\CHELSA_LGM_MIROC-ESM.tif"   </span></span>
-<span><span class="co">#&gt; [6] "Local\\Temp\\CHELSA_LGM_MPI-ESM-P.tif"   </span></span>
-<span><span class="co">#&gt; [7] "Local\\Temp\\CHELSA_LGM_MRI-CGCM3.tif"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "Local\\Temp\\CHELSA_LGM_CCSM4.tif"</span></span>
+<span><span class="co">#&gt; [2] "Local\\Temp\\CHELSA_LGM_MIROC-ESM.tif"</span></span>
+<span><span class="co">#&gt; [3] "Local\\Temp\\CHELSA_LGM_MPI-ESM-P.tif"</span></span>
+<span><span class="co">#&gt; [4] "Local\\Temp\\CHELSA_LGM_MRI-CGCM3.tif"</span></span></code></pre></div>
 <p><br></p>
 <p>After checking files, we are ready to organize them:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -519,7 +508,7 @@ to the variables of each scenario:</p>
 <span>                        overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variables successfully organized in directory:</span></span>
-<span><span class="co">#&gt; /tmp/RtmpTw5Ddi/Projection_variables</span></span></code></pre></div>
+<span><span class="co">#&gt; /tmp/RtmpjVgYMq/Projection_variables</span></span></code></pre></div>
 <p><br></p>
 <p>We can check the files structured hierarchically in nested folders
 using the <code><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree()</a></code> function from the <code>fs</code>
@@ -599,7 +588,7 @@ files are stored:</p>
 <span><span class="co">#&gt;   - Periods: LGM </span></span>
 <span><span class="co">#&gt;   - GCMs: CCSM4 | MIROC-ESM | MPI-ESM-P | MRI-CGCM3 </span></span>
 <span><span class="co">#&gt; All variables are located in the following root directory:</span></span>
-<span><span class="co">#&gt; C:/Users/wever/AppData/Local/Temp/RtmpIb6ySG/Projection_variables</span></span></code></pre></div>
+<span><span class="co">#&gt; Temp/Projection_variables</span></span></code></pre></div>
 <p><br></p>
 </div>
 <div class="section level2">

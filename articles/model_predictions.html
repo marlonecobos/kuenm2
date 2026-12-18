@@ -363,15 +363,21 @@ as <code>range</code> and <code>stdev</code> reflect overall variability
 across both replicates and models.</li>
 <li>
 <strong><code>"models"</code>:</strong> First summarizes each
-selected model for a given consensus metric, and then computes that same
-metric across the resulting model summaries. In this case, dispersion
-metrics such as <code>range</code> and <code>stdev</code> reflect
-overall variability across models.</li>
+selected model’s central tendency across its replicates (using
+<code>"median"</code> if requested, otherwise <code>"mean"</code>), and
+then computes each consensus metric across those per-model summaries. In
+this case, dispersion metrics such as <code>range</code> and
+<code>stdev</code> reflect variability across models.</li>
 </ul>
-<p>For example, when <code>consensus_general_across = "models"</code>,
-the function computes the mean/median/range/stdev across replicates for
-each selected model, and then takes the mean/median/range/stdev across
-those metrics.</p>
+<p>For example, when multiple models are selected and
+<code>consensus_general_across = "models"</code>, the function computes
+a central-tendency summary across replicates for each selected model,
+and then takes the <code>mean</code>, <code>median</code>,
+<code>range</code>, and <code>stdev</code> across those model summaries.
+Note that in this example <code>fitted_model_maxnet</code> contains only
+one selected model (<code>Model_1</code>), so both options reuse the
+single model’s consensus and the resulting difference maps are zero
+everywhere.</p>
 <p>In theory, the choice between pooling across replicates or
 summarizing across models has less impact on central tendency metrics
 such as the mean, while having a stronger effect on dispersion metrics
@@ -475,7 +481,7 @@ For example, let’s examine the response curve of the Maxnet model for
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fitted_model_maxnet</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, </span>
 <span>               extrapolation_factor <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="model_predictions_files/figure-html/response%20bio_7-1.png" class="r-plt" alt="" width="455"></p>
+<p><img src="model_predictions_files/figure-html/response%20bio_1-1.png" class="r-plt" alt="" width="455"></p>
 <p><br></p>
 <p>Note that higher suitability occurs at low values of the temperature
 range. However, the lower limit of the calibration data used to fit the
@@ -504,7 +510,7 @@ hypothetical scenario where <code>bio_1</code> has very low values:</p>
 <span><span class="co"># Create new scenario</span></span>
 <span><span class="va">new_var</span> <span class="op">&lt;-</span> <span class="va">var</span></span>
 <span></span>
-<span><span class="co"># Replace bio_1 with new_bio7 in this scenario</span></span>
+<span><span class="co"># Replace bio_1 with new_bio1 in this scenario</span></span>
 <span><span class="va">new_var</span><span class="op">$</span><span class="va">bio_1</span> <span class="op">&lt;-</span> <span class="va">new_bio1</span></span>
 <span></span>
 <span><span class="co"># Plot the differences</span></span>
@@ -558,7 +564,7 @@ variables (<code>extrapolation_type = "EC"</code>):</p>
 <p><img src="model_predictions_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="455"></p>
 <p><br></p>
 <p>Note that when we clamp the variables, regions with extremely low
-values of (the hypothetical) <code>bio_1</code> exhibit lower predicted
+values of (the hypothetical) <code>bio_1</code> exhibit higher predicted
 suitability values compared to when free extrapolation is allowed.</p>
 <p>By default, when <code>extrapolation_type = "EC"</code> is set, all
 variables are clamped. You can specify which variables to clamp using

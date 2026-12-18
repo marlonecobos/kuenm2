@@ -61,47 +61,12 @@
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A <code>fitted_models</code> with the following elements:</p><dl><dt>species</dt>
-<dd><p>Species names</p></dd>
-
-<dt>Models</dt>
-<dd><p>A <code>list</code> with the fitted maxnet models (replicates and full models)</p></dd>
+    <p>A <code>list</code> with the following elements:</p><dl><dt>Models</dt>
+<dd><p>A <code>list</code> with the fitted maxnet model (full model).</p></dd>
 
 <dt>calibration_data</dt>
-<dd><p>A <code>data.frame</code> containing the variables extracted for presence and background points</p></dd>
-
-<dt>continuous_variables</dt>
-<dd><p>A <code>character</code> indicating the names of the continuous variables</p></dd>
-
-<dt>categorical_variables</dt>
-<dd><p>A <code>character</code> indicating the names of the categorical variables</p></dd>
-
-<dt>selected_models</dt>
-<dd><p>A <code>data.frame</code> with formulas and evaluation metrics for each selected model</p></dd>
-
-<dt>weights</dt>
-<dd><p>A <code>numeric</code> vector specifying weights for the occurrence records. <code>NULL</code> if no weights were set.</p></dd>
-
-<dt>pca</dt>
-<dd><p>A <code>prcomp</code> object containing PCA results. <code>NULL</code> if PCA was not performed.</p></dd>
-
-<dt>addsamplestobackground</dt>
-<dd><p>A <code>logical</code> value indicating whether to add any presence point not already included to the background.</p></dd>
-
-<dt>omission_rate</dt>
-<dd><p>A <code>numeric</code> value indicating the omission rate used to evaluate models.</p></dd>
-
-<dt>thresholds</dt>
-<dd><p>A <code>numeric</code> vector with thresholds used to binarize each replicate and the consensus (mean and median), calculated based on the omission rate defined in <code><a href="calibration.html">calibration()</a></code>.</p></dd>
-
-<dt>algorithm</dt>
-<dd><p>A <code>character</code> string indicating the algorithm used (maxnet).</p></dd>
-
-<dt>partition_method</dt>
-<dd><p>A <code>character</code> string indicating the partitioning method used.</p></dd>
-
-<dt>n_replicates</dt>
-<dd><p>A <code>numeric</code> value indicating the number of replicates or folds.</p></dd>
+<dd><p>A <code>data.frame</code> containing the variables
+extracted for presence and background points.</p></dd>
 
 
 </dl></div>

@@ -2,7 +2,7 @@
 
 A `prepared_data` object resulted from
 [`prepare_data()`](https://marlonecobos.github.io/kuenm2/reference/prepare_data.md)
-to calibrate models using 'glm' algorithm.
+to calibrate models using 'maxnet' algorithm.
 
 ## Usage
 
@@ -38,9 +38,9 @@ A `prepared_data` object with the following elements:
 
   A `character` indicating the partition method
 
-- n_replicates:
+- n_partitions:
 
-  A `numeric` value indicating the number of replicates or k-folds
+  A `numeric` value indicating the number of partitions or k-folds
 
 - train_proportion:
 
@@ -72,4 +72,4 @@ A `prepared_data` object with the following elements:
 
 - algorithm:
 
-  A `character` indicating the algorithm (glm)
+  A `character` indicating the algorithm (maxnet)

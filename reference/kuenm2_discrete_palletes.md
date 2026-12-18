@@ -19,5 +19,4 @@ A `list` with the following color palettes: "alphabet", "alphabet2",
 ## References
 
 Wright K (2023). pals: Color Palettes, Colormaps, and Tools to Evaluate
-Them\_. R package version 1.8,
-<https://CRAN.R-project.org/package=pals>.
+Them. R package version 1.8, <https://CRAN.R-project.org/package=pals>.

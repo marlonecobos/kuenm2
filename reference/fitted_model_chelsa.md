@@ -71,15 +71,15 @@ A `fitted_models` with the following elements:
 
   A `character` string indicating the algorithm used (maxnet).
 
-- partition_method:
+- replicate_method:
 
-  A `character` string indicating the partitioning method used.
+  A `character` string indicating the replication method used.
 
 - n_replicates:
 
   A `numeric` value indicating the number of replicates or folds.
 
-- train_proportion:
+- sample_proportion:
 
   A `numeric` value indicating the proportion of occurrences used for
-  training when the partition method is 'subsample' or 'bootstrap'.
+  training when the replicate method is 'subsample' or 'bootstrap'.

@@ -81,7 +81,7 @@ Scenarios”](https://marlonecobos.github.io/kuenm2/articles/model_projections.m
 
 ``` r
 
-# Import calib_results_maxnet
+# Import fitted_model_maxnet
 data("fitted_model_maxnet", package = "kuenm2")
 
 # Import path to raster files with future variables provided as example
@@ -91,7 +91,7 @@ in_dir <- system.file("extdata", package = "kuenm2")
 # Import raster layers (same used to calibrate and fit final models)
 var <- rast(system.file("extdata", "Current_variables.tif", package = "kuenm2"))
 
-# Get soilType
+# Get SoilType
 soiltype <- var$SoilType
 
 # Organize and structure WorldClim files
@@ -106,7 +106,7 @@ organize_future_worldclim(input_dir = in_dir,  # Path to the raw variables from 
                           progress_bar = FALSE, overwrite = TRUE)
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmpSgE5wH/Future_raw
+#> /tmp/RtmpZThFqx/Future_raw
 
 # Create a "Current_raw" folder in a temporary directory
 # and copy the rawvariables there.
@@ -309,7 +309,7 @@ examine the maximum temperature:
 
 ``` r
 
-# Import variables from the 2081-2100 period (SSP585, GCM MIROC6)
+# Import variables from the 2081-2100 period (SSP585, GCM ACCESS-CM2)
 future_ACCESS_CM2 <- rast(file.path(out_dir_future,
                                 "2081-2100/ssp585/ACCESS-CM2/Variables.tif"))
 
@@ -509,7 +509,7 @@ terra::plot(mop_ssp585_2100$towards_high_end$`Future_2081-2100_ssp585_ACCESS-CM2
 ``` r
 
 
-# Non-analogous conditions towards low values in the MIROC6 scenario
+# Non-analogous conditions towards low values in the ACCESS-CM2 scenario
 terra::plot(mop_ssp585_2100$towards_low_end$`Future_2081-2100_ssp585_ACCESS-CM2`,
      main = names(mop_ssp585_2100$towards_low_end$`Future_2081-2100_ssp585_ACCESS-CM2`))
 ```
@@ -653,8 +653,8 @@ response_curve(models = fitted_model_maxnet, variable = "bio_15",
 In the response curves for all variables, lower and higher values
 correspond to lower suitability, decreasing near the upper limit of
 training data (indicated by a dashed line). Beyond this upper limit,
-suitability remains towards to zero, thus, we are not concerned about
-extrapolation risks for these variables.
+suitability decreases toward low values, thus, we are not concerned
+about extrapolation risks for these variables.
 
 This example highlights why we strongly recommend interpreting MOP
 results alongside the response curves.

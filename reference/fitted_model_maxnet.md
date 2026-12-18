@@ -2,7 +2,7 @@
 
 A maxnet `fitted_models` object resulting from
 [`fit_selected()`](https://marlonecobos.github.io/kuenm2/reference/fit_selected.md)
-using calibration data with based on WorldClim variables.
+using calibration data based on WorldClim variables.
 
 ## Usage
 
@@ -71,15 +71,15 @@ A `fitted_models` with the following elements:
 
   A `character` string indicating the algorithm used (maxnet).
 
-- partition_method:
+- replicate_method:
 
-  A `character` string indicating the partitioning method used.
+  A `character` string indicating the replication method used.
 
 - n_replicates:
 
   A `numeric` value indicating the number of replicates or folds.
 
-- train_proportion:
+- sample_proportion:
 
   A `numeric` value indicating the proportion of occurrences used for
-  training when the partition method is 'subsample' or 'bootstrap'.
+  training when the replicate method is 'subsample' or 'bootstrap'.

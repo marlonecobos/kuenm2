@@ -25,8 +25,8 @@ A `data.frame` with the following columns:
 
 - bio_7:
 
-  The extracted values for the variable bio_12 at presence and
-  background points.
+  The extracted values for the variable bio_7 at presence and background
+  points.
 
 - bio_12:
 
@@ -38,7 +38,7 @@ A `data.frame` with the following columns:
   The extracted values for the variable bio_15 at presence and
   background points.
 
-- bio_15:
+- SoilType:
 
-  The extracted values for the variable soilType at presence and
+  The extracted values for the variable SoilType at presence and
   background points.

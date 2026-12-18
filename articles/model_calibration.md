@@ -84,8 +84,9 @@ d_maxnet <- prepare_data(algorithm = "maxnet",
                          partition_method = "kfolds", 
                          n_partitions = 4,
                          n_background = 1000,
-                         features = c("l", "q", "lq", "lqp"),
-                         r_multiplier = c(0.1, 1, 2))
+                         min_number = 4,
+                         features = "lqp",
+                         r_multiplier = c(0.5, 1, 2))
 
 # Prepare data for glm model
 d_glm <- prepare_data(algorithm = "glm",
@@ -94,11 +95,11 @@ d_glm <- prepare_data(algorithm = "glm",
                       raster_variables = var,
                       species = "Araucaria angustifolia",
                       categorical_variables = "SoilType", 
-                      partition_method = "bootstrap", 
-                      n_partitions = 10, 
-                      train_proportion = 0.7,
-                      n_background = 300,
-                      features = c("l", "q", "p", "lq", "lqp"),
+                      partition_method = "kfolds", 
+                      n_partitions = 4, 
+                      n_background = 500,
+                      min_number = 4,
+                      features = c("lq", "lqp"),
                       r_multiplier = NULL)  # Not necessary with glms
 ```
 
@@ -172,13 +173,13 @@ m_maxnet <- calibration(data = d_maxnet,
 #   |=====================================================================| 100%
 # 
 # Model selection step:
-# Selecting best among 300 models.
+# Selecting best among 18 models.
 # Calculating pROC...
 # 
-# Filtering 300 models.
+# Filtering 18 models.
 # Removing 0 model(s) because they failed to fit.
-# 135 models were selected with omission rate below 10%.
-# Selecting 2 final model(s) with delta AIC <2.
+# 6 models were selected with omission rate within tolerance of 10%.
+# Selecting 1 final model(s) with delta AIC <2.
 # Validating pROC of selected models...
 #   |=====================================================================| 100%
 # All selected models have significant pROC values.
@@ -263,9 +264,10 @@ print(m_maxnet)
 
   
 
-In this example, of the 300 candidate **maxnet** models fitted, two were
-selected based on a significant pROC value, a low omission error
-(\<10%), and a low AIC score (\<2).
+In this example, of the 18 candidate **maxnet** models fitted, one model
+(`ID = 1`) was selected based on a significant pROC value, low omission
+error (within tolerance of 10%), and the lowest AICc score (delta AIC \<
+2).
 
   
 
@@ -276,7 +278,7 @@ are selected with this algorithm:
 
 ``` r
 
-#Calibrate maxnet models
+# Calibrate GLM models
 m_glm <- calibration(data = d_glm, 
                      error_considered = c(5, 10),
                      omission_rate = 10,
@@ -285,12 +287,12 @@ m_glm <- calibration(data = d_glm,
 # Task 1/1: fitting and evaluating models:
 #   |=====================================================================| 100%
 # Model selection step:
-# Selecting best among 122 models.
+# Selecting best among 12 models.
 # Calculating pROC...
 # 
-# Filtering 122 models.
+# Filtering 12 models.
 # Removing 0 model(s) because they failed to fit.
-# 21 models were selected with omission rate below 10%.
+# Removing 5 model(s) with concave curves.
 # Selecting 1 final model(s) with delta AIC <2.
 # Validating pROC of selected models...
 #   |=====================================================================| 100%
@@ -299,7 +301,7 @@ m_glm <- calibration(data = d_glm,
 
   
 
-Now, instead of two selected models, we have only one:
+With the GLM algorithm, one model (`ID = 1`) is also selected:
 
 ``` r
 
@@ -346,8 +348,10 @@ model training.
 
   
 
-In our example, none of the maxnet selected models have concave
-responses, but the GLM selected had at least one concave response:
+In our example, neither the maxnet nor the GLM selected model has
+concave responses (`Is_concave = FALSE`), because
+`remove_concave = TRUE` was used and 5 concave GLM candidate models were
+excluded during model selection:
 
 ``` r
 
@@ -392,14 +396,14 @@ m_unimodal <- calibration(data = d_maxnet,
 #   |=====================================================================| 100%
 # 
 # Model selection step:
-# Selecting best among 300 models.
+# Selecting best among 18 models.
 # Calculating pROC...
 # 
-# Filtering 300 models.
+# Filtering 18 models.
 # Removing 0 model(s) because they failed to fit.
-# Removing 39 model(s) with concave curves.
-# 110 models were selected with omission rate below 10%.
-# Selecting 2 final model(s) with delta AIC <2.
+# Removing 0 model(s) with concave curves.
+# 6 models were selected with omission rate within tolerance of 10%.
+# Selecting 1 final model(s) with delta AIC <2.
 # Validating pROC of selected models...
 #   |=====================================================================| 100%
 # All selected models have significant pROC values.
@@ -525,7 +529,7 @@ new_m_maxnet$selected_models[,c("ID", "Formulas", "R_multiplier",
 #>                                                                                                                                                                              Formulas
 #> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
 #>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 1          0.5                  0.0633                 1.286705 5276.495
+#> 1          0.5                  0.0633                 1.287489 5276.495
 #>   Is_concave
 #> 1      FALSE
 ```
@@ -575,7 +579,7 @@ new_summary$selected_models[, c("ID", "Formulas", "R_multiplier",
 #>                                                                                                                                                                              Formulas
 #> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
 #>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 1          0.5                  0.0633                 1.286364 5276.495
+#> 1          0.5                  0.0633                 1.286358 5276.495
 #>   Is_concave
 #> 1      FALSE
 ```
@@ -603,7 +607,7 @@ selected models in the `calibration_results` object.
 m_maxnet$selected_models$ID
 #> [1] 1
 
-# Response curves for model 192
+# Response curves for Model 1
 partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID[[1]])
 ```
 
@@ -621,16 +625,8 @@ for each of the variables used in the model. Each panel shows:
 - Dashed lines representing the limits of the environmental values in
   the data used to fit models.
 
-The same can be done for each of the models selected. Below is a plot
-for the second model selected in this example.
-
-``` r
-
-# Response curves for model 219
-partition_response_curves(calibration_results = m_maxnet, modelID = m_maxnet$selected_models$ID)
-```
-
-![](model_calibration_files/figure-html/extrap_partitions1-1.png)
+If multiple models are selected, the same function can be called for
+each selected `modelID`.
 
   
 

@@ -175,7 +175,7 @@ variability and uncertainty estimations.</p>
 and <a href="model_projections.html">“Project Models to Multiple
 Scenarios”</a>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Import calib_results_maxnet</span></span>
+<code class="sourceCode R"><span><span class="co"># Import fitted_model_maxnet</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"fitted_model_maxnet"</span>, package <span class="op">=</span> <span class="st">"kuenm2"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Import path to raster files with future variables provided as example</span></span>
@@ -185,7 +185,7 @@ Scenarios”</a>.</p>
 <span><span class="co"># Import raster layers (same used to calibrate and fit final models)</span></span>
 <span><span class="va">var</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"Current_variables.tif"</span>, package <span class="op">=</span> <span class="st">"kuenm2"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Get soilType</span></span>
+<span><span class="co"># Get SoilType</span></span>
 <span><span class="va">soiltype</span> <span class="op">&lt;-</span> <span class="va">var</span><span class="op">$</span><span class="va">SoilType</span></span>
 <span></span>
 <span><span class="co"># Organize and structure WorldClim files</span></span>
@@ -200,7 +200,7 @@ Scenarios”</a>.</p>
 <span>                          progress_bar <span class="op">=</span> <span class="cn">FALSE</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Variables successfully organized in directory:</span></span>
-<span><span class="co">#&gt; /tmp/RtmpSgE5wH/Future_raw</span></span>
+<span><span class="co">#&gt; /tmp/RtmpZThFqx/Future_raw</span></span>
 <span></span>
 <span><span class="co"># Create a "Current_raw" folder in a temporary directory</span></span>
 <span><span class="co"># and copy the rawvariables there.</span></span>
@@ -353,7 +353,7 @@ warmer. To illustrate this, let’s import environmental variables from
 one of the GCMs (ACCESS-CM2) under the future scenario SSP5-8.5 and
 examine the maximum temperature:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Import variables from the 2081-2100 period (SSP585, GCM MIROC6)</span></span>
+<code class="sourceCode R"><span><span class="co"># Import variables from the 2081-2100 period (SSP585, GCM ACCESS-CM2)</span></span>
 <span><span class="va">future_ACCESS_CM2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out_dir_future</span>,</span>
 <span>                                <span class="st">"2081-2100/ssp585/ACCESS-CM2/Variables.tif"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -522,7 +522,7 @@ training data.</p>
 <p><img src="variability_and_uncertainty_files/figure-html/plot%20towards%20end-1.png" class="r-plt" alt="" width="95%"></p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
-<span><span class="co"># Non-analogous conditions towards low values in the MIROC6 scenario</span></span>
+<span><span class="co"># Non-analogous conditions towards low values in the ACCESS-CM2 scenario</span></span>
 <span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mop_ssp585_2100</span><span class="op">$</span><span class="va">towards_low_end</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585_ACCESS-CM2`</span>,</span>
 <span>     main <span class="op">=</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">mop_ssp585_2100</span><span class="op">$</span><span class="va">towards_low_end</span><span class="op">$</span><span class="va">`Future_2081-2100_ssp585_ACCESS-CM2`</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="variability_and_uncertainty_files/figure-html/plot%20towards%20end-2.png" class="r-plt" alt="" width="95%"></p>
@@ -633,8 +633,8 @@ layers as <code>new_data</code>:</p>
 <p>In the response curves for all variables, lower and higher values
 correspond to lower suitability, decreasing near the upper limit of
 training data (indicated by a dashed line). Beyond this upper limit,
-suitability remains towards to zero, thus, we are not concerned about
-extrapolation risks for these variables.</p>
+suitability decreases toward low values, thus, we are not concerned
+about extrapolation risks for these variables.</p>
 <p>This example highlights why we strongly recommend interpreting MOP
 results alongside the response curves.</p>
 <p><br></p>

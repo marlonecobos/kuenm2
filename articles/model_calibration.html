@@ -166,8 +166,9 @@ using the maxnet as the algorithm, and another with GLMs:</p>
 <span>                         partition_method <span class="op">=</span> <span class="st">"kfolds"</span>, </span>
 <span>                         n_partitions <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>                         n_background <span class="op">=</span> <span class="fl">1000</span>,</span>
-<span>                         features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"l"</span>, <span class="st">"q"</span>, <span class="st">"lq"</span>, <span class="st">"lqp"</span><span class="op">)</span>,</span>
-<span>                         r_multiplier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span>                         min_number <span class="op">=</span> <span class="fl">4</span>,</span>
+<span>                         features <span class="op">=</span> <span class="st">"lqp"</span>,</span>
+<span>                         r_multiplier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Prepare data for glm model</span></span>
 <span><span class="va">d_glm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/prepare_data.html">prepare_data</a></span><span class="op">(</span>algorithm <span class="op">=</span> <span class="st">"glm"</span>,</span>
@@ -176,11 +177,11 @@ using the maxnet as the algorithm, and another with GLMs:</p>
 <span>                      raster_variables <span class="op">=</span> <span class="va">var</span>,</span>
 <span>                      species <span class="op">=</span> <span class="st">"Araucaria angustifolia"</span>,</span>
 <span>                      categorical_variables <span class="op">=</span> <span class="st">"SoilType"</span>, </span>
-<span>                      partition_method <span class="op">=</span> <span class="st">"bootstrap"</span>, </span>
-<span>                      n_partitions <span class="op">=</span> <span class="fl">10</span>, </span>
-<span>                      train_proportion <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>                      n_background <span class="op">=</span> <span class="fl">300</span>,</span>
-<span>                      features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"l"</span>, <span class="st">"q"</span>, <span class="st">"p"</span>, <span class="st">"lq"</span>, <span class="st">"lqp"</span><span class="op">)</span>,</span>
+<span>                      partition_method <span class="op">=</span> <span class="st">"kfolds"</span>, </span>
+<span>                      n_partitions <span class="op">=</span> <span class="fl">4</span>, </span>
+<span>                      n_background <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>                      min_number <span class="op">=</span> <span class="fl">4</span>,</span>
+<span>                      features <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lq"</span>, <span class="st">"lqp"</span><span class="op">)</span>,</span>
 <span>                      r_multiplier <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span>  <span class="co"># Not necessary with glms</span></span></code></pre></div>
 <p><br></p>
 </div>
@@ -249,13 +250,13 @@ detect the number of available cores on your machine, run
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># </span></span>
 <span><span class="co"># Model selection step:</span></span>
-<span><span class="co"># Selecting best among 300 models.</span></span>
+<span><span class="co"># Selecting best among 18 models.</span></span>
 <span><span class="co"># Calculating pROC...</span></span>
 <span><span class="co"># </span></span>
-<span><span class="co"># Filtering 300 models.</span></span>
+<span><span class="co"># Filtering 18 models.</span></span>
 <span><span class="co"># Removing 0 model(s) because they failed to fit.</span></span>
-<span><span class="co"># 135 models were selected with omission rate below 10%.</span></span>
-<span><span class="co"># Selecting 2 final model(s) with delta AIC &lt;2.</span></span>
+<span><span class="co"># 6 models were selected with omission rate within tolerance of 10%.</span></span>
+<span><span class="co"># Selecting 1 final model(s) with delta AIC &lt;2.</span></span>
 <span><span class="co"># Validating pROC of selected models...</span></span>
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># All selected models have significant pROC values.</span></span></code></pre></div>
@@ -322,9 +323,10 @@ summary of the metrics for up to five selected models is presented.</p>
 <span><span class="co">#&gt;   Parameters</span></span>
 <span><span class="co">#&gt; 1         12</span></span></code></pre></div>
 <p><br></p>
-<p>In this example, of the 300 candidate <strong>maxnet</strong> models
-fitted, two were selected based on a significant pROC value, a low
-omission error (&lt;10%), and a low AIC score (&lt;2).</p>
+<p>In this example, of the 18 candidate <strong>maxnet</strong> models
+fitted, one model (<code>ID = 1</code>) was selected based on a
+significant pROC value, low omission error (within tolerance of 10%),
+and the lowest AICc score (delta AIC &lt; 2).</p>
 <p><br></p>
 </div>
 <div class="section level3">
@@ -333,7 +335,7 @@ omission error (&lt;10%), and a low AIC score (&lt;2).</p>
 <p>Now, let’s calibrate the GLM Models to see if different models
 factors are selected with this algorithm:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#Calibrate maxnet models</span></span>
+<code class="sourceCode R"><span><span class="co"># Calibrate GLM models</span></span>
 <span><span class="va">m_glm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calibration.html">calibration</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">d_glm</span>, </span>
 <span>                     error_considered <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>,</span>
 <span>                     omission_rate <span class="op">=</span> <span class="fl">10</span>,</span>
@@ -342,18 +344,19 @@ factors are selected with this algorithm:</p>
 <span><span class="co"># Task 1/1: fitting and evaluating models:</span></span>
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># Model selection step:</span></span>
-<span><span class="co"># Selecting best among 122 models.</span></span>
+<span><span class="co"># Selecting best among 12 models.</span></span>
 <span><span class="co"># Calculating pROC...</span></span>
 <span><span class="co"># </span></span>
-<span><span class="co"># Filtering 122 models.</span></span>
+<span><span class="co"># Filtering 12 models.</span></span>
 <span><span class="co"># Removing 0 model(s) because they failed to fit.</span></span>
-<span><span class="co"># 21 models were selected with omission rate below 10%.</span></span>
+<span><span class="co"># Removing 5 model(s) with concave curves.</span></span>
 <span><span class="co"># Selecting 1 final model(s) with delta AIC &lt;2.</span></span>
 <span><span class="co"># Validating pROC of selected models...</span></span>
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># All selected models have significant pROC values.</span></span></code></pre></div>
 <p><br></p>
-<p>Now, instead of two selected models, we have only one:</p>
+<p>With the GLM algorithm, one model (<code>ID = 1</code>) is also
+selected:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m_glm</span></span>
 <span><span class="co">#&gt; calibration_results object summary (glm)</span></span>
@@ -394,8 +397,10 @@ model training.
 </p>
 </div>
 <p><br></p>
-<p>In our example, none of the maxnet selected models have concave
-responses, but the GLM selected had at least one concave response:</p>
+<p>In our example, neither the maxnet nor the GLM selected model has
+concave responses (<code>Is_concave = FALSE</code>), because
+<code>remove_concave = TRUE</code> was used and 5 concave GLM candidate
+models were excluded during model selection:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#Selected maxnet models</span></span>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ID"</span>, <span class="st">"Formulas"</span>, <span class="st">"Is_concave"</span><span class="op">)</span><span class="op">]</span></span>
@@ -432,14 +437,14 @@ function. Let’s test it with the maxnet algorithm:</p>
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># </span></span>
 <span><span class="co"># Model selection step:</span></span>
-<span><span class="co"># Selecting best among 300 models.</span></span>
+<span><span class="co"># Selecting best among 18 models.</span></span>
 <span><span class="co"># Calculating pROC...</span></span>
 <span><span class="co"># </span></span>
-<span><span class="co"># Filtering 300 models.</span></span>
+<span><span class="co"># Filtering 18 models.</span></span>
 <span><span class="co"># Removing 0 model(s) because they failed to fit.</span></span>
-<span><span class="co"># Removing 39 model(s) with concave curves.</span></span>
-<span><span class="co"># 110 models were selected with omission rate below 10%.</span></span>
-<span><span class="co"># Selecting 2 final model(s) with delta AIC &lt;2.</span></span>
+<span><span class="co"># Removing 0 model(s) with concave curves.</span></span>
+<span><span class="co"># 6 models were selected with omission rate within tolerance of 10%.</span></span>
+<span><span class="co"># Selecting 1 final model(s) with delta AIC &lt;2.</span></span>
 <span><span class="co"># Validating pROC of selected models...</span></span>
 <span><span class="co">#   |=====================================================================| 100%</span></span>
 <span><span class="co"># All selected models have significant pROC values.</span></span></code></pre></div>
@@ -549,7 +554,7 @@ the maxnet algorithm:</p>
 <span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
 <span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
 <span><span class="co">#&gt;   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
-<span><span class="co">#&gt; 1          0.5                  0.0633                 1.286705 5276.495</span></span>
+<span><span class="co">#&gt; 1          0.5                  0.0633                 1.287489 5276.495</span></span>
 <span><span class="co">#&gt;   Is_concave</span></span>
 <span><span class="co">#&gt; 1      FALSE</span></span></code></pre></div>
 <p><br></p>
@@ -593,7 +598,7 @@ summaries of the model selection process.</p>
 <span><span class="co">#&gt;                                                                                                                                                                              Formulas</span></span>
 <span><span class="co">#&gt; 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1</span></span>
 <span><span class="co">#&gt;   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc</span></span>
-<span><span class="co">#&gt; 1          0.5                  0.0633                 1.286364 5276.495</span></span>
+<span><span class="co">#&gt; 1          0.5                  0.0633                 1.286358 5276.495</span></span>
 <span><span class="co">#&gt;   Is_concave</span></span>
 <span><span class="co">#&gt; 1      FALSE</span></span></code></pre></div>
 <p><br></p>
@@ -616,7 +621,7 @@ in the <code>calibration_results</code> object.</p>
 <span><span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span></span>
 <span><span class="co">#&gt; [1] 1</span></span>
 <span></span>
-<span><span class="co"># Response curves for model 192</span></span>
+<span><span class="co"># Response curves for Model 1</span></span>
 <span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_calibration_files/figure-html/extrap_partitions-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
@@ -631,14 +636,10 @@ partition left out.</li>
 <li>Dashed lines representing the limits of the environmental values in
 the data used to fit models.</li>
 </ul>
-<p>The same can be done for each of the models selected. Below is a plot
-for the second model selected in this example.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Response curves for model 219</span></span>
-<span><span class="fu"><a href="../reference/partition_response_curves.html">partition_response_curves</a></span><span class="op">(</span>calibration_results <span class="op">=</span> <span class="va">m_maxnet</span>, modelID <span class="op">=</span> <span class="va">m_maxnet</span><span class="op">$</span><span class="va">selected_models</span><span class="op">$</span><span class="va">ID</span><span class="op">)</span></span></code></pre></div>
-<p><img src="model_calibration_files/figure-html/extrap_partitions1-1.png" class="r-plt" alt="" width="672"></p>
+<p>If multiple models are selected, the same function can be called for
+each selected <code>modelID</code>.</p>
 <p><br></p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Reset plotting parameters</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">original_par</span><span class="op">)</span> </span></code></pre></div>
 <p><br></p>
@@ -653,7 +654,7 @@ essentially a list, users can save it to a local directory using
 <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">saveRDS()</a></code>. Saving the object facilitates loading it back
 into your R session later using <code><a href="https://rspatial.github.io/terra/reference/serialize.html" class="external-link">readRDS()</a></code>. See an example
 below:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Set directory to save (here, in a temporary directory)</span></span>
 <span><span class="va">dir_to_save</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>

@@ -323,7 +323,7 @@ argument <code>show_lines</code> can be set to <code>TRUE</code>.</p>
 <p><img src="model_exploration_files/figure-html/all%20var%20resps1-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
 <p>To explore response curves of all variables for each model
-independently, the argument <code>model_ID</code> can be used. The plot
+independently, the argument <code>modelID</code> can be used. The plot
 will show variable response curves for the full model.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># All response curves for model 1</span></span>
@@ -380,12 +380,8 @@ This time let’s change the margins and labels for each plot</p>
 <p>We can also specify which of the selected models should be used to
 generate the response curves:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
 <span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
-<span>               main <span class="op">=</span> <span class="st">"Model_"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
 <span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_7"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
 <span>               main <span class="op">=</span> <span class="st">"Model_1"</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
@@ -434,9 +430,11 @@ model as independent curves will show the real shape of the curve, see
 the differences after setting <code>show_lines = TRUE</code>.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, extrapolation_factor <span class="op">=</span> <span class="fl">0.5</span>, </span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               extrapolation_factor <span class="op">=</span> <span class="fl">0.5</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>               las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, extrapolation_factor <span class="op">=</span> <span class="fl">0.5</span>, </span>
+<span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>, </span>
+<span>               extrapolation_factor <span class="op">=</span> <span class="fl">0.5</span>, show_variability <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>               show_lines <span class="op">=</span> <span class="cn">TRUE</span>, ylab <span class="op">=</span> <span class="st">""</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/GAM%20vs%20lines-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
@@ -444,7 +442,8 @@ the differences after setting <code>show_lines = TRUE</code>.</p>
 the models to the response curve plot by setting
 <code>add_points = TRUE</code>:</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, show_lines <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/response_curve.html">response_curve</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable <span class="op">=</span> <span class="st">"bio_1"</span>, modelID <span class="op">=</span> <span class="st">"Model_1"</span>,</span>
+<span>               show_variability <span class="op">=</span> <span class="cn">TRUE</span>, show_lines <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>               add_points <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/add%20points-1.png" class="r-plt" alt="" width="672"></p>
 <p><br></p>
@@ -458,7 +457,7 @@ understand the small differences between models fitted with distinct
 terms. Let’s see an example below:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># First, let's check the terms in the models fitted</span></span>
-<span><span class="co">## Model 192</span></span>
+<span><span class="co">## Model 1</span></span>
 <span><span class="va">fm</span><span class="op">$</span><span class="va">Models</span><span class="op">$</span><span class="va">Model_1</span><span class="op">$</span><span class="va">Full_model</span><span class="op">$</span><span class="va">betas</span></span>
 <span><span class="co">#&gt;         bio_1        bio_15    I(bio_1^2)    I(bio_7^2)   I(bio_12^2) </span></span>
 <span><span class="co">#&gt;  3.898020e-01  1.366947e-01 -3.046083e-02 -1.179065e-02 -1.489914e-06 </span></span>
@@ -474,17 +473,17 @@ terms. Let’s see an example below:</p>
 <p><br></p>
 <p>In the previous plot, the dashed lines represent the limits of the
 data used for model fitting, and darker colors represent higher
-suitability. Let’s now compare the two models and check if there are any
-differences. Multiple bivariate response plots can be put together in a
-single plot if the suitability bar legend is not used.</p>
+suitability. Let’s now compare two pairs of variables side by side for
+<code>Model_1</code>. Multiple bivariate response plots can be put
+together in a single plot if the suitability bar legend is not used.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Bivariate response model 192 </span></span>
+<span><span class="co"># Bivariate response (bio_1 vs. bio_15)</span></span>
 <span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_15"</span>, </span>
 <span>                   modelID <span class="op">=</span> <span class="st">"Model_1"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 1"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Bivariate response model 219 </span></span>
+<span><span class="co"># Bivariate response (bio_1 vs. bio_12)</span></span>
 <span><span class="fu"><a href="../reference/bivariate_response.html">bivariate_response</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span>, variable1 <span class="op">=</span> <span class="st">"bio_1"</span>, variable2 <span class="op">=</span> <span class="st">"bio_12"</span>, </span>
 <span>                   modelID <span class="op">=</span> <span class="st">"Model_1"</span>, add_bar <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Model 1"</span>, </span>
 <span>                   ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div>
@@ -496,15 +495,16 @@ single plot if the suitability bar legend is not used.</p>
 <h2 id="variable-importance">Variable importance<a class="anchor" aria-label="anchor" href="#variable-importance"></a>
 </h2>
 <p>The relative importance of model predictors can be calculated
-exploring the deviance using the <code>var_importance()</code> function.
-This process starts by fitting the full model (<code>maxnet</code> or
-<code>glm</code>), which includes all predictors. Then, the function
-fits separate models excluding one predictor at a time, and quantifies
-how the removal affects model performance. The values of contribution
-are computed for variables by default, but explorations by terms are
-also possible using the argument <code>by_terms</code> (i.e., if the
-model includes linear and quadratic terms of a variable, the process
-will run for each of them separately).</p>
+exploring the deviance using the <code><a href="../reference/variable_importance.html">variable_importance()</a></code>
+function. This process starts by fitting the full model
+(<code>maxnet</code> or <code>glm</code>), which includes all
+predictors. Then, the function fits separate models excluding one
+predictor at a time, and quantifies how the removal affects model
+performance. The values of contribution are computed for variables by
+default, but explorations by terms are also possible using the argument
+<code>by_terms</code> (i.e., if the model includes linear and quadratic
+terms of a variable, the process will run for each of them
+separately).</p>
 <p>By default, the function runs on a single core. You can enable
 parallel processing by setting <code>parallel = TRUE</code> and
 specifying the number of cores with <code>ncores</code>. Note that
@@ -517,9 +517,7 @@ default:</p>
 <code class="sourceCode R"><span><span class="co"># Calculate variable importance</span></span>
 <span><span class="va">imp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/variable_importance.html">variable_importance</a></span><span class="op">(</span>models <span class="op">=</span> <span class="va">fm</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Calculating variable contribution for model 1 of 2</span></span>
-<span><span class="co">#   |======================================================================| 100%</span></span>
-<span><span class="co"># Calculating variable contribution for model 2 of 2</span></span>
+<span><span class="co"># Calculating variable contribution for model 1 of 1</span></span>
 <span><span class="co">#   |======================================================================| 100%</span></span></code></pre></div>
 <p><br></p>
 <p>The function returns a <code>data.frame</code> with the relative
@@ -573,7 +571,7 @@ important is to keep distinct terms of the same variable) set
 <span><span class="co">#&gt; 11  bio_7:bio_15 0.0027863905 Model_1</span></span>
 <span><span class="co">#&gt; 12   bio_1:bio_7 0.0006673352 Model_1</span></span>
 <span></span>
-<span><span class="co"># Plot variable contribution for model 192</span></span>
+<span><span class="co"># Plot variable contribution for Model 1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>cex <span class="op">=</span> <span class="fl">0.7</span>, mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># Set grid of plot</span></span>
 <span><span class="fu"><a href="../reference/plot_importance.html">plot_importance</a></span><span class="op">(</span><span class="va">imp_terms</span>, main <span class="op">=</span> <span class="st">"Importance of variable terms"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="model_exploration_files/figure-html/term%20importance-1.png" class="r-plt" alt="" width="672"></p>
@@ -689,10 +687,10 @@ included for all the records.</li>
 <span><span class="co">#&gt; 3 General_consensus    median          0.04310345       1.447025         0</span></span>
 <span><span class="co">#&gt; 4 General_consensus      mean          0.04310345       1.449296         0</span></span></code></pre></div>
 <p><br></p>
-<p>All selected models have significant pROC values and show lower
-omission rates than expected based on the 10% omission threshold used
-for calibration (~4% of the independent records are predicted as
-unsuitable) .</p>
+<p>The selected model has a significant pROC value and shows a lower
+omission rate than expected based on the 10% omission threshold used for
+calibration (~4% of the independent records are predicted as
+unsuitable).</p>
 <p>For each records, the following MOP results are provided:</p>
 <ul>
 <li>

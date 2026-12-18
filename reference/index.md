@@ -80,7 +80,7 @@
 - [`fitted_model_maxnet`](https://marlonecobos.github.io/kuenm2/reference/fitted_model_maxnet.md)
   : Fitted model with maxnet algorithm
 
-- [`enmeval_block`](https://marlonecobos.github.io/kuenm2/reference/flexsdm_block.md)
+- [`flexsdm_block`](https://marlonecobos.github.io/kuenm2/reference/flexsdm_block.md)
   : Spatial Blocks from flexsdm
 
 - [`future_2100_ssp126_access`](https://marlonecobos.github.io/kuenm2/reference/future_2100_ssp126_access.md)
@@ -223,7 +223,7 @@
 - [`sp_swd_glm`](https://marlonecobos.github.io/kuenm2/reference/sp_swd_glm.md)
   : Prepared Data for glm models
 
-- [`sp_swd`](https://marlonecobos.github.io/kuenm2/reference/swd_spatial_block.md)
+- [`swd_spatial_block`](https://marlonecobos.github.io/kuenm2/reference/swd_spatial_block.md)
   : Prepared data with spatial blocks created with ENMeval
 
 - [`user_data`](https://marlonecobos.github.io/kuenm2/reference/user_data.md)

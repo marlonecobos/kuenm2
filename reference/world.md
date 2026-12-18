@@ -11,7 +11,7 @@ A `SpatVector` object.
 
 No return value. Used with function
 [`vect`](https://rspatial.github.io/terra/reference/vect.html) to bring
-vector variables to analysis.
+vector data to analysis.
 
 ## Examples
 

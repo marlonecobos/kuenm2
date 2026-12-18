@@ -30,7 +30,7 @@ A `data.frame` with the following columns:
 
 ## References
 
-Oliveira_Filho, A.T. 2017. NeoTropTree, Flora arbórea da Região
+Oliveira-Filho, A.T. 2017. NeoTropTree, Flora arbórea da Região
 Neotropical: Um banco de dados envolvendo biogeografia, diversidade e
 conservação. Universidade Federal de Minas Gerais.
-(http://www.neotroptree,info).
+(http://www.neotroptree.info).

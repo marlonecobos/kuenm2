@@ -130,7 +130,7 @@ original files to work properly.
 
 The package also provides an example of raw variables downloaded from
 WorldClim 2.1. This example includes bioclimatic predictions for the
-period “2081-2100”, for two SSPs (125 and 585) and two GCMs (ACCESS-CM2
+period “2081-2100”, for two SSPs (126 and 585) and two GCMs (ACCESS-CM2
 and MIROC6), at 10 arc-minutes resolution.
 
 ``` r
@@ -262,7 +262,7 @@ The variables follow the standards of the first option (`"bio_"`).
 When predicting to other times, some variables could be static (i.e.,
 they remain unchanged in scenarios of projections). The
 `static_variables` argument allows users to append static variables
-alongside the Bioclimatic ones. First, let’s bring `soilType`, which
+alongside the Bioclimatic ones. First, let’s bring `SoilType`, which
 will remain static in future scenarios (we will use it in a later step).
 
 ``` r
@@ -270,7 +270,7 @@ will remain static in future scenarios (we will use it in a later step).
 # Import raster layers (same used to calibrate and fit final models)
 var <- rast(system.file("extdata", "Current_variables.tif", package = "kuenm2"))
 
-# Get soilType
+# Get SoilType
 soiltype <- var$SoilType
 ```
 
@@ -294,7 +294,7 @@ organize_future_worldclim(input_dir = in_dir,  # Path to variables from WorldCli
                           static_variables = var$SoilType)  # Static variables
 #> 
 #> Variables successfully organized in directory:
-#> /tmp/RtmptLEnpm/Future_raw
+#> /tmp/RtmpiiJupC/Future_raw
 
 # Check files organized
 dir(out_dir_future, recursive = TRUE)
@@ -419,7 +419,7 @@ pr
 #>   - Scenarios: ssp126 | ssp585 
 #>   - GCMs: ACCESS-CM2 | MIROC6 
 #> All variables are located in the following root directory:
-#> /tmp/RtmptLEnpm
+#> /tmp/RtmpiiJupC
 ```
 
   
@@ -482,7 +482,7 @@ print(p)
 #>   - Scenarios:  
 #>   - GCMs: ACCESS-CM2 | MIROC6 
 #> All raster files containing the projection results are located in the following root directory:
-#>  /tmp/RtmptLEnpm/Projection_results/maxnet
+#>  /tmp/RtmpiiJupC/Projection_results/maxnet
 ```
 
   
@@ -684,7 +684,7 @@ automatically applied when visualizing the data using
 
   
 
-### Types os results
+### Types of results
 
 The
 [`projection_changes()`](https://marlonecobos.github.io/kuenm2/reference/projection_changes.md)

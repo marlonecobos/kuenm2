@@ -160,24 +160,23 @@ Partial ROC is calculated following Peterson et al. (2008).
 ## GLM
 data(calib_results_glm, package = "kuenm2")
 
-#Select new best models based on another value of omission rate
+# Select new best models based on another value of omission rate
 new_best_model <- select_models(calibration_results = calib_results_glm,
                                 algorithm = "glm", compute_proc = TRUE,
-                                omission_rate = 10)  # Omission error of 10
+                                omission_rate = 5)  # Omission error of 5
 #> Selecting best among 12 models.
 #> Calculating pROC...
 #> 
 #> Filtering 12 models.
 #> Removing 0 model(s) because they failed to fit.
-#> 4 model(s) were selected with omission rate below 10%.
+#> 4 model(s) were selected with omission rate below 5%.
 #> Selecting 1 final model(s) with delta AIC <2.
-#> Validating pROC of selected models...
 #> 
 #> All selected models have significant pROC values.
 
 # Compare with best models selected previously
-calib_results_glm$summary$Selected  # Model 86 selected
+calib_results_glm$summary$Selected  # Model 1 selected
 #> [1] 1
-new_best_model$summary$Selected  # Models 64, 73 and 86 selected
-#> [1] 11
+new_best_model$summary$Selected     # Selected model(s) at 5% omission rate
+#> [1] 1
 ```

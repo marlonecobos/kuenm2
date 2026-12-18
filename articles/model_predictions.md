@@ -330,14 +330,19 @@ can summarize the overall consensus in two ways via
   of all selected models before computing each consensus metric. In this
   case, dispersion metrics such as `range` and `stdev` reflect overall
   variability across both replicates and models.
-- **`"models"`:** First summarizes each selected model for a given
-  consensus metric, and then computes that same metric across the
-  resulting model summaries. In this case, dispersion metrics such as
-  `range` and `stdev` reflect overall variability across models.
+- **`"models"`:** First summarizes each selected model’s central
+  tendency across its replicates (using `"median"` if requested,
+  otherwise `"mean"`), and then computes each consensus metric across
+  those per-model summaries. In this case, dispersion metrics such as
+  `range` and `stdev` reflect variability across models.
 
-For example, when `consensus_general_across = "models"`, the function
-computes the mean/median/range/stdev across replicates for each selected
-model, and then takes the mean/median/range/stdev across those metrics.
+For example, when multiple models are selected and
+`consensus_general_across = "models"`, the function computes a
+central-tendency summary across replicates for each selected model, and
+then takes the `mean`, `median`, `range`, and `stdev` across those model
+summaries. Note that in this example `fitted_model_maxnet` contains only
+one selected model (`Model_1`), so both options reuse the single model’s
+consensus and the resulting difference maps are zero everywhere.
 
 In theory, the choice between pooling across replicates or summarizing
 across models has less impact on central tendency metrics such as the
@@ -449,7 +454,7 @@ response_curve(models = fitted_model_maxnet, variable = "bio_1",
                extrapolation_factor = 1)
 ```
 
-![](model_predictions_files/figure-html/response%20bio_7-1.png)
+![](model_predictions_files/figure-html/response%20bio_1-1.png)
 
   
 
@@ -487,7 +492,7 @@ new_bio1 <- var$bio_1 - 5
 # Create new scenario
 new_var <- var
 
-# Replace bio_1 with new_bio7 in this scenario
+# Replace bio_1 with new_bio1 in this scenario
 new_var$bio_1 <- new_bio1
 
 # Plot the differences
@@ -551,8 +556,8 @@ terra::plot(new_bio1, main = "Hypothetical bio_1", type = "interval")
   
 
 Note that when we clamp the variables, regions with extremely low values
-of (the hypothetical) `bio_1` exhibit lower predicted suitability values
-compared to when free extrapolation is allowed.
+of (the hypothetical) `bio_1` exhibit higher predicted suitability
+values compared to when free extrapolation is allowed.
 
 By default, when `extrapolation_type = "EC"` is set, all variables are
 clamped. You can specify which variables to clamp using the

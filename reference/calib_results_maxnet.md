@@ -38,9 +38,9 @@ A `calibration_results` with the following elements:
 
   A `character` indicating the partition method
 
-- n_replicates:
+- n_partitions:
 
-  A `numeric` value indicating the number of replicates or k-folds
+  A `numeric` value indicating the number of partitions or k-folds.
 
 - train_proportion:
 
