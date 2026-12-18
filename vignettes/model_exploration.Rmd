@@ -268,9 +268,11 @@ The other aspect to notice after increasing the extrapolation factor is that the
 
 ```{r GAM vs lines}
 par(mfrow = c(1, 2), mar = c(4, 4, 1, 0.5))  # Set grid of plot
-response_curve(models = fm, variable = "bio_1", extrapolation_factor = 0.5, 
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               extrapolation_factor = 0.5, show_variability = TRUE,
                las = 1)
-response_curve(models = fm, variable = "bio_1", extrapolation_factor = 0.5, 
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1", 
+               extrapolation_factor = 0.5, show_variability = TRUE,
                show_lines = TRUE, ylab = "", las = 1)
 ```
 
@@ -279,7 +281,8 @@ response_curve(models = fm, variable = "bio_1", extrapolation_factor = 0.5,
 Optionally, we can add the presence and background points used to fit the models to the response curve plot by setting `add_points = TRUE`:
 
 ```{r add points}
-response_curve(models = fm, variable = "bio_1", show_lines = TRUE,
+response_curve(models = fm, variable = "bio_1", modelID = "Model_1",
+               show_variability = TRUE, show_lines = TRUE,
                add_points = TRUE)
 ```
 
