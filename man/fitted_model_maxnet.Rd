@@ -32,6 +32,6 @@ or 'bootstrap'.}
 data("fitted_model_maxnet")
 }
 \description{
-A maxnet \code{fitted_models} object resulting from \code{fit_selected()} using calibration data with based on WorldClim variables.
+A maxnet \code{fitted_models} object resulting from \code{fit_selected()} using calibration data based on WorldClim variables.
 }
 \keyword{datasets}

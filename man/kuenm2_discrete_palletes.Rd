@@ -18,6 +18,6 @@ Color palettes designed for discrete, categorical data. Palettes retrieved from 
 }
 \references{
 Wright K (2023). pals: Color Palettes, Colormaps, and Tools to Evaluate
-Them_. R package version 1.8, \url{https://CRAN.R-project.org/package=pals}.
+Them. R package version 1.8, \url{https://CRAN.R-project.org/package=pals}.
 }
 \keyword{datasets}

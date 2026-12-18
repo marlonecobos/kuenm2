@@ -8,7 +8,7 @@ A \code{SpatVector} object.
 }
 \value{
 No return value. Used with function \code{\link[terra]{vect}} to
-bring raster variables to analysis.
+bring vector data to analysis.
 }
 \description{
 A spatial vector defining the calibration area used to extract background

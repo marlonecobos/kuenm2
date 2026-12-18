@@ -7,7 +7,7 @@
 \format{
 A \code{list} with the following elements:
 \describe{
-\item{part}{A \code{tibble} object with information used in 'data' arguments and a additional column .part with partition group.}
+\item{part}{A \code{tibble} object with information used in 'data' arguments and an additional column .part with partition group.}
 \item{best_part_info}{A \code{tibble} with information about the best partition.}
 }
 }
