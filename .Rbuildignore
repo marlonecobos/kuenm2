@@ -13,3 +13,4 @@
 ^\.positai$
 ^\.claude$
 ^\.vscode$
+^revdep$
