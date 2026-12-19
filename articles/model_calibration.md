@@ -529,7 +529,7 @@ new_m_maxnet$selected_models[,c("ID", "Formulas", "R_multiplier",
 #>                                                                                                                                                                              Formulas
 #> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
 #>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 1          0.5                  0.0633                  1.28583 5276.495
+#> 1          0.5                  0.0633                 1.287469 5276.495
 #>   Is_concave
 #> 1      FALSE
 ```
@@ -579,7 +579,7 @@ new_summary$selected_models[, c("ID", "Formulas", "R_multiplier",
 #>                                                                                                                                                                              Formulas
 #> 1 ~bio_1 + bio_7 + bio_12 + bio_15 + I(bio_1^2) + I(bio_7^2) + I(bio_12^2) + I(bio_15^2) + bio_1:bio_7 + bio_1:bio_12 + bio_1:bio_15 + bio_7:bio_12 + bio_7:bio_15 + bio_12:bio_15 -1
 #>   R_multiplier Omission_rate_at_5.mean Mean_AUC_ratio_at_5.mean     AICc
-#> 1          0.5                  0.0633                 1.285601 5276.495
+#> 1          0.5                  0.0633                 1.287956 5276.495
 #>   Is_concave
 #> 1      FALSE
 ```
